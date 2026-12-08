@@ -6578,6 +6578,18 @@ function _slicedToArray5(r, e) {
 function _nonIterableRest5() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
+function _unsupportedIterableToArray7(r, a) {
+  if (r) {
+    if (typeof r == "string") return _arrayLikeToArray7(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray7(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray7(r, a) {
+  (a == null || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
 function _iterableToArrayLimit5(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
@@ -6602,30 +6614,6 @@ function _iterableToArrayLimit5(r, l) {
 function _arrayWithHoles5(r) {
   if (Array.isArray(r)) return r;
 }
-function _toConsumableArray7(r) {
-  return _arrayWithoutHoles7(r) || _iterableToArray7(r) || _unsupportedIterableToArray7(r) || _nonIterableSpread7();
-}
-function _nonIterableSpread7() {
-  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-function _unsupportedIterableToArray7(r, a) {
-  if (r) {
-    if (typeof r == "string") return _arrayLikeToArray7(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray7(r, a) : void 0;
-  }
-}
-function _iterableToArray7(r) {
-  if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
-}
-function _arrayWithoutHoles7(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray7(r);
-}
-function _arrayLikeToArray7(r, a) {
-  (a == null || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 function _taggedTemplateLiteral3(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
@@ -6646,6 +6634,9 @@ function fuelEfficiency(_ref) {
   return getAverageAdventures(item16) / price;
 }
 var ILLEGAL_FUELS = new Set($items(_templateObject411 || (_templateObject411 = _taggedTemplateLiteral3(["large tankard of ale"]))));
+function banFuel(item16) {
+  if (ILLEGAL_FUELS.add(item16), logger_default.debug("AsdonMartin: Excluding ".concat(item16, " from further fuel attempts.")), ILLEGAL_FUELS.size >= 23) throw new Error("We have marked at least 23 asdon fuel items as illegal this session, something has gone wrong.");
+}
 function isFuelItem(it) {
   return !(0, import_kolmafia8.isNpcItem)(it) && !ILLEGAL_FUELS.has(it) && it.fullness + it.inebriety > 0 && getAverageAdventures(it) > 0 && it.tradeable && it.discardable && !fuelSkiplist.includes(it);
 }
@@ -6664,23 +6655,23 @@ function getBestFuels() {
 }
 function insertFuel(it) {
   var quantity = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 1, result = (0, import_kolmafia8.visitUrl)("campground.php?action=fuelconvertor&pwd&qty=".concat(quantity, "&iid=").concat(it.id, "&go=Convert%21"));
-  return result.includes("The display updates with a");
+  return result.includes("That doesn't seem to convert.") ? ((0, import_kolmafia8.cliExecute)("refresh inventory"), banFuel(it), !1) : result.includes("The display updates with a");
 }
 function tryInsert(item16, count) {
   var amount2 = (0, import_kolmafia8.itemAmount)(item16), insertionAmount = Math.min(amount2, count);
   return amount2 > 0 && insertFuel(item16, insertionAmount);
 }
 function insertOrBan(item16, count) {
-  if (!tryInsert(item16, count) && ((0, import_kolmafia8.cliExecute)("refresh inventory"), !tryInsert(item16, count) && (logger_default.debug("AsdonMartin: Failed to insert ".concat(count, " ").concat(item16, ", even after refreshing inventory. Adding to ILLEGAL_FUELS.")), ILLEGAL_FUELS.add(item16), logger_default.debug("AsdonMartin: ILLEGAL_FUELS now contains ".concat(_toConsumableArray7(ILLEGAL_FUELS).map(String).join(", "))), ILLEGAL_FUELS.size >= 23)))
-    throw new Error("We have marked at least 23 asdon fuel items as illegal this session, something has gone wrong.");
+  return tryInsert(item16, count) ? !0 : ILLEGAL_FUELS.has(item16) ? !1 : ((0, import_kolmafia8.cliExecute)("refresh inventory"), tryInsert(item16, count) ? !0 : (ILLEGAL_FUELS.has(item16) || banFuel(item16), !1));
 }
 function fillWith(item16, targetUnits, obtain) {
-  for (; (0, import_kolmafia8.getFuel)() < targetUnits; ) {
-    var _getRange = getRange(item16.adventures), _getRange2 = _slicedToArray5(_getRange, 2), maxFuelFromItem = _getRange2[1], unitsNeeded = targetUnits - (0, import_kolmafia8.getFuel)(), minimumFuel = Math.ceil(unitsNeeded / maxFuelFromItem);
-    obtain(minimumFuel);
-    var retrievalSuccess = (0, import_kolmafia8.itemAmount)(item16) >= minimumFuel;
-    if (insertOrBan(item16, minimumFuel), !retrievalSuccess) break;
-  }
+  if (!ILLEGAL_FUELS.has(item16))
+    for (; (0, import_kolmafia8.getFuel)() < targetUnits; ) {
+      var _getRange = getRange(item16.adventures), _getRange2 = _slicedToArray5(_getRange, 2), maxFuelFromItem = _getRange2[1], unitsNeeded = targetUnits - (0, import_kolmafia8.getFuel)(), minimumFuel = Math.ceil(unitsNeeded / maxFuelFromItem);
+      obtain(minimumFuel);
+      var retrievalSuccess = (0, import_kolmafia8.itemAmount)(item16) >= minimumFuel;
+      if (!insertOrBan(item16, minimumFuel) || !retrievalSuccess) break;
+    }
 }
 var obtainBread = function(amount2) {
   var breadToMake = amount2 - (0, import_kolmafia8.itemAmount)($item(_templateObject511 || (_templateObject511 = _taggedTemplateLiteral3(["loaf of soda bread"]))));
@@ -6758,10 +6749,10 @@ function drive(style) {
 
 // src/actions/Banish.ts
 var _templateObject70, _templateObject214, _templateObject313, _templateObject413, _templateObject512, _templateObject611, _templateObject74, _templateObject84, _templateObject94, _templateObject104, _templateObject114, _templateObject124, _templateObject134, _templateObject144, _templateObject154, _templateObject164, _templateObject174, _templateObject184, _templateObject194, _templateObject204, _templateObject215, _templateObject223, _templateObject233, _templateObject243, _templateObject253, _templateObject263, _templateObject273, _templateObject283, _templateObject293, _templateObject303, _templateObject314, _templateObject323, _templateObject333, _templateObject343, _templateObject353, _templateObject363, _templateObject373, _templateObject383, _templateObject393, _templateObject403, _templateObject414, _templateObject423, _templateObject433, _templateObject443;
-function _toConsumableArray8(r) {
-  return _arrayWithoutHoles8(r) || _iterableToArray8(r) || _unsupportedIterableToArray8(r) || _nonIterableSpread8();
+function _toConsumableArray7(r) {
+  return _arrayWithoutHoles7(r) || _iterableToArray7(r) || _unsupportedIterableToArray8(r) || _nonIterableSpread7();
 }
-function _nonIterableSpread8() {
+function _nonIterableSpread7() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray8(r, a) {
@@ -6771,10 +6762,10 @@ function _unsupportedIterableToArray8(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray8(r, a) : void 0;
   }
 }
-function _iterableToArray8(r) {
+function _iterableToArray7(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles8(r) {
+function _arrayWithoutHoles7(r) {
   if (Array.isArray(r)) return _arrayLikeToArray8(r);
 }
 function _arrayLikeToArray8(r, a) {
@@ -6888,7 +6879,7 @@ var scrapbookChargesLastUpdated = get("_lastCombatStarted"), asdonMartinSource =
       return ActionSource.defaultPriceFunction($item(_templateObject433 || (_templateObject433 = _taggedTemplateLiteral4(["human musk"]))));
     }
   })
-].concat(_toConsumableArray8($items(_templateObject443 || (_templateObject443 = _taggedTemplateLiteral4(["Louder Than Bomb, divine champagne popper, tennis ball, stuffed yam stinkbomb, anchor bomb, handful of split pea soup"]))).map(function(item16) {
+].concat(_toConsumableArray7($items(_templateObject443 || (_templateObject443 = _taggedTemplateLiteral4(["Louder Than Bomb, divine champagne popper, tennis ball, stuffed yam stinkbomb, anchor bomb, handful of split pea soup"]))).map(function(item16) {
   return new ActionSource(item16, function() {
     return 1 / 0;
   }, Macro.item(item16), {
@@ -6918,10 +6909,10 @@ var _templateObject71, _templateObject216, _templateObject315, _templateObject41
 function _taggedTemplateLiteral5(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-function _toConsumableArray9(r) {
-  return _arrayWithoutHoles9(r) || _iterableToArray9(r) || _unsupportedIterableToArray9(r) || _nonIterableSpread9();
+function _toConsumableArray8(r) {
+  return _arrayWithoutHoles8(r) || _iterableToArray8(r) || _unsupportedIterableToArray9(r) || _nonIterableSpread8();
 }
-function _nonIterableSpread9() {
+function _nonIterableSpread8() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray9(r, a) {
@@ -6931,10 +6922,10 @@ function _unsupportedIterableToArray9(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray9(r, a) : void 0;
   }
 }
-function _iterableToArray9(r) {
+function _iterableToArray8(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles9(r) {
+function _arrayWithoutHoles8(r) {
   if (Array.isArray(r)) return _arrayLikeToArray9(r);
 }
 function _arrayLikeToArray9(r, a) {
@@ -7038,7 +7029,7 @@ var freeKillSources = [
       return ActionSource.defaultPriceFunction($item(_templateObject444 || (_templateObject444 = _taggedTemplateLiteral5(["battery (9-Volt)"]))));
     }
   })
-].concat(_toConsumableArray9($items(_templateObject453 || (_templateObject453 = _taggedTemplateLiteral5(["Daily Affirmation: Think Win-Lose, superduperheated metal"]))).map(function(item16) {
+].concat(_toConsumableArray8($items(_templateObject453 || (_templateObject453 = _taggedTemplateLiteral5(["Daily Affirmation: Think Win-Lose, superduperheated metal"]))).map(function(item16) {
   return new ActionSource(item16, function() {
     return 1 / 0;
   }, Macro.item(item16), {
@@ -7244,10 +7235,10 @@ function prepareRunaway2() {
 
 // src/actions/FreeRun.ts
 var _templateObject78, _templateObject219, _templateObject318, _templateObject417, _templateObject514, _templateObject613, _templateObject79, _templateObject86, _templateObject96, _templateObject106, _templateObject116, _templateObject126, _templateObject136, _templateObject146, _templateObject156, _templateObject166, _templateObject176, _templateObject186, _templateObject196, _templateObject206, _templateObject2110, _templateObject225, _templateObject235, _templateObject245;
-function _toConsumableArray10(r) {
-  return _arrayWithoutHoles10(r) || _iterableToArray10(r) || _unsupportedIterableToArray11(r) || _nonIterableSpread10();
+function _toConsumableArray9(r) {
+  return _arrayWithoutHoles9(r) || _iterableToArray9(r) || _unsupportedIterableToArray11(r) || _nonIterableSpread9();
 }
-function _nonIterableSpread10() {
+function _nonIterableSpread9() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray11(r, a) {
@@ -7257,10 +7248,10 @@ function _unsupportedIterableToArray11(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray11(r, a) : void 0;
   }
 }
-function _iterableToArray10(r) {
+function _iterableToArray9(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles10(r) {
+function _arrayWithoutHoles9(r) {
   if (Array.isArray(r)) return _arrayLikeToArray11(r);
 }
 function _arrayLikeToArray11(r, a) {
@@ -7342,7 +7333,7 @@ var everythingLooksGreen = function() {
     }
     // Breaks after 10 successful runaways.
   })
-].concat(_toConsumableArray10($items(_templateObject235 || (_templateObject235 = _taggedTemplateLiteral8(["green smoke bomb, tattered scrap of paper, GOTO, T.U.R.D.S. Key"]))).map(function(item16) {
+].concat(_toConsumableArray9($items(_templateObject235 || (_templateObject235 = _taggedTemplateLiteral8(["green smoke bomb, tattered scrap of paper, GOTO, T.U.R.D.S. Key"]))).map(function(item16) {
   return new ActionSource(item16, everythingLooksGreen(), Macro.item(item16), {
     preparation: function() {
       return (0, import_kolmafia13.retrieveItem)(item16);
@@ -7351,7 +7342,7 @@ var everythingLooksGreen = function() {
       return ActionSource.defaultPriceFunction(item16);
     }
   });
-})), _toConsumableArray10($items(_templateObject245 || (_templateObject245 = _taggedTemplateLiteral8(["fish-oil smoke bomb, giant eraser"]))).map(function(item16) {
+})), _toConsumableArray9($items(_templateObject245 || (_templateObject245 = _taggedTemplateLiteral8(["fish-oil smoke bomb, giant eraser"]))).map(function(item16) {
   return new ActionSource(item16, function() {
     return have(item16) ? 1 : 0;
   }, Macro.item(item16), {
@@ -7642,10 +7633,10 @@ function _toPrimitive7(t, r) {
   }
   return (r === "string" ? String : Number)(t);
 }
-function _toConsumableArray11(r) {
-  return _arrayWithoutHoles11(r) || _iterableToArray11(r) || _unsupportedIterableToArray12(r) || _nonIterableSpread11();
+function _toConsumableArray10(r) {
+  return _arrayWithoutHoles10(r) || _iterableToArray10(r) || _unsupportedIterableToArray12(r) || _nonIterableSpread10();
 }
-function _nonIterableSpread11() {
+function _nonIterableSpread10() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray12(r, a) {
@@ -7655,10 +7646,10 @@ function _unsupportedIterableToArray12(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray12(r, a) : void 0;
   }
 }
-function _iterableToArray11(r) {
+function _iterableToArray10(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles11(r) {
+function _arrayWithoutHoles10(r) {
   if (Array.isArray(r)) return _arrayLikeToArray12(r);
 }
 function _arrayLikeToArray12(r, a) {
@@ -8061,7 +8052,7 @@ var ridingFamiliars = [
   //   drops: $items`bowl of cottage cheese, flat dough, magicalness-in-a-can, spices, strawberry, wad of dough`,
   //   probability: "spade me",
   // },
-], FULL_RIDING_LIST = [].concat(ridingFamiliars, _toConsumableArray11(import_kolmafia17.Familiar.all().filter(function(f) {
+], FULL_RIDING_LIST = [].concat(ridingFamiliars, _toConsumableArray10(import_kolmafia17.Familiar.all().filter(function(f) {
   return !ridingFamiliars.some(function(_ref) {
     var familiar10 = _ref.familiar;
     return familiar10 === f;
@@ -8560,10 +8551,10 @@ function _iterableToArrayLimit6(r, l) {
 function _arrayWithHoles6(r) {
   if (Array.isArray(r)) return r;
 }
-function _toConsumableArray12(r) {
-  return _arrayWithoutHoles12(r) || _iterableToArray12(r) || _unsupportedIterableToArray13(r) || _nonIterableSpread12();
+function _toConsumableArray11(r) {
+  return _arrayWithoutHoles11(r) || _iterableToArray11(r) || _unsupportedIterableToArray13(r) || _nonIterableSpread11();
 }
-function _nonIterableSpread12() {
+function _nonIterableSpread11() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray13(r, a) {
@@ -8573,10 +8564,10 @@ function _unsupportedIterableToArray13(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray13(r, a) : void 0;
   }
 }
-function _iterableToArray12(r) {
+function _iterableToArray11(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles12(r) {
+function _arrayWithoutHoles11(r) {
   if (Array.isArray(r)) return _arrayLikeToArray13(r);
 }
 function _arrayLikeToArray13(r, a) {
@@ -8658,7 +8649,7 @@ function pairwiseMerge(modifiers1, modifiers2) {
       }
       if (isMultiStringModifier(modifier)) {
         var _modifiers1$modifier3, _modifiers2$modifier3;
-        returnValue[modifier] = [].concat(_toConsumableArray12((_modifiers1$modifier3 = modifiers1[modifier]) !== null && _modifiers1$modifier3 !== void 0 ? _modifiers1$modifier3 : []), _toConsumableArray12((_modifiers2$modifier3 = modifiers2[modifier]) !== null && _modifiers2$modifier3 !== void 0 ? _modifiers2$modifier3 : []));
+        returnValue[modifier] = [].concat(_toConsumableArray11((_modifiers1$modifier3 = modifiers1[modifier]) !== null && _modifiers1$modifier3 !== void 0 ? _modifiers1$modifier3 : []), _toConsumableArray11((_modifiers2$modifier3 = modifiers2[modifier]) !== null && _modifiers2$modifier3 !== void 0 ? _modifiers2$modifier3 : []));
       }
     }
   return returnValue;
@@ -8694,10 +8685,10 @@ function parseModifiers(pref) {
 }
 
 // src/resources/2013/Florist.ts
-function _toConsumableArray13(r) {
-  return _arrayWithoutHoles13(r) || _iterableToArray13(r) || _unsupportedIterableToArray14(r) || _nonIterableSpread13();
+function _toConsumableArray12(r) {
+  return _arrayWithoutHoles12(r) || _iterableToArray12(r) || _unsupportedIterableToArray14(r) || _nonIterableSpread12();
 }
-function _nonIterableSpread13() {
+function _nonIterableSpread12() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray14(r, a) {
@@ -8707,10 +8698,10 @@ function _unsupportedIterableToArray14(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray14(r, a) : void 0;
   }
 }
-function _iterableToArray13(r) {
+function _iterableToArray12(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles13(r) {
+function _arrayWithoutHoles12(r) {
   if (Array.isArray(r)) return _arrayLikeToArray14(r);
 }
 function _arrayLikeToArray14(r, a) {
@@ -8807,7 +8798,7 @@ var Flower = /* @__PURE__ */ function() {
       }).map(function(modifier) {
         return typeof modifier == "string" ? {} : modifier;
       });
-      return mergeModifiers.apply(void 0, _toConsumableArray13(modifiers2));
+      return mergeModifiers.apply(void 0, _toConsumableArray12(modifiers2));
     }
   }]);
 }();
@@ -10605,10 +10596,10 @@ __export(Robortender_exports, {
 init_kolmafia_polyfill();
 var import_kolmafia40 = require("kolmafia");
 var _templateObject180, _templateObject260, _templateObject347, _templateObject441, _templateObject530, _templateObject628, _templateObject725, _templateObject821, _templateObject917, _templateObject1016, _templateObject1115, _templateObject1214, _templateObject1313, _templateObject1413, _templateObject1512, _templateObject1612, _templateObject1712, _templateObject1812, _templateObject1912, _templateObject2012, _templateObject2116, _templateObject2214, _templateObject2313, _templateObject2412, _templateObject2511, _templateObject2610, _templateObject2710, _templateObject288, _templateObject297, _templateObject307, _templateObject3112, _templateObject3211, _templateObject3310, _templateObject348, _templateObject357, _templateObject367, _templateObject377;
-function _toConsumableArray14(r) {
-  return _arrayWithoutHoles14(r) || _iterableToArray14(r) || _unsupportedIterableToArray21(r) || _nonIterableSpread14();
+function _toConsumableArray13(r) {
+  return _arrayWithoutHoles13(r) || _iterableToArray13(r) || _unsupportedIterableToArray21(r) || _nonIterableSpread13();
 }
-function _nonIterableSpread14() {
+function _nonIterableSpread13() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray21(r, a) {
@@ -10618,10 +10609,10 @@ function _unsupportedIterableToArray21(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray21(r, a) : void 0;
   }
 }
-function _iterableToArray14(r) {
+function _iterableToArray13(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles14(r) {
+function _arrayWithoutHoles13(r) {
   if (Array.isArray(r)) return _arrayLikeToArray21(r);
 }
 function _arrayLikeToArray21(r, a) {
@@ -10666,7 +10657,7 @@ function dropChance() {
   var _dropNumber, dropNumber = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : get("_roboDrops");
   return (_dropNumber = [1, 0.5, 0.4, 0.4, 0.4, 0.3, 0.3, 0.3][dropNumber]) !== null && _dropNumber !== void 0 ? _dropNumber : 0.2;
 }
-var minorDrinks = $items(_templateObject367 || (_templateObject367 = _taggedTemplateLiteral31(["literal grasshopper, double entendre, Phlegethon, Siberian sunrise, mentholated wine, low tide martini, shroomtini, morning dew, whiskey squeeze, great old fashioned, Gnomish sagngria, vodka stinger, extremely slippery nipple, piscatini, Churchill, soilzerac, London frog, nothingtini"]))), majorDrinks = $items(_templateObject377 || (_templateObject377 = _taggedTemplateLiteral31(["eighth plague, single entendre, reverse Tantalus, elemental caipiroska, Feliz Navidad, Bloody Nora, moreltini, hell in a bucket, Newark, R'lyeh, Gnollish sangria, vodka barracuda, Mysterious Island iced tea, drive-by shooting, gunner's daughter, dirt julep, Simepore slime, Phil Collins"]))), drinks = [].concat(_toConsumableArray14(minorDrinks), _toConsumableArray14(majorDrinks));
+var minorDrinks = $items(_templateObject367 || (_templateObject367 = _taggedTemplateLiteral31(["literal grasshopper, double entendre, Phlegethon, Siberian sunrise, mentholated wine, low tide martini, shroomtini, morning dew, whiskey squeeze, great old fashioned, Gnomish sagngria, vodka stinger, extremely slippery nipple, piscatini, Churchill, soilzerac, London frog, nothingtini"]))), majorDrinks = $items(_templateObject377 || (_templateObject377 = _taggedTemplateLiteral31(["eighth plague, single entendre, reverse Tantalus, elemental caipiroska, Feliz Navidad, Bloody Nora, moreltini, hell in a bucket, Newark, R'lyeh, Gnollish sangria, vodka barracuda, Mysterious Island iced tea, drive-by shooting, gunner's daughter, dirt julep, Simepore slime, Phil Collins"]))), drinks = [].concat(_toConsumableArray13(minorDrinks), _toConsumableArray13(majorDrinks));
 function currentDrinks() {
   var pref = get("_roboDrinks");
   return pref ? pref.split(",").filter(function(x) {
@@ -11835,10 +11826,10 @@ function _iterableToArrayLimit12(r, l) {
 function _arrayWithHoles12(r) {
   if (Array.isArray(r)) return r;
 }
-function _toConsumableArray15(r) {
-  return _arrayWithoutHoles15(r) || _iterableToArray15(r) || _unsupportedIterableToArray23(r) || _nonIterableSpread15();
+function _toConsumableArray14(r) {
+  return _arrayWithoutHoles14(r) || _iterableToArray14(r) || _unsupportedIterableToArray23(r) || _nonIterableSpread14();
 }
-function _nonIterableSpread15() {
+function _nonIterableSpread14() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray23(r, a) {
@@ -11848,10 +11839,10 @@ function _unsupportedIterableToArray23(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray23(r, a) : void 0;
   }
 }
-function _iterableToArray15(r) {
+function _iterableToArray14(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles15(r) {
+function _arrayWithoutHoles14(r) {
   if (Array.isArray(r)) return _arrayLikeToArray23(r);
 }
 function _arrayLikeToArray23(r, a) {
@@ -11859,7 +11850,7 @@ function _arrayLikeToArray23(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-var familiar8 = import_kolmafia49.Familiar.get("Red-Nosed Snapper"), phylumItem = /* @__PURE__ */ new Map([[import_kolmafia49.Phylum.get("beast"), import_kolmafia49.Item.get("patch of extra-warm fur")], [import_kolmafia49.Phylum.get("bug"), import_kolmafia49.Item.get("a bug's lymph")], [import_kolmafia49.Phylum.get("constellation"), import_kolmafia49.Item.get("micronova")], [import_kolmafia49.Phylum.get("construct"), import_kolmafia49.Item.get("industrial lubricant")], [import_kolmafia49.Phylum.get("demon"), import_kolmafia49.Item.get("infernal snowball")], [import_kolmafia49.Phylum.get("dude"), import_kolmafia49.Item.get("human musk")], [import_kolmafia49.Phylum.get("elemental"), import_kolmafia49.Item.get("livid energy")], [import_kolmafia49.Phylum.get("elf"), import_kolmafia49.Item.get("peppermint syrup")], [import_kolmafia49.Phylum.get("fish"), import_kolmafia49.Item.get("fish sauce")], [import_kolmafia49.Phylum.get("goblin"), import_kolmafia49.Item.get("guffin")], [import_kolmafia49.Phylum.get("hippy"), import_kolmafia49.Item.get("organic potpourri")], [import_kolmafia49.Phylum.get("hobo"), import_kolmafia49.Item.get("beggin' cologne")], [import_kolmafia49.Phylum.get("horror"), import_kolmafia49.Item.get("powdered madness")], [import_kolmafia49.Phylum.get("humanoid"), import_kolmafia49.Item.get("vial of humanoid growth hormone")], [import_kolmafia49.Phylum.get("mer-kin"), import_kolmafia49.Item.get("Mer-kin eyedrops")], [import_kolmafia49.Phylum.get("orc"), import_kolmafia49.Item.get("boot flask")], [import_kolmafia49.Phylum.get("penguin"), import_kolmafia49.Item.get("envelope full of Meat")], [import_kolmafia49.Phylum.get("pirate"), import_kolmafia49.Item.get("Shantix\u2122")], [import_kolmafia49.Phylum.get("plant"), import_kolmafia49.Item.get("goodberry")], [import_kolmafia49.Phylum.get("slime"), import_kolmafia49.Item.get("extra-strength goo")], [import_kolmafia49.Phylum.get("undead"), import_kolmafia49.Item.get("unfinished pleasure")], [import_kolmafia49.Phylum.get("weird"), import_kolmafia49.Item.get("non-Euclidean angle")]]), itemPhylum = new Map(_toConsumableArray15(phylumItem).map(function(_ref) {
+var familiar8 = import_kolmafia49.Familiar.get("Red-Nosed Snapper"), phylumItem = /* @__PURE__ */ new Map([[import_kolmafia49.Phylum.get("beast"), import_kolmafia49.Item.get("patch of extra-warm fur")], [import_kolmafia49.Phylum.get("bug"), import_kolmafia49.Item.get("a bug's lymph")], [import_kolmafia49.Phylum.get("constellation"), import_kolmafia49.Item.get("micronova")], [import_kolmafia49.Phylum.get("construct"), import_kolmafia49.Item.get("industrial lubricant")], [import_kolmafia49.Phylum.get("demon"), import_kolmafia49.Item.get("infernal snowball")], [import_kolmafia49.Phylum.get("dude"), import_kolmafia49.Item.get("human musk")], [import_kolmafia49.Phylum.get("elemental"), import_kolmafia49.Item.get("livid energy")], [import_kolmafia49.Phylum.get("elf"), import_kolmafia49.Item.get("peppermint syrup")], [import_kolmafia49.Phylum.get("fish"), import_kolmafia49.Item.get("fish sauce")], [import_kolmafia49.Phylum.get("goblin"), import_kolmafia49.Item.get("guffin")], [import_kolmafia49.Phylum.get("hippy"), import_kolmafia49.Item.get("organic potpourri")], [import_kolmafia49.Phylum.get("hobo"), import_kolmafia49.Item.get("beggin' cologne")], [import_kolmafia49.Phylum.get("horror"), import_kolmafia49.Item.get("powdered madness")], [import_kolmafia49.Phylum.get("humanoid"), import_kolmafia49.Item.get("vial of humanoid growth hormone")], [import_kolmafia49.Phylum.get("mer-kin"), import_kolmafia49.Item.get("Mer-kin eyedrops")], [import_kolmafia49.Phylum.get("orc"), import_kolmafia49.Item.get("boot flask")], [import_kolmafia49.Phylum.get("penguin"), import_kolmafia49.Item.get("envelope full of Meat")], [import_kolmafia49.Phylum.get("pirate"), import_kolmafia49.Item.get("Shantix\u2122")], [import_kolmafia49.Phylum.get("plant"), import_kolmafia49.Item.get("goodberry")], [import_kolmafia49.Phylum.get("slime"), import_kolmafia49.Item.get("extra-strength goo")], [import_kolmafia49.Phylum.get("undead"), import_kolmafia49.Item.get("unfinished pleasure")], [import_kolmafia49.Phylum.get("weird"), import_kolmafia49.Item.get("non-Euclidean angle")]]), itemPhylum = new Map(_toConsumableArray14(phylumItem).map(function(_ref) {
   var _ref2 = _slicedToArray12(_ref, 2), phylum = _ref2[0], item16 = _ref2[1];
   return [item16, phylum];
 }));
@@ -12052,10 +12043,10 @@ function _iterableToArrayLimit13(r, l) {
 function _arrayWithHoles13(r) {
   if (Array.isArray(r)) return r;
 }
-function _toConsumableArray16(r) {
-  return _arrayWithoutHoles16(r) || _iterableToArray16(r) || _unsupportedIterableToArray24(r) || _nonIterableSpread16();
+function _toConsumableArray15(r) {
+  return _arrayWithoutHoles15(r) || _iterableToArray15(r) || _unsupportedIterableToArray24(r) || _nonIterableSpread15();
 }
-function _nonIterableSpread16() {
+function _nonIterableSpread15() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray24(r, a) {
@@ -12065,10 +12056,10 @@ function _unsupportedIterableToArray24(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray24(r, a) : void 0;
   }
 }
-function _iterableToArray16(r) {
+function _iterableToArray15(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles16(r) {
+function _arrayWithoutHoles15(r) {
   if (Array.isArray(r)) return _arrayLikeToArray24(r);
 }
 function _arrayLikeToArray24(r, a) {
@@ -12167,7 +12158,7 @@ var ingredientToPlatinumCocktail = /* @__PURE__ */ new Map([[$item(_templateObje
 function getCheapestPlatinumCocktail() {
   var freeCraft = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !0;
   return freeCraft ? maxBy(Array.from(ingredientToPlatinumCocktail), function(ingredientAndCocktail) {
-    return Math.min.apply(Math, _toConsumableArray16(ingredientAndCocktail.map(function(item16) {
+    return Math.min.apply(Math, _toConsumableArray15(ingredientAndCocktail.map(function(item16) {
       return (0, import_kolmafia51.mallPrice)(item16);
     })));
   }, !0)[1] : maxBy(Array.from(ingredientToPlatinumCocktail), function(_ref) {
@@ -12218,10 +12209,10 @@ __export(RetroCape_exports, {
 init_kolmafia_polyfill();
 var import_kolmafia52 = require("kolmafia");
 var _templateObject301, _templateObject2102, _templateObject369, _templateObject457, _templateObject538, _templateObject634, _templateObject729;
-function _toConsumableArray17(r) {
-  return _arrayWithoutHoles17(r) || _iterableToArray17(r) || _unsupportedIterableToArray25(r) || _nonIterableSpread17();
+function _toConsumableArray16(r) {
+  return _arrayWithoutHoles16(r) || _iterableToArray16(r) || _unsupportedIterableToArray25(r) || _nonIterableSpread16();
 }
-function _nonIterableSpread17() {
+function _nonIterableSpread16() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray25(r, a) {
@@ -12231,10 +12222,10 @@ function _unsupportedIterableToArray25(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray25(r, a) : void 0;
   }
 }
-function _iterableToArray17(r) {
+function _iterableToArray16(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles17(r) {
+function _arrayWithoutHoles16(r) {
   if (Array.isArray(r)) return _arrayLikeToArray25(r);
 }
 function _arrayLikeToArray25(r, a) {
@@ -12340,7 +12331,7 @@ function getModifier2() {
 var skills = /* @__PURE__ */ new Map([[$skill(_templateObject2102 || (_templateObject2102 = _taggedTemplateLiteral41(["Smooch of the Daywalker"]))), ["vampire", "kiss"]], [$skill(_templateObject369 || (_templateObject369 = _taggedTemplateLiteral41(["Slay the Dead"]))), ["vampire", "kill"]], [$skill(_templateObject457 || (_templateObject457 = _taggedTemplateLiteral41(["Unleash the Devil's Kiss"]))), ["heck", "kiss"]], [$skill(_templateObject538 || (_templateObject538 = _taggedTemplateLiteral41(["Deploy Robo-Handcuffs"]))), ["robot", "hold"]], [$skill(_templateObject634 || (_templateObject634 = _taggedTemplateLiteral41(["Blow a Robo-Kiss"]))), ["robot", "kiss"]], [$skill(_templateObject729 || (_templateObject729 = _taggedTemplateLiteral41(["Precision Shot"]))), ["robot", "kill"]]]);
 function tuneToSkill(skill) {
   var setting = skills.get(skill);
-  return !setting || !have38() ? !1 : (set2.apply(void 0, _toConsumableArray17(setting)), [currentHero(), currentMode()].every(function(element, index) {
+  return !setting || !have38() ? !1 : (set2.apply(void 0, _toConsumableArray16(setting)), [currentHero(), currentMode()].every(function(element, index) {
     return element === setting[index];
   }));
 }
@@ -13984,10 +13975,10 @@ function _iterableToArrayLimit17(r, l) {
 function _arrayWithHoles17(r) {
   if (Array.isArray(r)) return r;
 }
-function _toConsumableArray18(r) {
-  return _arrayWithoutHoles18(r) || _iterableToArray18(r) || _unsupportedIterableToArray29(r) || _nonIterableSpread18();
+function _toConsumableArray17(r) {
+  return _arrayWithoutHoles17(r) || _iterableToArray17(r) || _unsupportedIterableToArray29(r) || _nonIterableSpread17();
 }
-function _nonIterableSpread18() {
+function _nonIterableSpread17() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray29(r, a) {
@@ -13997,10 +13988,10 @@ function _unsupportedIterableToArray29(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray29(r, a) : void 0;
   }
 }
-function _iterableToArray18(r) {
+function _iterableToArray17(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles18(r) {
+function _arrayWithoutHoles17(r) {
   if (Array.isArray(r)) return _arrayLikeToArray29(r);
 }
 function _arrayLikeToArray29(r, a) {
@@ -14039,7 +14030,7 @@ function toCombinationString(combination) {
 function submit() {
   for (var _len2 = arguments.length, combination = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++)
     combination[_key2] = arguments[_key2];
-  return available5.apply(void 0, _toConsumableArray18(toCombination(combination))) ? (0, import_kolmafia70.cliExecute)("mayam rings ".concat(combination.join(" ").replace(/yam\d/g, "yam"))) : !1;
+  return available5.apply(void 0, _toConsumableArray17(toCombination(combination))) ? (0, import_kolmafia70.cliExecute)("mayam rings ".concat(combination.join(" ").replace(/yam\d/g, "yam"))) : !1;
 }
 var RESONANCES = Object.freeze({
   "eye yam2 eyepatch yam4": $item(_templateObject2122 || (_templateObject2122 = _taggedTemplateLiteral57(["Mayam spinach"]))),
@@ -14056,14 +14047,14 @@ var RESONANCES = Object.freeze({
 }), RESONANCE_KEYS = Object.keys(RESONANCES);
 function resonanceFor(target) {
   var _ref, _find;
-  return (_ref = (_find = _toConsumableArray18(Object.entries(RESONANCES)).find(function(_ref2) {
+  return (_ref = (_find = _toConsumableArray17(Object.entries(RESONANCES)).find(function(_ref2) {
     var _ref3 = _slicedToArray17(_ref2, 2), value = _ref3[1];
     return value === target;
   })) === null || _find === void 0 ? void 0 : _find[0].split(" ")) !== null && _ref !== void 0 ? _ref : null;
 }
 function resonanceAvailable(target) {
   var resonance = resonanceFor(target);
-  return !!resonance && available5.apply(void 0, _toConsumableArray18(resonance));
+  return !!resonance && available5.apply(void 0, _toConsumableArray17(resonance));
 }
 function getResonanceResult() {
   for (var _len3 = arguments.length, combination = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++)
@@ -14287,10 +14278,10 @@ function _iterableToArrayLimit18(r, l) {
 function _arrayWithHoles18(r) {
   if (Array.isArray(r)) return r;
 }
-function _toConsumableArray19(r) {
-  return _arrayWithoutHoles19(r) || _iterableToArray19(r) || _unsupportedIterableToArray30(r) || _nonIterableSpread19();
+function _toConsumableArray18(r) {
+  return _arrayWithoutHoles18(r) || _iterableToArray18(r) || _unsupportedIterableToArray30(r) || _nonIterableSpread18();
 }
-function _nonIterableSpread19() {
+function _nonIterableSpread18() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray30(r, a) {
@@ -14300,10 +14291,10 @@ function _unsupportedIterableToArray30(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray30(r, a) : void 0;
   }
 }
-function _iterableToArray19(r) {
+function _iterableToArray18(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles19(r) {
+function _arrayWithoutHoles18(r) {
   if (Array.isArray(r)) return _arrayLikeToArray30(r);
 }
 function _arrayLikeToArray30(r, a) {
@@ -14323,9 +14314,9 @@ function have60() {
 }
 var RESOURCES = ["Spice", "Rum", "Anchor", "Mast", "Silk", "Gold"], RECIPES = /* @__PURE__ */ new Map([[$item(_templateObject2125 || (_templateObject2125 = _taggedTemplateLiteral61(["deft pirate hook"]))), [0, 0, 1, 1, 0, 1]], [$item(_templateObject3107 || (_templateObject3107 = _taggedTemplateLiteral61(["iron tricorn hat"]))), [0, 0, 2, 1, 0, 0]], [$item(_templateObject486 || (_templateObject486 = _taggedTemplateLiteral61(["jolly roger flag"]))), [0, 1, 0, 1, 1, 0]], [$item(_templateObject548 || (_templateObject548 = _taggedTemplateLiteral61(["sleeping profane parrot"]))), [15, 3, 0, 0, 2, 1]], [$item(_templateObject641 || (_templateObject641 = _taggedTemplateLiteral61(["pirrrate's currrse"]))), [2, 2, 0, 0, 0, 0]], [$item(_templateObject738 || (_templateObject738 = _taggedTemplateLiteral61(["tankard of spiced rum"]))), [1, 2, 0, 0, 0, 0]], [$item(_templateObject834 || (_templateObject834 = _taggedTemplateLiteral61(["tankard of spiced Goldschlepper"]))), [0, 2, 0, 0, 0, 1]], [$item(_templateObject927 || (_templateObject927 = _taggedTemplateLiteral61(["packaged luxury garment"]))), [0, 0, 0, 0, 3, 2]], [$item(_templateObject1024 || (_templateObject1024 = _taggedTemplateLiteral61(["harpoon"]))), [0, 0, 0, 2, 0, 0]], [$item(_templateObject1122 || (_templateObject1122 = _taggedTemplateLiteral61(["chili powder cutlass"]))), [5, 0, 1, 0, 0, 0]], [$item(_templateObject1221 || (_templateObject1221 = _taggedTemplateLiteral61(["cursed Aztec tamale"]))), [2, 0, 0, 0, 0, 0]], [$item(_templateObject1319 || (_templateObject1319 = _taggedTemplateLiteral61(["jolly roger tattoo kit"]))), [0, 6, 1, 1, 0, 6]], [$item(_templateObject1418 || (_templateObject1418 = _taggedTemplateLiteral61(["golden pet rock"]))), [0, 0, 0, 0, 0, 7]], [$item(_templateObject1516 || (_templateObject1516 = _taggedTemplateLiteral61(["groggles"]))), [0, 6, 0, 0, 0, 0]], [$item(_templateObject1616 || (_templateObject1616 = _taggedTemplateLiteral61(["pirate dinghy"]))), [0, 0, 1, 1, 1, 0]], [$item(_templateObject1716 || (_templateObject1716 = _taggedTemplateLiteral61(["anchor bomb"]))), [0, 1, 3, 1, 0, 1]], [$item(_templateObject1816 || (_templateObject1816 = _taggedTemplateLiteral61(["silky pirate drawers"]))), [0, 0, 0, 0, 2, 0]], [$item(_templateObject1915 || (_templateObject1915 = _taggedTemplateLiteral61(["spices"]))), [1, 0, 0, 0, 0, 0]]]);
 function allRecipes() {
-  return new Map(_toConsumableArray19(RECIPES.entries()).map(function(_ref) {
+  return new Map(_toConsumableArray18(RECIPES.entries()).map(function(_ref) {
     var _ref2 = _slicedToArray18(_ref, 2), item16 = _ref2[0], recipe = _ref2[1];
-    return [item16, _toConsumableArray19(recipe)];
+    return [item16, _toConsumableArray18(recipe)];
   }));
 }
 var defaultAmount = function(resource) {
@@ -14339,7 +14330,7 @@ function amount(resource) {
 }
 function recipeFor(item16) {
   var result = RECIPES.get(item16);
-  return result ? _toConsumableArray19(result) : null;
+  return result ? _toConsumableArray18(result) : null;
 }
 function currentResources() {
   return collect(), RESOURCES.map(amount);
@@ -14943,16 +14934,16 @@ function _createForOfIteratorHelper8(r, e) {
     }
   } };
 }
-function _toConsumableArray20(r) {
-  return _arrayWithoutHoles20(r) || _iterableToArray20(r) || _unsupportedIterableToArray31(r) || _nonIterableSpread20();
+function _toConsumableArray19(r) {
+  return _arrayWithoutHoles19(r) || _iterableToArray19(r) || _unsupportedIterableToArray31(r) || _nonIterableSpread19();
 }
-function _nonIterableSpread20() {
+function _nonIterableSpread19() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray20(r) {
+function _iterableToArray19(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles20(r) {
+function _arrayWithoutHoles19(r) {
   if (Array.isArray(r)) return _arrayLikeToArray31(r);
 }
 function _slicedToArray19(r, e) {
@@ -15034,11 +15025,11 @@ function sumEquipmentPower() {
 function getUseableClothes() {
   var buyItems = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !0, availableItems = import_kolmafia80.Item.all().filter(function(i) {
     return (0, import_kolmafia80.canEquip)(i) && (have(i) || buyItems && (0, import_kolmafia80.npcPrice)(i) > 0);
-  }), useableHats = have($familiar(_templateObject1223 || (_templateObject1223 = _taggedTemplateLiteral67(["Mad Hatrack"])))) ? [].concat(_toConsumableArray20(availableItems.filter(function(i) {
+  }), useableHats = have($familiar(_templateObject1223 || (_templateObject1223 = _taggedTemplateLiteral67(["Mad Hatrack"])))) ? [].concat(_toConsumableArray19(availableItems.filter(function(i) {
     return (0, import_kolmafia80.toSlot)(i) === $slot(_templateObject1321 || (_templateObject1321 = _taggedTemplateLiteral67(["hat"])));
-  })), [$item.none]) : [beret], useablePants = [].concat(_toConsumableArray20(availableItems.filter(function(i) {
+  })), [$item.none]) : [beret], useablePants = [].concat(_toConsumableArray19(availableItems.filter(function(i) {
     return (0, import_kolmafia80.toSlot)(i) === $slot(_templateObject1420 || (_templateObject1420 = _taggedTemplateLiteral67(["pants"])));
-  })), [$item.none]), useableShirts = [].concat(_toConsumableArray20(availableItems.filter(function(i) {
+  })), [$item.none]), useableShirts = [].concat(_toConsumableArray19(availableItems.filter(function(i) {
     return (0, import_kolmafia80.toSlot)(i) === $slot(_templateObject1518 || (_templateObject1518 = _taggedTemplateLiteral67(["shirt"])));
   })), [$item.none]);
   return {
@@ -15048,14 +15039,14 @@ function getUseableClothes() {
   };
 }
 function availablePowersums(_ref3) {
-  var _ref3$buyItems = _ref3.buyItems, buyItems = _ref3$buyItems === void 0 ? !0 : _ref3$buyItems, _ref3$hammerTime = _ref3.hammerTime, hammerTime = _ref3$hammerTime === void 0 ? have($effect(_templateObject1618 || (_templateObject1618 = _taggedTemplateLiteral67(["Hammertime"])))) : _ref3$hammerTime, _getUseableClothes = getUseableClothes(buyItems), useableHats = _getUseableClothes.useableHats, useablePants = _getUseableClothes.useablePants, useableShirts = _getUseableClothes.useableShirts, hatPowers = _toConsumableArray20(new Set(useableHats.map(function(i) {
+  var _ref3$buyItems = _ref3.buyItems, buyItems = _ref3$buyItems === void 0 ? !0 : _ref3$buyItems, _ref3$hammerTime = _ref3.hammerTime, hammerTime = _ref3$hammerTime === void 0 ? have($effect(_templateObject1618 || (_templateObject1618 = _taggedTemplateLiteral67(["Hammertime"])))) : _ref3$hammerTime, _getUseableClothes = getUseableClothes(buyItems), useableHats = _getUseableClothes.useableHats, useablePants = _getUseableClothes.useablePants, useableShirts = _getUseableClothes.useableShirts, hatPowers = _toConsumableArray19(new Set(useableHats.map(function(i) {
     return getEffectivePower(i, hammerTime);
-  }))), pantPowers = _toConsumableArray20(new Set(useablePants.map(function(i) {
+  }))), pantPowers = _toConsumableArray19(new Set(useablePants.map(function(i) {
     return getEffectivePower(i, hammerTime);
-  }))), shirtPowers = _toConsumableArray20(new Set(useableShirts.map(function(i) {
+  }))), shirtPowers = _toConsumableArray19(new Set(useableShirts.map(function(i) {
     return getEffectivePower(i, hammerTime);
   })));
-  return _toConsumableArray20(new Set(hatPowers.flatMap(function(hat) {
+  return _toConsumableArray19(new Set(hatPowers.flatMap(function(hat) {
     return pantPowers.flatMap(function(pant) {
       return shirtPowers.flatMap(function(shirt) {
         return hat + pant + shirt;
@@ -15103,7 +15094,7 @@ var validateItems = function(arr, maxPower) {
   } finally {
     _iterator.f();
   }
-  return _toConsumableArray20(map.values());
+  return _toConsumableArray19(map.values());
 }, relevantSlots = ["hat", "pants", "shirt"], functionalPrice = function(item16) {
   return have(item16) || item16 === import_kolmafia80.Item.none ? 0 : (0, import_kolmafia80.npcPrice)(item16);
 }, outfitPrice = function(outfit2) {
@@ -15384,10 +15375,10 @@ function _iterableToArrayLimit20(r, l) {
 function _arrayWithHoles20(r) {
   if (Array.isArray(r)) return r;
 }
-function _toConsumableArray21(r) {
-  return _arrayWithoutHoles21(r) || _iterableToArray21(r) || _unsupportedIterableToArray32(r) || _nonIterableSpread21();
+function _toConsumableArray20(r) {
+  return _arrayWithoutHoles20(r) || _iterableToArray20(r) || _unsupportedIterableToArray32(r) || _nonIterableSpread20();
 }
-function _nonIterableSpread21() {
+function _nonIterableSpread20() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray32(r, a) {
@@ -15397,10 +15388,10 @@ function _unsupportedIterableToArray32(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray32(r, a) : void 0;
   }
 }
-function _iterableToArray21(r) {
+function _iterableToArray20(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles21(r) {
+function _arrayWithoutHoles20(r) {
   if (Array.isArray(r)) return _arrayLikeToArray32(r);
 }
 function _arrayLikeToArray32(r, a) {
@@ -15417,7 +15408,7 @@ function have69() {
 }
 function expectedBones(target) {
   var _BONE_PHYLA$get;
-  return !have69() || get("_knuckleboneDrops") >= 100 ? 0 : target instanceof import_kolmafia83.Location ? expectedBones(adventureTargetToWeightedMap(target)) : target instanceof Map ? sum(_toConsumableArray21(target.entries()), function(_ref) {
+  return !have69() || get("_knuckleboneDrops") >= 100 ? 0 : target instanceof import_kolmafia83.Location ? expectedBones(adventureTargetToWeightedMap(target)) : target instanceof Map ? sum(_toConsumableArray20(target.entries()), function(_ref) {
     var _ref2 = _slicedToArray20(_ref, 2), monster = _ref2[0], rate = _ref2[1];
     return rate * expectedBones(monster);
   }) : target.attributes.includes("SKELETON") ? 0.9 : (_BONE_PHYLA$get = BONE_PHYLA.get(target.phylum)) !== null && _BONE_PHYLA$get !== void 0 ? _BONE_PHYLA$get : 0;
@@ -15591,10 +15582,10 @@ function _createForOfIteratorHelper9(r, e) {
     }
   } };
 }
-function _toConsumableArray22(r) {
-  return _arrayWithoutHoles22(r) || _iterableToArray22(r) || _unsupportedIterableToArray33(r) || _nonIterableSpread22();
+function _toConsumableArray21(r) {
+  return _arrayWithoutHoles21(r) || _iterableToArray21(r) || _unsupportedIterableToArray33(r) || _nonIterableSpread21();
 }
-function _nonIterableSpread22() {
+function _nonIterableSpread21() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray33(r, a) {
@@ -15604,10 +15595,10 @@ function _unsupportedIterableToArray33(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray33(r, a) : void 0;
   }
 }
-function _iterableToArray22(r) {
+function _iterableToArray21(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles22(r) {
+function _arrayWithoutHoles21(r) {
   if (Array.isArray(r)) return _arrayLikeToArray33(r);
 }
 function _arrayLikeToArray33(r, a) {
@@ -15621,7 +15612,7 @@ function _taggedTemplateLiteral73(e, t) {
 function have72() {
   return have($item(_templateObject509 || (_templateObject509 = _taggedTemplateLiteral73(["Cup of 13s"]))));
 }
-var RESULTS = Object.freeze([].concat(_toConsumableArray22($stats(_templateObject2138 || (_templateObject2138 = _taggedTemplateLiteral73(["Muscle, Mysticality, Moxie"])))), _toConsumableArray22($effects(_templateObject3122 || (_templateObject3122 = _taggedTemplateLiteral73(["Runneth Over, Runneth On Empty, Runneth Wild, Runneth With The Pack, Runneth a Tight Ship, Runneth a Fever, Runneth Cold, Runneth On Fumes, Runneth For Thy Life, Runneth Into Thine Ex"]))))));
+var RESULTS = Object.freeze([].concat(_toConsumableArray21($stats(_templateObject2138 || (_templateObject2138 = _taggedTemplateLiteral73(["Muscle, Mysticality, Moxie"])))), _toConsumableArray21($effects(_templateObject3122 || (_templateObject3122 = _taggedTemplateLiteral73(["Runneth Over, Runneth On Empty, Runneth Wild, Runneth With The Pack, Runneth a Tight Ship, Runneth a Fever, Runneth Cold, Runneth On Fumes, Runneth For Thy Life, Runneth Into Thine Ex"]))))));
 function resultFrom(item16) {
   var result = RESULTS[(0, import_kolmafia85.heartstoneStringLength)((0, import_kolmafia85.entityDecode)(item16.name)) % 13], adventures = adventuresFrom(item16), base = (0, import_kolmafia85.cupOf13sTier)(item16) - adventures;
   return [result, (result instanceof import_kolmafia85.Stat ? 50 : 20) * base];
@@ -16003,10 +15994,10 @@ function _createForOfIteratorHelper11(r, e) {
     }
   } };
 }
-function _toConsumableArray23(r) {
-  return _arrayWithoutHoles23(r) || _iterableToArray23(r) || _unsupportedIterableToArray35(r) || _nonIterableSpread23();
+function _toConsumableArray22(r) {
+  return _arrayWithoutHoles22(r) || _iterableToArray22(r) || _unsupportedIterableToArray35(r) || _nonIterableSpread22();
 }
-function _nonIterableSpread23() {
+function _nonIterableSpread22() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray35(r, a) {
@@ -16016,10 +16007,10 @@ function _unsupportedIterableToArray35(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray35(r, a) : void 0;
   }
 }
-function _iterableToArray23(r) {
+function _iterableToArray22(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles23(r) {
+function _arrayWithoutHoles22(r) {
   if (Array.isArray(r)) return _arrayLikeToArray35(r);
 }
 function _arrayLikeToArray35(r, a) {
@@ -16093,7 +16084,7 @@ var MONSTER_PATTERN = /^Fight (.+) at position \d+,\d+$/, ITEM_PATTERN = /^Take 
   wine: $item(_templateObject561 || (_templateObject561 = _taggedTemplateLiteral76(["black garden ros\xE9"])))
 };
 function appendChoice(choices2, key, choice) {
-  return _objectSpread9(_objectSpread9({}, choices2), {}, _defineProperty18({}, key, [].concat(_toConsumableArray23(choices2[key]), [choice])));
+  return _objectSpread9(_objectSpread9({}, choices2), {}, _defineProperty18({}, key, [].concat(_toConsumableArray22(choices2[key]), [choice])));
 }
 function getChoices() {
   return Object.values((0, import_kolmafia87.availableChoiceExtras)()).reduce(function(choices2, _ref) {
@@ -16458,16 +16449,16 @@ function _createForOfIteratorHelper12(r, e) {
     }
   } };
 }
-function _toConsumableArray24(r) {
-  return _arrayWithoutHoles24(r) || _iterableToArray24(r) || _unsupportedIterableToArray37(r) || _nonIterableSpread24();
+function _toConsumableArray23(r) {
+  return _arrayWithoutHoles23(r) || _iterableToArray23(r) || _unsupportedIterableToArray37(r) || _nonIterableSpread23();
 }
-function _nonIterableSpread24() {
+function _nonIterableSpread23() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray24(r) {
+function _iterableToArray23(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles24(r) {
+function _arrayWithoutHoles23(r) {
   if (Array.isArray(r)) return _arrayLikeToArray37(r);
 }
 function ownKeys10(e, r) {
@@ -16718,12 +16709,12 @@ function ascend(options) {
     throw new AscendError("Invalid astral consumable: ".concat(consumable));
   if (!$items(_templateObject756 || (_templateObject756 = _taggedTemplateLiteral84(["none, astral bludgeon, astral shield, astral chapeau, astral bracer, astral longbow, astral shorts, astral mace, astral trousers, astral ring, astral statuette, astral pistol, astral mask, astral pet sweater, astral shirt, astral belt"]))).includes(pet))
     throw new AscendError("Invalid astral pet: ".concat(pet));
-  var unownedSkills = _toConsumableArray24((_permOptions$permSkil = permOptions == null ? void 0 : permOptions.permSkills.keys()) !== null && _permOptions$permSkil !== void 0 ? _permOptions$permSkil : []).filter(function(skill2) {
+  var unownedSkills = _toConsumableArray23((_permOptions$permSkil = permOptions == null ? void 0 : permOptions.permSkills.keys()) !== null && _permOptions$permSkil !== void 0 ? _permOptions$permSkil : []).filter(function(skill2) {
     return !(0, import_kolmafia88.haveSkill)(skill2);
   });
   if (unownedSkills.length)
     throw new AscendError("You're trying to perm the following skills, but don't actually have them: ".concat(unownedSkills.join(", ")));
-  var unpermableSkills = _toConsumableArray24((_permOptions$permSkil2 = permOptions == null ? void 0 : permOptions.permSkills.keys()) !== null && _permOptions$permSkil2 !== void 0 ? _permOptions$permSkil2 : []).filter(function(skill2) {
+  var unpermableSkills = _toConsumableArray23((_permOptions$permSkil2 = permOptions == null ? void 0 : permOptions.permSkills.keys()) !== null && _permOptions$permSkil2 !== void 0 ? _permOptions$permSkil2 : []).filter(function(skill2) {
     return !skill2.permable;
   });
   if (unpermableSkills.length)
@@ -17239,16 +17230,16 @@ var EncodingMode;
 
 // src/Clan.ts
 var import_kolmafia89 = require("kolmafia");
-function _toConsumableArray25(r) {
-  return _arrayWithoutHoles25(r) || _iterableToArray25(r) || _unsupportedIterableToArray38(r) || _nonIterableSpread25();
+function _toConsumableArray24(r) {
+  return _arrayWithoutHoles24(r) || _iterableToArray24(r) || _unsupportedIterableToArray38(r) || _nonIterableSpread24();
 }
-function _nonIterableSpread25() {
+function _nonIterableSpread24() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray25(r) {
+function _iterableToArray24(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles25(r) {
+function _arrayWithoutHoles24(r) {
   if (Array.isArray(r)) return _arrayLikeToArray38(r);
 }
 function _createForOfIteratorHelper13(r, e) {
@@ -17572,7 +17563,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
           _iterator.f();
         }
         (0, import_kolmafia89.refreshStash)();
-        for (var _i = 0, _arr = [item16].concat(_toConsumableArray25(foldGroup)); _i < _arr.length; _i++) {
+        for (var _i = 0, _arr = [item16].concat(_toConsumableArray24(foldGroup)); _i < _arr.length; _i++) {
           var matchingItem = _arr[_i], quantityToTake = Math.min(needed, (0, import_kolmafia89.stashAmount)(matchingItem));
           if (quantityToTake !== 0) {
             if (!(0, import_kolmafia89.takeStash)(quantityToTake, matchingItem)) return;
@@ -18292,16 +18283,16 @@ var import_kolmafia94 = require("kolmafia");
 
 // src/diet/knapsack.ts
 init_kolmafia_polyfill();
-function _toConsumableArray26(r) {
-  return _arrayWithoutHoles26(r) || _iterableToArray26(r) || _unsupportedIterableToArray41(r) || _nonIterableSpread26();
+function _toConsumableArray25(r) {
+  return _arrayWithoutHoles25(r) || _iterableToArray25(r) || _unsupportedIterableToArray41(r) || _nonIterableSpread25();
 }
-function _nonIterableSpread26() {
+function _nonIterableSpread25() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray26(r) {
+function _iterableToArray25(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles26(r) {
+function _arrayWithoutHoles25(r) {
   if (Array.isArray(r)) return _arrayLikeToArray41(r);
 }
 function _slicedToArray28(r, e) {
@@ -18441,9 +18432,9 @@ function knapsack(values, capacity) {
   }), adjustedCapacity = capacity + capacityAdjustment;
   if (adjustedCapacity < 0)
     return [-1 / 0, []];
-  for (var valuesSorted = _toConsumableArray26(valuesInverted).sort(function(x, y) {
+  for (var valuesSorted = _toConsumableArray25(valuesInverted).sort(function(x, y) {
     return x[2] - y[2];
-  }), values01 = (_ref5 = []).concat.apply(_ref5, _toConsumableArray26(valuesSorted.map(function(_ref6) {
+  }), values01 = (_ref5 = []).concat.apply(_ref5, _toConsumableArray25(valuesSorted.map(function(_ref6) {
     var _ref7 = _slicedToArray28(_ref6, 4), thing = _ref7[0], value2 = _ref7[1], weight = _ref7[2], maximum2 = _ref7[3];
     if (!Number.isFinite(weight) || weight < 0)
       throw new Error("Invalid weight ".concat(weight, " for ").concat(thing instanceof Not ? "not ".concat(thing.thing) : thing));
@@ -18481,7 +18472,7 @@ function bestSolution(memoizationTable, values, currentIndex, remainingCapacity)
   if (remainingCapacity === 0 || currentIndex < 0) return [0, []];
   var memoized = memoizationTable[currentIndex][remainingCapacity - 1];
   if (memoized !== null) return memoized;
-  var _values$currentIndex = _slicedToArray28(values[currentIndex], 3), item16 = _values$currentIndex[0], value = _values$currentIndex[1], weight = _values$currentIndex[2], _bestSolution3 = bestSolution(memoizationTable, values, currentIndex - 1, remainingCapacity - weight), _bestSolution4 = _slicedToArray28(_bestSolution3, 2), valueIncludeRest = _bestSolution4[0], itemsInclude = _bestSolution4[1], valueInclude = valueIncludeRest + value, _bestSolution5 = bestSolution(memoizationTable, values, currentIndex - 1, remainingCapacity), _bestSolution6 = _slicedToArray28(_bestSolution5, 2), valueExclude = _bestSolution6[0], itemsExclude = _bestSolution6[1], result = valueInclude > valueExclude ? [valueInclude, [].concat(_toConsumableArray26(itemsInclude), [item16])] : [valueExclude, itemsExclude];
+  var _values$currentIndex = _slicedToArray28(values[currentIndex], 3), item16 = _values$currentIndex[0], value = _values$currentIndex[1], weight = _values$currentIndex[2], _bestSolution3 = bestSolution(memoizationTable, values, currentIndex - 1, remainingCapacity - weight), _bestSolution4 = _slicedToArray28(_bestSolution3, 2), valueIncludeRest = _bestSolution4[0], itemsInclude = _bestSolution4[1], valueInclude = valueIncludeRest + value, _bestSolution5 = bestSolution(memoizationTable, values, currentIndex - 1, remainingCapacity), _bestSolution6 = _slicedToArray28(_bestSolution5, 2), valueExclude = _bestSolution6[0], itemsExclude = _bestSolution6[1], result = valueInclude > valueExclude ? [valueInclude, [].concat(_toConsumableArray25(itemsInclude), [item16])] : [valueExclude, itemsExclude];
   return memoizationTable[currentIndex][remainingCapacity - 1] = result, result;
 }
 
@@ -18568,16 +18559,16 @@ function _toPrimitive25(t, r) {
   }
   return (r === "string" ? String : Number)(t);
 }
-function _toConsumableArray27(r) {
-  return _arrayWithoutHoles27(r) || _iterableToArray27(r) || _unsupportedIterableToArray42(r) || _nonIterableSpread27();
+function _toConsumableArray26(r) {
+  return _arrayWithoutHoles26(r) || _iterableToArray26(r) || _unsupportedIterableToArray42(r) || _nonIterableSpread26();
 }
-function _nonIterableSpread27() {
+function _nonIterableSpread26() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray27(r) {
+function _iterableToArray26(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles27(r) {
+function _arrayWithoutHoles26(r) {
   if (Array.isArray(r)) return _arrayLikeToArray42(r);
 }
 function _slicedToArray29(r, e) {
@@ -18635,7 +18626,7 @@ function seasoningAdventures(item16) {
 function _expectedAdventures(menuItem, modifiers2) {
   var _item$notes, _item$notes2, _item$notes3, _item$notes4, _item$notes5, item16 = menuItem.item;
   if (item16.adventures === "") return 0;
-  var _getRange3 = getRange(item16.adventures), _getRange4 = _slicedToArray29(_getRange3, 2), min = _getRange4[0], max = _getRange4[1], interpolated = _toConsumableArray27(new Array(max - min + 1).keys()).map(function(n) {
+  var _getRange3 = getRange(item16.adventures), _getRange4 = _slicedToArray29(_getRange3, 2), min = _getRange4[0], max = _getRange4[1], interpolated = _toConsumableArray26(new Array(max - min + 1).keys()).map(function(n) {
     return n + min;
   }), forkMugMultiplier = menuItem.itemType() === "food" && (_item$notes = item16.notes) !== null && _item$notes !== void 0 && _item$notes.includes("SALAD") || menuItem.itemType() === "booze" && (_item$notes2 = item16.notes) !== null && _item$notes2 !== void 0 && _item$notes2.includes("BEER") ? 1.5 : 1.3, aioliAdventures = item16.fullness, garish = modifiers2.garish && ((_item$notes3 = item16.notes) === null || _item$notes3 === void 0 ? void 0 : _item$notes3.includes("LASAGNA")) && !isMonday(), refinedPalate = modifiers2.refinedPalate && ((_item$notes4 = item16.notes) === null || _item$notes4 === void 0 ? void 0 : _item$notes4.includes("WINE")), pinkyRing = modifiers2.pinkyRing && ((_item$notes5 = item16.notes) === null || _item$notes5 === void 0 ? void 0 : _item$notes5.includes("WINE"));
   return sum(interpolated, function(baseAdventures) {
@@ -18854,7 +18845,7 @@ var DietPlanner = /* @__PURE__ */ function() {
       var overrideModifiers = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {}, submenu = this.menu.filter(function(menuItem) {
         return menuItem.organ === organ && (0, import_kolmafia94.myLevel)() >= menuItem.item.levelreq;
       }), knapsackValues = submenu.map(function(menuItem) {
-        return [].concat(_toConsumableArray27(_this.consumptionHelpersAndValue(menuItem, overrideModifiers)), [menuItem.size, menuItem.maximum]);
+        return [].concat(_toConsumableArray26(_this.consumptionHelpersAndValue(menuItem, overrideModifiers)), [menuItem.size, menuItem.maximum]);
       });
       return knapsack(knapsackValues, capacity);
     }
@@ -18876,7 +18867,7 @@ var DietPlanner = /* @__PURE__ */ function() {
       return [sum(valuePlans, function(_ref3) {
         var _ref4 = _slicedToArray29(_ref3, 1), value = _ref4[0];
         return value;
-      }), (_ref5 = []).concat.apply(_ref5, _toConsumableArray27(valuePlans.map(function(_ref6) {
+      }), (_ref5 = []).concat.apply(_ref5, _toConsumableArray26(valuePlans.map(function(_ref6) {
         var _ref7 = _slicedToArray29(_ref6, 2), plan = _ref7[1];
         return plan;
       })))];
@@ -18911,12 +18902,12 @@ var DietPlanner = /* @__PURE__ */ function() {
       } finally {
         _iterator.f();
       }
-      var organCapacitiesWith = _toConsumableArray27(organCapacitiesWithMap), isRefinedPalate = trialItem.item === $item(_templateObject3911 || (_templateObject3911 = _taggedTemplateLiteral88(["pocket wish"]))) && trialItem.effect === $effect(_templateObject4011 || (_templateObject4011 = _taggedTemplateLiteral88(["Refined Palate"]))) || trialItem.item === $item(_templateObject4120 || (_templateObject4120 = _taggedTemplateLiteral88(["toasted brie"]))), isGarish = trialItem.item === $item(_templateObject4213 || (_templateObject4213 = _taggedTemplateLiteral88(["pocket wish"]))) && trialItem.effect === $effect(_templateObject4312 || (_templateObject4312 = _taggedTemplateLiteral88(["Gar-ish"]))) || trialItem.item === $item(_templateObject4411 || (_templateObject4411 = _taggedTemplateLiteral88(["potion of the field gar"]))), _this$planOrgansWithT = this.planOrgansWithTrials(organCapacities, trialItems.slice(1), overrideModifiers), _this$planOrgansWithT2 = _slicedToArray29(_this$planOrgansWithT, 2), valueWithout = _this$planOrgansWithT2[0], planWithout = _this$planOrgansWithT2[1], _this$planOrgansWithT3 = this.planOrgansWithTrials(organCapacitiesWith, trialItems.slice(1), _objectSpread11(_objectSpread11(_objectSpread11({}, overrideModifiers), isRefinedPalate ? {
+      var organCapacitiesWith = _toConsumableArray26(organCapacitiesWithMap), isRefinedPalate = trialItem.item === $item(_templateObject3911 || (_templateObject3911 = _taggedTemplateLiteral88(["pocket wish"]))) && trialItem.effect === $effect(_templateObject4011 || (_templateObject4011 = _taggedTemplateLiteral88(["Refined Palate"]))) || trialItem.item === $item(_templateObject4120 || (_templateObject4120 = _taggedTemplateLiteral88(["toasted brie"]))), isGarish = trialItem.item === $item(_templateObject4213 || (_templateObject4213 = _taggedTemplateLiteral88(["pocket wish"]))) && trialItem.effect === $effect(_templateObject4312 || (_templateObject4312 = _taggedTemplateLiteral88(["Gar-ish"]))) || trialItem.item === $item(_templateObject4411 || (_templateObject4411 = _taggedTemplateLiteral88(["potion of the field gar"]))), _this$planOrgansWithT = this.planOrgansWithTrials(organCapacities, trialItems.slice(1), overrideModifiers), _this$planOrgansWithT2 = _slicedToArray29(_this$planOrgansWithT, 2), valueWithout = _this$planOrgansWithT2[0], planWithout = _this$planOrgansWithT2[1], _this$planOrgansWithT3 = this.planOrgansWithTrials(organCapacitiesWith, trialItems.slice(1), _objectSpread11(_objectSpread11(_objectSpread11({}, overrideModifiers), isRefinedPalate ? {
         refinedPalate: !0
       } : {}), isGarish ? {
         garish: !0
       } : {})), _this$planOrgansWithT4 = _slicedToArray29(_this$planOrgansWithT3, 2), valueWith = _this$planOrgansWithT4[0], planWith = _this$planOrgansWithT4[1], _this$consumptionHelp = this.consumptionHelpersAndValue(trialItem, {}), _this$consumptionHelp2 = _slicedToArray29(_this$consumptionHelp, 2), helpersAndItem = _this$consumptionHelp2[0], value = _this$consumptionHelp2[1];
-      return valueWithout > valueWith + value ? [valueWithout, planWithout] : [valueWith + value, [].concat(_toConsumableArray27(planWith), [[helpersAndItem, 1]])];
+      return valueWithout > valueWith + value ? [valueWithout, planWithout] : [valueWith + value, [].concat(_toConsumableArray26(planWith), [[helpersAndItem, 1]])];
     }
   }]);
 }(), interactingItems = [[$item(_templateObject4510 || (_templateObject4510 = _taggedTemplateLiteral88(["spice melange"]))), [["food", -3], ["booze", -3]]], [$item(_templateObject4610 || (_templateObject4610 = _taggedTemplateLiteral88(["Ultra Mega Sour Ball"]))), [["food", -3], ["booze", -3]]], [$item(_templateObject4710 || (_templateObject4710 = _taggedTemplateLiteral88(["The Plumber's mushroom stew"]))), [["food", 3], ["booze", -1]]], [$item(_templateObject4810 || (_templateObject4810 = _taggedTemplateLiteral88(["The Mad Liquor"]))), [["food", -1], ["booze", 3]]], [$item(_templateObject4910 || (_templateObject4910 = _taggedTemplateLiteral88(["Doc Clock's thyme cocktail"]))), [["food", -2], ["booze", 4]]], [$item(_templateObject5010 || (_templateObject5010 = _taggedTemplateLiteral88(["Mr. Burnsger"]))), [["food", 4], ["booze", -2]]], [$effect(_templateObject5112 || (_templateObject5112 = _taggedTemplateLiteral88(["Refined Palate"]))), []], [$item(_templateObject5211 || (_templateObject5211 = _taggedTemplateLiteral88(["toasted brie"]))), [["food", 2]]], [$effect(_templateObject5310 || (_templateObject5310 = _taggedTemplateLiteral88(["Gar-ish"]))), []], [$item(_templateObject5410 || (_templateObject5410 = _taggedTemplateLiteral88(["potion of the field gar"]))), []]];
@@ -18955,7 +18946,7 @@ function planDiet(mpa, menu) {
         return $items(_templateObject5610 || (_templateObject5610 = _taggedTemplateLiteral88(["jar of fermented pickle juice, extra-greasy slider"]))).includes(menuItem.item);
       }) ? 5 * number : 0;
     }), _spleenCapacity = _slicedToArray29(spleenCapacity, 2), availableSpleen = _spleenCapacity[1], _dietPlanner$planOrga3 = dietPlanner.planOrgan("spleen item", availableSpleen + additionalSpleen), _dietPlanner$planOrga4 = _slicedToArray29(_dietPlanner$planOrga3, 2), planSpleen = _dietPlanner$planOrga4[1];
-    return [].concat(_toConsumableArray27(planFoodBooze), _toConsumableArray27(planSpleen));
+    return [].concat(_toConsumableArray26(planFoodBooze), _toConsumableArray26(planSpleen));
   } else
     return planFoodBooze;
 }
@@ -19078,7 +19069,7 @@ var DietEntry = /* @__PURE__ */ function() {
   }, {
     key: "copy",
     value: function() {
-      return new Diet2(_toConsumableArray27(this.entries));
+      return new Diet2(_toConsumableArray26(this.entries));
     }
   }], [{
     key: "from",
@@ -19140,10 +19131,10 @@ function _createForOfIteratorHelper16(r, e) {
     }
   } };
 }
-function _toConsumableArray28(r) {
-  return _arrayWithoutHoles28(r) || _iterableToArray28(r) || _unsupportedIterableToArray43(r) || _nonIterableSpread28();
+function _toConsumableArray27(r) {
+  return _arrayWithoutHoles27(r) || _iterableToArray27(r) || _unsupportedIterableToArray43(r) || _nonIterableSpread27();
 }
-function _nonIterableSpread28() {
+function _nonIterableSpread27() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray43(r, a) {
@@ -19153,10 +19144,10 @@ function _unsupportedIterableToArray43(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray43(r, a) : void 0;
   }
 }
-function _iterableToArray28(r) {
+function _iterableToArray27(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles28(r) {
+function _arrayWithoutHoles27(r) {
   if (Array.isArray(r)) return _arrayLikeToArray43(r);
 }
 function _arrayLikeToArray43(r, a) {
@@ -19200,7 +19191,7 @@ var Dungeon = /* @__PURE__ */ function() {
   return _createClass18(Dungeon2, [{
     key: "possibleLoot",
     get: function() {
-      return _toConsumableArray28(this.loot);
+      return _toConsumableArray27(this.loot);
     }
   }, {
     key: "name",
@@ -19357,16 +19348,16 @@ __export(mining_exports, {
 init_kolmafia_polyfill();
 var import_kolmafia97 = require("kolmafia");
 var _templateObject591, _templateObject2157, _templateObject3141, _templateObject4121, _templateObject595, _templateObject666, _templateObject760, _templateObject850;
-function _toConsumableArray29(r) {
-  return _arrayWithoutHoles29(r) || _iterableToArray29(r) || _unsupportedIterableToArray44(r) || _nonIterableSpread29();
+function _toConsumableArray28(r) {
+  return _arrayWithoutHoles28(r) || _iterableToArray28(r) || _unsupportedIterableToArray44(r) || _nonIterableSpread28();
 }
-function _nonIterableSpread29() {
+function _nonIterableSpread28() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray29(r) {
+function _iterableToArray28(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles29(r) {
+function _arrayWithoutHoles28(r) {
   if (Array.isArray(r)) return _arrayLikeToArray44(r);
 }
 function _slicedToArray30(r, e) {
@@ -19456,7 +19447,7 @@ var stateIndexToCoord = function(position) {
 };
 function getAccessibleSparkles(mine) {
   var state = get("mineState".concat(mine), "");
-  return _toConsumableArray29(Array(state.length).fill(0)).flatMap(function(v, position) {
+  return _toConsumableArray28(Array(state.length).fill(0)).flatMap(function(v, position) {
     return getAccessibleSparklesForIndex(state, position);
   });
 }
@@ -19489,16 +19480,16 @@ function countFreeMines() {
 init_kolmafia_polyfill();
 var import_kolmafia98 = require("kolmafia");
 var _templateObject596, _templateObject2158, _templateObject3142, _templateObject4122, _templateObject597, _templateObject667, _templateObject761, _templateObject851, _templateObject940, _templateObject1036, _templateObject1132, _templateObject1230, _templateObject1328, _templateObject1427, _templateObject1524, _templateObject1624, _templateObject1723, _templateObject1823, _templateObject1922, _templateObject2021, _templateObject2159, _templateObject2222, _templateObject2321, _templateObject2420, _templateObject2519, _templateObject2618, _templateObject2718, _templateObject2816, _OscusSoda, _templateObject2916, _templateObject3015, _MagicalSausages, _templateObject3143, _templateObject3216, _templateObject3315, _templateObject3414, _templateObject3513, _BatWingsRest, _templateObject3612, _templateObject3712, _templateObject3812, _templateObject3912, _templateObject4012, _templateObject4123, _templateObject4214, _templateObject4313, _templateObject4412, _templateObject4511, _templateObject4611, _templateObject4711;
-function _toConsumableArray30(r) {
-  return _arrayWithoutHoles30(r) || _iterableToArray30(r) || _unsupportedIterableToArray45(r) || _nonIterableSpread30();
+function _toConsumableArray29(r) {
+  return _arrayWithoutHoles29(r) || _iterableToArray29(r) || _unsupportedIterableToArray45(r) || _nonIterableSpread29();
 }
-function _nonIterableSpread30() {
+function _nonIterableSpread29() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray30(r) {
+function _iterableToArray29(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles30(r) {
+function _arrayWithoutHoles29(r) {
   if (Array.isArray(r)) return _arrayLikeToArray45(r);
 }
 function ownKeys12(e, r) {
@@ -19962,7 +19953,7 @@ var MoodElement = /* @__PURE__ */ function() {
     key: "effect",
     value: function(_effect, gainEffect) {
       var skill = (0, import_kolmafia98.toSkill)(_effect);
-      return _toConsumableArray30(aprilShieldEffects.values()).includes(_effect) ? this.skill(skill, {
+      return _toConsumableArray29(aprilShieldEffects.values()).includes(_effect) ? this.skill(skill, {
         requireAprilShield: !0
       }) : !gainEffect && skill !== $skill.none ? this.skill(skill) : (this.elements.push(new CustomMoodElement(_effect, gainEffect)), this);
     }
@@ -20187,16 +20178,16 @@ var import_kolmafia101 = require("kolmafia");
 // src/url.ts
 init_kolmafia_polyfill();
 var import_kolmafia100 = require("kolmafia");
-function _toConsumableArray31(r) {
-  return _arrayWithoutHoles31(r) || _iterableToArray31(r) || _unsupportedIterableToArray46(r) || _nonIterableSpread31();
+function _toConsumableArray30(r) {
+  return _arrayWithoutHoles30(r) || _iterableToArray30(r) || _unsupportedIterableToArray46(r) || _nonIterableSpread30();
 }
-function _nonIterableSpread31() {
+function _nonIterableSpread30() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray31(r) {
+function _iterableToArray30(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles31(r) {
+function _arrayWithoutHoles30(r) {
   if (Array.isArray(r)) return _arrayLikeToArray46(r);
 }
 function _slicedToArray31(r, e) {
@@ -20304,7 +20295,7 @@ function combineQuery() {
     return queries[0];
   for (var result = [], _i = 0, _queries = queries; _i < _queries.length; _i++) {
     var query = _queries[_i];
-    Array.isArray(query) ? result.push.apply(result, _toConsumableArray31(query)) : result.push.apply(result, _toConsumableArray31(Object.entries(query)));
+    Array.isArray(query) ? result.push.apply(result, _toConsumableArray30(query)) : result.push.apply(result, _toConsumableArray30(Object.entries(query)));
   }
   return result;
 }
@@ -20341,16 +20332,16 @@ function _createForOfIteratorHelper19(r, e) {
     }
   } };
 }
-function _toConsumableArray32(r) {
-  return _arrayWithoutHoles32(r) || _iterableToArray32(r) || _unsupportedIterableToArray47(r) || _nonIterableSpread32();
+function _toConsumableArray31(r) {
+  return _arrayWithoutHoles31(r) || _iterableToArray31(r) || _unsupportedIterableToArray47(r) || _nonIterableSpread31();
 }
-function _nonIterableSpread32() {
+function _nonIterableSpread31() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray32(r) {
+function _iterableToArray31(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles32(r) {
+function _arrayWithoutHoles31(r) {
   if (Array.isArray(r)) return _arrayLikeToArray47(r);
 }
 function _slicedToArray32(r, e) {
@@ -20589,7 +20580,7 @@ var Kmail = /* @__PURE__ */ function() {
   }, {
     key: "delete",
     value: function(kmails) {
-      var _results$match$, _results$match, results = fetchUrl("messages.php", [["the_action", "delete"], ["box", "Inbox"], ["pwd", EMPTY_VALUE]].concat(_toConsumableArray32(kmails.map(function(k) {
+      var _results$match$, _results$match, results = fetchUrl("messages.php", [["the_action", "delete"], ["box", "Inbox"], ["pwd", EMPTY_VALUE]].concat(_toConsumableArray31(kmails.map(function(k) {
         return ["sel".concat(k.id), "on"];
       }))));
       return Number((_results$match$ = (_results$match = results.match(/<td>(\d) messages? deleted.<\/td>/)) === null || _results$match === void 0 ? void 0 : _results$match[1]) !== null && _results$match$ !== void 0 ? _results$match$ : 0);
@@ -20597,7 +20588,7 @@ var Kmail = /* @__PURE__ */ function() {
   }, {
     key: "_genericSend",
     value: function(to, message, items, meat, chunkSize, constructUrl, successString) {
-      var m = meat, sendableItems = _toConsumableArray32(arrayToCountedMap(items).entries()).filter(function(_ref3) {
+      var m = meat, sendableItems = _toConsumableArray31(arrayToCountedMap(items).entries()).filter(function(_ref3) {
         var _ref4 = _slicedToArray32(_ref3, 1), item16 = _ref4[0];
         return (0, import_kolmafia101.isGiftable)(item16);
       }), result = !0, chunks = chunk(sendableItems, chunkSize), _iterator = _createForOfIteratorHelper19(chunks.length > 0 ? chunks : [null]), _step;
@@ -20820,10 +20811,10 @@ function _arrayWithHoles33(r) {
 function _taggedTemplateLiteral92(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-function _toConsumableArray33(r) {
-  return _arrayWithoutHoles33(r) || _iterableToArray33(r) || _unsupportedIterableToArray48(r) || _nonIterableSpread33();
+function _toConsumableArray32(r) {
+  return _arrayWithoutHoles32(r) || _iterableToArray32(r) || _unsupportedIterableToArray48(r) || _nonIterableSpread32();
 }
-function _nonIterableSpread33() {
+function _nonIterableSpread32() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray48(r, a) {
@@ -20833,10 +20824,10 @@ function _unsupportedIterableToArray48(r, a) {
     return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray48(r, a) : void 0;
   }
 }
-function _iterableToArray33(r) {
+function _iterableToArray32(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles33(r) {
+function _arrayWithoutHoles32(r) {
   if (Array.isArray(r)) return _arrayLikeToArray48(r);
 }
 function _arrayLikeToArray48(r, a) {
@@ -20851,7 +20842,7 @@ function mySessionItemsWrapper() {
     });
   }, foldable = function(item17) {
     return manyToOne(item17, getFoldGroup(item17));
-  }, itemMappings = new Map([].concat(_toConsumableArray33(foldable($item(_templateObject598 || (_templateObject598 = _taggedTemplateLiteral92(["liar's pants"]))))), _toConsumableArray33(foldable($item(_templateObject2160 || (_templateObject2160 = _taggedTemplateLiteral92(["ice pick"]))))), _toConsumableArray33(manyToOne($item(_templateObject3144 || (_templateObject3144 = _taggedTemplateLiteral92(["Spooky Putty sheet"]))), [$item(_templateObject4124 || (_templateObject4124 = _taggedTemplateLiteral92(["Spooky Putty monster"])))].concat(_toConsumableArray33(getFoldGroup($item(_templateObject599 || (_templateObject599 = _taggedTemplateLiteral92(["Spooky Putty sheet"])))))))), _toConsumableArray33(foldable($item(_templateObject668 || (_templateObject668 = _taggedTemplateLiteral92(["stinky cheese sword"]))))), _toConsumableArray33(foldable($item(_templateObject764 || (_templateObject764 = _taggedTemplateLiteral92(["naughty paper shuriken"]))))), _toConsumableArray33(foldable($item(_templateObject854 || (_templateObject854 = _taggedTemplateLiteral92(["Loathing Legion knife"]))))), _toConsumableArray33(foldable($item(_templateObject941 || (_templateObject941 = _taggedTemplateLiteral92(["deceased crimbo tree"]))))), _toConsumableArray33(foldable($item(_templateObject1037 || (_templateObject1037 = _taggedTemplateLiteral92(["makeshift turban"]))))), _toConsumableArray33(foldable($item(_templateObject1133 || (_templateObject1133 = _taggedTemplateLiteral92(["turtle wax shield"]))))), _toConsumableArray33(foldable($item(_templateObject1231 || (_templateObject1231 = _taggedTemplateLiteral92(["metallic foil bow"]))))), _toConsumableArray33(foldable($item(_templateObject1329 || (_templateObject1329 = _taggedTemplateLiteral92(["ironic moustache"]))))), _toConsumableArray33(foldable($item(_templateObject1428 || (_templateObject1428 = _taggedTemplateLiteral92(["bugged balaclava"]))))), _toConsumableArray33(foldable($item(_templateObject1525 || (_templateObject1525 = _taggedTemplateLiteral92(["toggle switch (Bartend)"]))))), _toConsumableArray33(foldable($item(_templateObject1625 || (_templateObject1625 = _taggedTemplateLiteral92(["mushroom cap"]))))), _toConsumableArray33(manyToOne($item(_templateObject1724 || (_templateObject1724 = _taggedTemplateLiteral92(["can of Rain-Doh"]))), $items(_templateObject1824 || (_templateObject1824 = _taggedTemplateLiteral92(["empty Rain-Doh can"]))))), _toConsumableArray33(manyToOne($item(_templateObject1923 || (_templateObject1923 = _taggedTemplateLiteral92(["meteorite fragment"]))), $items(_templateObject2022 || (_templateObject2022 = _taggedTemplateLiteral92(["meteorite earring, meteorite necklace, meteorite ring"]))))), _toConsumableArray33(manyToOne($item(_templateObject2161 || (_templateObject2161 = _taggedTemplateLiteral92(["Sneaky Pete's leather jacket"]))), $items(_templateObject2223 || (_templateObject2223 = _taggedTemplateLiteral92(["Sneaky Pete's leather jacket (collar popped)"]))))), _toConsumableArray33(manyToOne($item(_templateObject2322 || (_templateObject2322 = _taggedTemplateLiteral92(["Boris's Helm"]))), $items(_templateObject2421 || (_templateObject2421 = _taggedTemplateLiteral92(["Boris's Helm (askew)"]))))), _toConsumableArray33(manyToOne($item(_templateObject2520 || (_templateObject2520 = _taggedTemplateLiteral92(["Jarlsberg's pan"]))), $items(_templateObject2619 || (_templateObject2619 = _taggedTemplateLiteral92(["Jarlsberg's pan (Cosmic portal mode)"]))))), _toConsumableArray33(manyToOne($item(_templateObject2719 || (_templateObject2719 = _taggedTemplateLiteral92(["tiny plastic sword"]))), $items(_templateObject2817 || (_templateObject2817 = _taggedTemplateLiteral92(["grogtini, bodyslam, dirty martini, vesper, cherry bomb, sangria del diablo"]))))), _toConsumableArray33(manyToOne($item(_templateObject2917 || (_templateObject2917 = _taggedTemplateLiteral92(["earthenware muffin tin"]))), $items(_templateObject3016 || (_templateObject3016 = _taggedTemplateLiteral92(["blueberry muffin, bran muffin, chocolate chip muffin"]))))), _toConsumableArray33(manyToOne($item(_templateObject3145 || (_templateObject3145 = _taggedTemplateLiteral92(["ChibiBuddy\u2122 (on)"]))), $items(_templateObject3217 || (_templateObject3217 = _taggedTemplateLiteral92(["ChibiBuddy\u2122 (off)"]))))))), inventory = /* @__PURE__ */ new Map(), invLocations = sessionOnly ? [import_kolmafia103.mySessionItems] : [import_kolmafia103.mySessionItems, import_kolmafia103.getCloset, import_kolmafia103.getDisplay, import_kolmafia103.getStorage];
+  }, itemMappings = new Map([].concat(_toConsumableArray32(foldable($item(_templateObject598 || (_templateObject598 = _taggedTemplateLiteral92(["liar's pants"]))))), _toConsumableArray32(foldable($item(_templateObject2160 || (_templateObject2160 = _taggedTemplateLiteral92(["ice pick"]))))), _toConsumableArray32(manyToOne($item(_templateObject3144 || (_templateObject3144 = _taggedTemplateLiteral92(["Spooky Putty sheet"]))), [$item(_templateObject4124 || (_templateObject4124 = _taggedTemplateLiteral92(["Spooky Putty monster"])))].concat(_toConsumableArray32(getFoldGroup($item(_templateObject599 || (_templateObject599 = _taggedTemplateLiteral92(["Spooky Putty sheet"])))))))), _toConsumableArray32(foldable($item(_templateObject668 || (_templateObject668 = _taggedTemplateLiteral92(["stinky cheese sword"]))))), _toConsumableArray32(foldable($item(_templateObject764 || (_templateObject764 = _taggedTemplateLiteral92(["naughty paper shuriken"]))))), _toConsumableArray32(foldable($item(_templateObject854 || (_templateObject854 = _taggedTemplateLiteral92(["Loathing Legion knife"]))))), _toConsumableArray32(foldable($item(_templateObject941 || (_templateObject941 = _taggedTemplateLiteral92(["deceased crimbo tree"]))))), _toConsumableArray32(foldable($item(_templateObject1037 || (_templateObject1037 = _taggedTemplateLiteral92(["makeshift turban"]))))), _toConsumableArray32(foldable($item(_templateObject1133 || (_templateObject1133 = _taggedTemplateLiteral92(["turtle wax shield"]))))), _toConsumableArray32(foldable($item(_templateObject1231 || (_templateObject1231 = _taggedTemplateLiteral92(["metallic foil bow"]))))), _toConsumableArray32(foldable($item(_templateObject1329 || (_templateObject1329 = _taggedTemplateLiteral92(["ironic moustache"]))))), _toConsumableArray32(foldable($item(_templateObject1428 || (_templateObject1428 = _taggedTemplateLiteral92(["bugged balaclava"]))))), _toConsumableArray32(foldable($item(_templateObject1525 || (_templateObject1525 = _taggedTemplateLiteral92(["toggle switch (Bartend)"]))))), _toConsumableArray32(foldable($item(_templateObject1625 || (_templateObject1625 = _taggedTemplateLiteral92(["mushroom cap"]))))), _toConsumableArray32(manyToOne($item(_templateObject1724 || (_templateObject1724 = _taggedTemplateLiteral92(["can of Rain-Doh"]))), $items(_templateObject1824 || (_templateObject1824 = _taggedTemplateLiteral92(["empty Rain-Doh can"]))))), _toConsumableArray32(manyToOne($item(_templateObject1923 || (_templateObject1923 = _taggedTemplateLiteral92(["meteorite fragment"]))), $items(_templateObject2022 || (_templateObject2022 = _taggedTemplateLiteral92(["meteorite earring, meteorite necklace, meteorite ring"]))))), _toConsumableArray32(manyToOne($item(_templateObject2161 || (_templateObject2161 = _taggedTemplateLiteral92(["Sneaky Pete's leather jacket"]))), $items(_templateObject2223 || (_templateObject2223 = _taggedTemplateLiteral92(["Sneaky Pete's leather jacket (collar popped)"]))))), _toConsumableArray32(manyToOne($item(_templateObject2322 || (_templateObject2322 = _taggedTemplateLiteral92(["Boris's Helm"]))), $items(_templateObject2421 || (_templateObject2421 = _taggedTemplateLiteral92(["Boris's Helm (askew)"]))))), _toConsumableArray32(manyToOne($item(_templateObject2520 || (_templateObject2520 = _taggedTemplateLiteral92(["Jarlsberg's pan"]))), $items(_templateObject2619 || (_templateObject2619 = _taggedTemplateLiteral92(["Jarlsberg's pan (Cosmic portal mode)"]))))), _toConsumableArray32(manyToOne($item(_templateObject2719 || (_templateObject2719 = _taggedTemplateLiteral92(["tiny plastic sword"]))), $items(_templateObject2817 || (_templateObject2817 = _taggedTemplateLiteral92(["grogtini, bodyslam, dirty martini, vesper, cherry bomb, sangria del diablo"]))))), _toConsumableArray32(manyToOne($item(_templateObject2917 || (_templateObject2917 = _taggedTemplateLiteral92(["earthenware muffin tin"]))), $items(_templateObject3016 || (_templateObject3016 = _taggedTemplateLiteral92(["blueberry muffin, bran muffin, chocolate chip muffin"]))))), _toConsumableArray32(manyToOne($item(_templateObject3145 || (_templateObject3145 = _taggedTemplateLiteral92(["ChibiBuddy\u2122 (on)"]))), $items(_templateObject3217 || (_templateObject3217 = _taggedTemplateLiteral92(["ChibiBuddy\u2122 (off)"]))))))), inventory = /* @__PURE__ */ new Map(), invLocations = sessionOnly ? [import_kolmafia103.mySessionItems] : [import_kolmafia103.mySessionItems, import_kolmafia103.getCloset, import_kolmafia103.getDisplay, import_kolmafia103.getStorage];
   if (!sessionOnly)
     for (var _i = 0, _Object$entries = Object.entries((0, import_kolmafia103.getCampground)()); _i < _Object$entries.length; _i++) {
       var _itemMappings$get, _inventory$get, _Object$entries$_i = _slicedToArray33(_Object$entries[_i], 2), itemStr = _Object$entries$_i[0], quantity = _Object$entries$_i[1];
@@ -20874,7 +20865,7 @@ function mySessionItemsWrapper() {
   return inventory;
 }
 function inventoryOperation(a, b, op) {
-  var difference = /* @__PURE__ */ new Map(), _iterator = _createForOfIteratorHelper20(new Set([].concat(_toConsumableArray33(a.keys()), _toConsumableArray33(b.keys())))), _step;
+  var difference = /* @__PURE__ */ new Map(), _iterator = _createForOfIteratorHelper20(new Set([].concat(_toConsumableArray32(a.keys()), _toConsumableArray32(b.keys())))), _step;
   try {
     for (_iterator.s(); !(_step = _iterator.n()).done; ) {
       var _a$get, _b$get, item16 = _step.value;
@@ -20885,7 +20876,7 @@ function inventoryOperation(a, b, op) {
   } finally {
     _iterator.f();
   }
-  var diffEntries = _toConsumableArray33(difference.entries());
+  var diffEntries = _toConsumableArray32(difference.entries());
   return new Map(diffEntries.filter(function(_ref) {
     var _ref2 = _slicedToArray33(_ref, 2), value = _ref2[1];
     return value !== 0;
@@ -20914,7 +20905,7 @@ var Session = /* @__PURE__ */ function() {
   }, {
     key: "value",
     value: function(itemValue) {
-      var turns2 = this.totalTurns, meat = Math.floor(this.meat), itemDetails = _toConsumableArray33(this.items.entries()).map(function(_ref3) {
+      var turns2 = this.totalTurns, meat = Math.floor(this.meat), itemDetails = _toConsumableArray32(this.items.entries()).map(function(_ref3) {
         var _ref4 = _slicedToArray33(_ref3, 2), item16 = _ref4[0], quantity = _ref4[1];
         return {
           item: item16,
@@ -20985,7 +20976,7 @@ var Session = /* @__PURE__ */ function() {
       function(filename) {
         var val = {
           meat: this.meat,
-          items: Object.fromEntries(_toConsumableArray33(this.items.entries()).sort(function(_ref5, _ref6) {
+          items: Object.fromEntries(_toConsumableArray32(this.items.entries()).sort(function(_ref5, _ref6) {
             var _ref7 = _slicedToArray33(_ref5, 1), a = _ref7[0], _ref8 = _slicedToArray33(_ref6, 1), b = _ref8[0];
             return a.id - b.id;
           })),

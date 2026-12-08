@@ -59,6 +59,15 @@ function fuelEfficiency({ item, price }: { item: Item; price: number }) {
 
 const ILLEGAL_FUELS = new Set($items`large tankard of ale`);
 
+function banFuel(item: Item) {
+  ILLEGAL_FUELS.add(item);
+  logger.debug(`AsdonMartin: Excluding ${item} from further fuel attempts.`);
+  if (ILLEGAL_FUELS.size >= 23)
+    throw new Error(
+      "We have marked at least 23 asdon fuel items as illegal this session, something has gone wrong.",
+    );
+}
+
 /**
  * @param it the item in question
  * @returns Can `it` be used as Asdon fuel?
@@ -107,6 +116,12 @@ export function insertFuel(it: Item, quantity = 1): boolean {
   const result = visitUrl(
     `campground.php?action=fuelconvertor&pwd&qty=${quantity}&iid=${it.id}&go=Convert%21`,
   );
+  if (result.includes("That doesn't seem to convert.")) {
+    // KoLmafia deducts the submitted items even when the convertor rejects them.
+    cliExecute("refresh inventory");
+    banFuel(it);
+    return false;
+  }
   return result.includes("The display updates with a");
 }
 
@@ -116,23 +131,13 @@ function tryInsert(item: Item, count: number) {
   return amount > 0 && insertFuel(item, insertionAmount);
 }
 
-function insertOrBan(item: Item, count: number) {
-  if (!tryInsert(item, count)) {
-    cliExecute("refresh inventory");
-    if (!tryInsert(item, count)) {
-      logger.debug(
-        `AsdonMartin: Failed to insert ${count} ${item}, even after refreshing inventory. Adding to ILLEGAL_FUELS.`,
-      );
-      ILLEGAL_FUELS.add(item);
-      logger.debug(
-        `AsdonMartin: ILLEGAL_FUELS now contains ${[...ILLEGAL_FUELS].map(String).join(", ")}`,
-      );
-      if (ILLEGAL_FUELS.size >= 23)
-        throw new Error(
-          "We have marked at least 23 asdon fuel items as illegal this session, something has gone wrong.",
-        );
-    }
-  }
+function insertOrBan(item: Item, count: number): boolean {
+  if (tryInsert(item, count)) return true;
+  if (ILLEGAL_FUELS.has(item)) return false;
+  cliExecute("refresh inventory");
+  if (tryInsert(item, count)) return true;
+  if (!ILLEGAL_FUELS.has(item)) banFuel(item);
+  return false;
 }
 
 function fillWith(
@@ -140,14 +145,14 @@ function fillWith(
   targetUnits: number,
   obtain: (amount: number) => void,
 ) {
+  if (ILLEGAL_FUELS.has(item)) return;
   while (getFuel() < targetUnits) {
     const [, maxFuelFromItem] = getRange(item.adventures);
     const unitsNeeded = targetUnits - getFuel();
     const minimumFuel = Math.ceil(unitsNeeded / maxFuelFromItem);
     obtain(minimumFuel);
     const retrievalSuccess = itemAmount(item) >= minimumFuel;
-    insertOrBan(item, minimumFuel);
-    if (!retrievalSuccess) break;
+    if (!insertOrBan(item, minimumFuel) || !retrievalSuccess) break;
   }
 }
 

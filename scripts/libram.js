@@ -15321,8 +15321,8 @@ function waveZone() {
 function summonWave(location) {
   return location === import_kolmafia82.Location.none ? !1 : waveZone() === location ? !0 : !waveAvailable() || location.environment === "underwater" ? !1 : withOutfitCheckpoint(function() {
     var _entityDecode$match;
-    if (!have(skills4.SummonAWave) && !(0, import_kolmafia82.equip)(item15)) return !1;
-    var page = (0, import_kolmafia82.visitUrl)("runskillz.php?pwd&action=Skillz&whichskill=".concat(skills4.SummonAWave.id, "&quantity=1"), !1);
+    if (!(0, import_kolmafia82.haveEquipped)(item15) && !(0, import_kolmafia82.equip)(item15)) return !1;
+    var page = (0, import_kolmafia82.visitUrl)("runskillz.php?pwd&action=Skillz&whichskill=".concat(skills4.SummonAWave.id, "&quantity=1"));
     if (!(0, import_kolmafia82.handlingChoice)() || (0, import_kolmafia82.lastChoice)() !== 1566) return !1;
     var target = (_entityDecode$match = (0, import_kolmafia82.entityDecode)(page.replace(/<[^>]*>/g, "")).match(/You look upon (.*?) and contemplate flooding it with a giant wave\./)) === null || _entityDecode$match === void 0 ? void 0 : _entityDecode$match[1];
     return target !== (0, import_kolmafia82.entityDecode)(String(location)) ? ((0, import_kolmafia82.runChoice)(2), !1) : ((0, import_kolmafia82.runChoice)(1), waveZone() === location);

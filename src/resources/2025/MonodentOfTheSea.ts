@@ -2,6 +2,7 @@ import {
   entityDecode,
   equip,
   handlingChoice,
+  haveEquipped,
   lastChoice,
   Location,
   Monster,
@@ -111,10 +112,9 @@ export function summonWave(location: Location): boolean {
   }
 
   return withOutfitCheckpoint(() => {
-    if (!have_(skills.SummonAWave) && !equip(item)) return false;
+    if (!haveEquipped(item) && !equip(item)) return false;
     const page = visitUrl(
       `runskillz.php?pwd&action=Skillz&whichskill=${skills.SummonAWave.id}&quantity=1`,
-      false,
     );
     if (!handlingChoice() || lastChoice() !== 1566) return false;
 

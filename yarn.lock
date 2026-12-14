@@ -4565,10 +4565,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"kolmafia@npm:^5.29370.0":
-  version: 5.29370.0
-  resolution: "kolmafia@npm:5.29370.0"
-  checksum: 10c0/dd9511078000c9d1336e0fae6d19679cb5679dc79cd87875dc14f7c310eb60903c59e0d65a407a965e9acad39d6c895addb8142123d5c2e32dfe0efd76a9f502
+"kolmafia@npm:^5.29519.0":
+  version: 5.29520.0
+  resolution: "kolmafia@npm:5.29520.0"
+  checksum: 10c0/0437748acc0ae097b84d0b1c0648b00f7e7e154402692b6d32d98740a4bc5d5455459911e8690deb005233f77adb0f3bcdf8e6e052bd32c6cd3616e9f5e4e545
   languageName: node
   linkType: hard
 
@@ -4623,7 +4623,7 @@ __metadata:
     husky: "npm:^9.1.6"
     java-parser: "npm:^2.3.2"
     kol-rng: "npm:^3.0.0"
-    kolmafia: "npm:^5.29370.0"
+    kolmafia: "npm:^5.29519.0"
     lint-staged: "npm:^15.2.10"
     lodash-es: "npm:^4.17.21"
     node-fetch: "npm:^3.3.2"
@@ -4636,7 +4636,7 @@ __metadata:
     vitest: "npm:^1.6.0"
     vitest-github-actions-reporter: "npm:^0.11.1"
   peerDependencies:
-    kolmafia: ^5.29250.0
+    kolmafia: ^5.29519.0
   languageName: unknown
   linkType: soft
 

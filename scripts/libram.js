@@ -1961,6 +1961,9 @@ __export(src_exports, {
   HeavyRains: function() {
     return HeavyRains_exports;
   },
+  HellsBellChoir: function() {
+    return HellsBellChoir_exports;
+  },
   Hobopolis: function() {
     return Hobopolis;
   },
@@ -7367,7 +7370,7 @@ function ensureFreeRun(constraints) {
 
 // src/ascend.ts
 init_kolmafia_polyfill();
-var import_kolmafia88 = require("kolmafia");
+var import_kolmafia89 = require("kolmafia");
 
 // src/moonSign.ts
 init_kolmafia_polyfill();
@@ -8518,7 +8521,7 @@ var import_kolmafia22 = require("kolmafia");
 
 // src/modifierTypes.ts
 init_kolmafia_polyfill();
-var stringModifiers = ["Class", "Intrinsic Effect", "Equalize", "Wiki Name", "Modifiers", "Outfit", "Stat Tuning", "Equips On", "Familiar Effect", "Jiggle", "Equalize Muscle", "Equalize Mysticality", "Equalize Moxie", "Avatar", "Skill", "Floor Buffed Muscle", "Floor Buffed Mysticality", "Floor Buffed Moxie", "Plumber Stat", "Recipe", "Evaluated Modifiers", "Last Available"], stringModifiersSet = new Set(stringModifiers), booleanModifiers = ["Softcore Only", "Single Equip", "Always Fumble", "Never Fumble", "Weakens Monster", "Free Pull", "Variable", "Nonstackable Watch", "Cold Immunity", "Hot Immunity", "Sleaze Immunity", "Spooky Immunity", "Stench Immunity", "Cold Vulnerability", "Hot Vulnerability", "Sleaze Vulnerability", "Spooky Vulnerability", "Stench Vulnerability", "Moxie Controls MP", "Moxie May Control MP", "Four Songs", "Adventure Randomly", "Adventure Underwater", "Underwater Familiar", "Generic", "Unarmed", "No Pull", "Lasts Until Rollover", "Alters Page Text", "Attacks Can't Miss", "Pirate", "Blind", "Breakable", "Drops Items", "Drops Meat", "Volleyball or Sombrero", "Extra Pickpocket", "Negative Status Resist"], booleanModifiersSet = new Set(booleanModifiers), numericModifiers = ["Familiar Weight", "Monster Level", "Combat Rate", "Initiative", "Experience", "Item Drop", "Meat Drop", "Damage Absorption", "Damage Reduction", "Cold Resistance", "Hot Resistance", "Sleaze Resistance", "Spooky Resistance", "Stench Resistance", "Mana Cost", "Moxie", "Moxie Percent", "Muscle", "Muscle Percent", "Mysticality", "Mysticality Percent", "Maximum HP", "Maximum HP Percent", "Maximum MP", "Maximum MP Percent", "Weapon Damage", "Ranged Damage", "Spell Damage", "Spell Damage Percent", "Cold Damage", "Hot Damage", "Sleaze Damage", "Spooky Damage", "Stench Damage", "Cold Spell Damage", "Hot Spell Damage", "Sleaze Spell Damage", "Spooky Spell Damage", "Stench Spell Damage", "Underwater Combat Rate", "Fumble", "HP Regen Min", "HP Regen Max", "MP Regen Min", "MP Regen Max", "Adventures", "Familiar Weight Percent", "Weapon Damage Percent", "Ranged Damage Percent", "Stackable Mana Cost", "Hobo Power", "Base Resting HP", "Resting HP Percent", "Bonus Resting HP", "Base Resting MP", "Resting MP Percent", "Bonus Resting MP", "Critical Hit Percent", "PvP Fights", "Volleyball", "Sombrero", "Leprechaun", "Fairy", "Meat Drop Penalty", "Hidden Familiar Weight", "Item Drop Penalty", "Initiative Penalty", "Food Drop", "Booze Drop", "Hat Drop", "Weapon Drop", "Offhand Drop", "Shirt Drop", "Pants Drop", "Accessory Drop", "Volleyball Effectiveness", "Sombrero Effectiveness", "Leprechaun Effectiveness", "Fairy Effectiveness", "Familiar Weight Cap", "Slime Resistance", "Slime Hates It", "Spell Critical Percent", "Muscle Experience", "Mysticality Experience", "Moxie Experience", "Effect Duration", "Candy Drop", "DB Combat Damage", "Sombrero Bonus", "Familiar Experience", "Sporadic Meat Drop", "Sporadic Item Drop", "Meat Bonus", "Pickpocket Chance", "Combat Mana Cost", "Muscle Experience Percent", "Mysticality Experience Percent", "Moxie Experience Percent", "Minstrel Level", "Muscle Limit", "Mysticality Limit", "Moxie Limit", "Song Duration", "Prismatic Damage", "Smithsness", "Supercold Resistance", "Reduce Enemy Defense", "Pool Skill", "Familiar Damage", "Gear Drop", "Maximum Hooch", "Water Level", "Crimbot Outfit Power", "Familiar Tuning Muscle", "Familiar Tuning Mysticality", "Familiar Tuning Moxie", "Random Monster Modifiers", "Luck", "Othello Skill", "Disco Style", "Rollover Effect Duration", "Sixgun Damage", "Fishing Skill", "Additional Song", "Sprinkle Drop", "Absorb Adventures", "Absorb Stats", "Rubee Drop", "Kruegerand Drop", "WarBear Armor Penetration", "Maximum PP", "Plumber Power", "Drippy Damage", "Drippy Resistance", "Energy", "Scrap", "Familiar Action Bonus", "Water", "Spleen Drop", "Potion Drop", "Sauce Spell Damage", "Monster Level Percent", "Food Fairy", "Booze Fairy", "Candy Fairy", "Food Fairy Effectiveness", "Booze Fairy Effectiveness", "Candy Fairy Effectiveness", "Damage Aura", "Sporadic Damage Aura", "Thorns", "Sporadic Thorns", "Stomach Capacity", "Liver Capacity", "Spleen Capacity", "Free Rests", "Leaves", "Elf Warfare Effectiveness", "Pirate Warfare Effectiveness", "MPC Drop", "Piece of Twelve Drop", "Combat Item Damage Percent", "Avoid Attack", "Damage vs. Bugbears", "Damage vs. Werewolves", "Damage vs. Zombies", "Damage vs. Ghosts", "Damage vs. Vampires", "Damage vs. Skeletons", "Damage vs. Undead", "RAM", "Lantern", "Raw Combat Rate"], numericModifiersSet = new Set(numericModifiers), multiStringModifiers = ["Effect", "Rollover Effect", "Conditional Skill (Equipped)", "Conditional Skill (Inventory)", "Lantern Element"], multiStringModifiersSet = new Set(multiStringModifiers);
+var stringModifiers = ["Class", "Intrinsic Effect", "Equalize", "Wiki Name", "Modifiers", "Outfit", "Stat Tuning", "Equips On", "Familiar Effect", "Jiggle", "Equalize Muscle", "Equalize Mysticality", "Equalize Moxie", "Avatar", "Skill", "Floor Buffed Muscle", "Floor Buffed Mysticality", "Floor Buffed Moxie", "Plumber Stat", "Recipe", "Evaluated Modifiers", "Last Available", "Display Name"], stringModifiersSet = new Set(stringModifiers), booleanModifiers = ["Softcore Only", "Single Equip", "Always Fumble", "Never Fumble", "Weakens Monster", "Free Pull", "Variable", "Nonstackable Watch", "Cold Immunity", "Hot Immunity", "Sleaze Immunity", "Spooky Immunity", "Stench Immunity", "Cold Vulnerability", "Hot Vulnerability", "Sleaze Vulnerability", "Spooky Vulnerability", "Stench Vulnerability", "Moxie Controls MP", "Moxie May Control MP", "Four Songs", "Adventure Randomly", "Adventure Underwater", "Underwater Familiar", "Generic", "No Pull", "Lasts Until Rollover", "Alters Page Text", "Attacks Can't Miss", "Look like a Pirate", "Blind", "Breakable", "Drops Items", "Drops Meat", "Volleyball or Sombrero", "Extra Pickpocket", "Negative Status Resist", "Weakens Monster on Critical Hit", "Hit Causes Bleeding", "All Spells Cast Are Hot", "All Spells Cast Are Cold", "All Spells Cast Are Stinky", "All Spells Cast Are Spooky", "All Spells Cast Are Sleazy", "Super Accurate!", "Changes Your Avatar"], booleanModifiersSet = new Set(booleanModifiers), numericModifiers = ["Familiar Weight", "Monster Level", "Combat Rate", "Initiative", "Experience", "Item Drop", "Meat Drop", "Damage Absorption", "Damage Reduction", "Cold Resistance", "Hot Resistance", "Sleaze Resistance", "Spooky Resistance", "Stench Resistance", "Mana Cost", "Moxie", "Moxie Percent", "Muscle", "Muscle Percent", "Mysticality", "Mysticality Percent", "Maximum HP", "Maximum HP Percent", "Maximum MP", "Maximum MP Percent", "Weapon Damage", "Ranged Damage", "Spell Damage", "Spell Damage Percent", "Cold Damage", "Hot Damage", "Sleaze Damage", "Spooky Damage", "Stench Damage", "Cold Spell Damage", "Hot Spell Damage", "Sleaze Spell Damage", "Spooky Spell Damage", "Stench Spell Damage", "Underwater Combat Rate", "Fumble", "HP Regen Min", "HP Regen Max", "MP Regen Min", "MP Regen Max", "Adventures", "Familiar Weight Percent", "Weapon Damage Percent", "Ranged Damage Percent", "Stackable Mana Cost", "Hobo Power", "Base Resting HP", "Resting HP Percent", "Bonus Resting HP", "Base Resting MP", "Resting MP Percent", "Bonus Resting MP", "Critical Hit Percent", "PvP Fights", "Volleyball", "Sombrero", "Leprechaun", "Fairy", "Meat Drop Penalty", "Hidden Familiar Weight", "Item Drop Penalty", "Initiative Penalty", "Food Drop", "Booze Drop", "Hat Drop", "Weapon Drop", "Offhand Drop", "Shirt Drop", "Pants Drop", "Accessory Drop", "Volleyball Effectiveness", "Sombrero Effectiveness", "Leprechaun Effectiveness", "Fairy Effectiveness", "Familiar Weight Cap", "Slime Resistance", "Slime Hates It", "Spell Critical Percent", "Muscle Experience", "Mysticality Experience", "Moxie Experience", "Effect Duration", "Candy Drop", "DB Combat Damage", "Sombrero Bonus", "Familiar Experience", "Sporadic Meat Drop", "Sporadic Item Drop", "Meat Bonus", "Pickpocket Chance", "Combat Mana Cost", "Muscle Experience Percent", "Mysticality Experience Percent", "Moxie Experience Percent", "Minstrel Level", "Muscle Limit", "Mysticality Limit", "Moxie Limit", "Song Duration", "Prismatic Damage", "Smithsness", "Supercold Resistance", "Reduce Enemy Defense", "Pool Skill", "Familiar Damage", "Gear Drop", "Maximum Hooch", "Water Level", "Crimbot Outfit Power", "Familiar Tuning Muscle", "Familiar Tuning Mysticality", "Familiar Tuning Moxie", "Random Monster Modifiers", "Luck", "Othello Skill", "Disco Style", "Rollover Effect Duration", "Sixgun Damage", "Fishing Skill", "Additional Song", "Sprinkle Drop", "Absorb Adventures", "Absorb Stats", "Rubee Drop", "Kruegerand Drop", "WarBear Armor Penetration", "Maximum PP", "Plumber Power", "Drippy Damage", "Drippy Resistance", "Energy", "Scrap", "Familiar Action Bonus", "Water", "Spleen Drop", "Potion Drop", "Sauce Spell Damage", "Monster Level Percent", "Food Fairy", "Booze Fairy", "Candy Fairy", "Food Fairy Effectiveness", "Booze Fairy Effectiveness", "Candy Fairy Effectiveness", "Damage Aura", "Sporadic Damage Aura", "Thorns", "Sporadic Thorns", "Stomach Capacity", "Liver Capacity", "Spleen Capacity", "Free Rests", "Leaves", "Elf Warfare Effectiveness", "Pirate Warfare Effectiveness", "MPC Drop", "Piece of Twelve Drop", "Combat Item Damage Percent", "Avoid Attack", "Damage vs. Bugbears", "Damage vs. Werewolves", "Damage vs. Zombies", "Damage vs. Ghosts", "Damage vs. Vampires", "Damage vs. Skeletons", "Damage vs. Undead", "Damage vs. Mer-kin", "Damage vs. Orcs", "Damage vs. Seals", "RAM", "Lantern", "Raw Combat Rate", "Pasta Thrall Experience", "First Hit Damage Reduction", "Poison Chance", "WarBear Item Drop", "Enchantment Count", "DB Combat Weaken", "Kill More Skeletons", "Hat / Pants Drop", "Maximum HP / MP", "All Attributes", "All Attributes Percent", "HP / MP Regen Min", "HP / MP Regen Max", "All Resistance", "Better Diver", "AT Combat Damage"], numericModifiersSet = new Set(numericModifiers), multiStringModifiers = ["Effect", "Rollover Effect", "Conditional Skill (Equipped)", "Conditional Skill (Inventory)", "Lantern Element"], multiStringModifiersSet = new Set(multiStringModifiers);
 
 // src/modifier.ts
 function _slicedToArray6(r, e) {
@@ -16214,6 +16217,275 @@ function swappedToday() {
   return get("_blackRoseGardenReset");
 }
 
+// src/resources/2026/HellsBellChoir.ts
+var HellsBellChoir_exports = {};
+__export(HellsBellChoir_exports, {
+  chooseConfiguration: function() {
+    return chooseConfiguration;
+  },
+  demons: function() {
+    return demons;
+  },
+  demonsRemaining: function() {
+    return demonsRemaining;
+  },
+  freeFightsRemaining: function() {
+    return freeFightsRemaining;
+  },
+  getConfiguration: function() {
+    return getConfiguration;
+  },
+  getDisplacedMonster: function() {
+    return getDisplacedMonster;
+  },
+  getOutcome: function() {
+    return getOutcome;
+  },
+  have: function() {
+    return have76;
+  },
+  installed: function() {
+    return installed7;
+  },
+  passives: function() {
+    return passives;
+  },
+  setConfiguration: function() {
+    return setConfiguration2;
+  }
+});
+init_kolmafia_polyfill();
+var import_kolmafia88 = require("kolmafia");
+var _templateObject564, _templateObject2143;
+function _slicedToArray23(r, e) {
+  return _arrayWithHoles23(r) || _iterableToArrayLimit23(r, e) || _unsupportedIterableToArray36(r, e) || _nonIterableRest23();
+}
+function _nonIterableRest23() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _iterableToArrayLimit23(r, l) {
+  var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
+  if (t != null) {
+    var e, n, i, u, a = [], f = !0, o = !1;
+    try {
+      if (i = (t = t.call(r)).next, l === 0) {
+        if (Object(t) !== t) return;
+        f = !1;
+      } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0) ;
+    } catch (r2) {
+      o = !0, n = r2;
+    } finally {
+      try {
+        if (!f && t.return != null && (u = t.return(), Object(u) !== u)) return;
+      } finally {
+        if (o) throw n;
+      }
+    }
+    return a;
+  }
+}
+function _arrayWithHoles23(r) {
+  if (Array.isArray(r)) return r;
+}
+function _toConsumableArray23(r) {
+  return _arrayWithoutHoles23(r) || _iterableToArray23(r) || _unsupportedIterableToArray36(r) || _nonIterableSpread23();
+}
+function _nonIterableSpread23() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray36(r, a) {
+  if (r) {
+    if (typeof r == "string") return _arrayLikeToArray36(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray36(r, a) : void 0;
+  }
+}
+function _iterableToArray23(r) {
+  if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
+}
+function _arrayWithoutHoles23(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray36(r);
+}
+function _arrayLikeToArray36(r, a) {
+  (a == null || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _taggedTemplateLiteral77(e, t) {
+  return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
+}
+var choir = $item(_templateObject564 || (_templateObject564 = _taggedTemplateLiteral77(["Hell's Bell Choir"]))), passiveCommands = {
+  None: "none",
+  "Muscle Experience": "muscle",
+  "Mysticality Experience": "mysticality",
+  "Moxie Experience": "moxie",
+  Experience: "stats",
+  "HP Regen Min": "hp",
+  "MP Regen Min": "mp",
+  "HP / MP Regen Min": "hpmp",
+  "Meat Drop": "meat",
+  "Familiar Experience": "familiar",
+  "Damage Aura": "physical",
+  "Hot Damage": "hot",
+  "Cold Damage": "cold",
+  "Spooky Damage": "spooky",
+  "Stench Damage": "stench",
+  "Sleaze Damage": "sleaze"
+}, passives = Object.freeze(Object.keys(passiveCommands)), demons = Object.freeze([import_kolmafia88.Monster.none].concat(_toConsumableArray23($monsters(_templateObject2143 || (_templateObject2143 = _taggedTemplateLiteral77(["knife-faced demon, vibrating demon, collector demon, boozehound demon, abdominous demon, overdressed demon, attentive demon"]))))));
+function parseBells(bells) {
+  return /^[01]{7}$/.test(bells) ? parseInt(bells, 2) : null;
+}
+function formatBells(bells) {
+  return bells.toString(2).padStart(7, "0");
+}
+function installed7() {
+  return (0, import_kolmafia88.getWorkshed)() === choir;
+}
+function have76() {
+  return installed7() || have(choir);
+}
+function currentBells() {
+  return installed7() ? parseBells(getString("hellsBellChoirBells")) : null;
+}
+function getConfiguration() {
+  var bells = currentBells();
+  return bells === null ? null : formatBells(bells);
+}
+function outcomeFor(bells) {
+  return {
+    passive: passives[Math.floor(bells / demons.length)],
+    demon: demons[bells % demons.length]
+  };
+}
+function displacedMonster(location, bells) {
+  if (bells % demons.length === 0) return null;
+  var monster = (0, import_kolmafia88.hellsBellsDemonReplacement)(location, formatBells(bells));
+  return monster === import_kolmafia88.Monster.none ? null : monster;
+}
+function preferredPassives(preference) {
+  if (typeof preference == "string") return [preference];
+  if (typeof preference == "object" && "length" in preference) return preference;
+  var score = typeof preference == "function" ? preference : function(passive2) {
+    var _preference$passive;
+    return (_preference$passive = preference[passive2]) !== null && _preference$passive !== void 0 ? _preference$passive : 0;
+  };
+  return passives.map(function(passive2) {
+    return {
+      passive: passive2,
+      value: score(passive2)
+    };
+  }).sort(function(a, b) {
+    return b.value - a.value;
+  }).map(function(_ref) {
+    var passive2 = _ref.passive;
+    return passive2;
+  });
+}
+function bellsFor(passive2, demonIndex) {
+  var index = passives.findIndex(function(name) {
+    return name === passive2;
+  });
+  return index < 0 ? null : index * demons.length + demonIndex;
+}
+function resolveConfiguration(request, current2) {
+  var _ref2, _request = _slicedToArray23(request, 2), setting = _request[0], preference = _request[1];
+  if (setting === void 0) return currentBells();
+  if (setting === null) return null;
+  if (typeof setting == "number")
+    return Number.isInteger(setting) && setting >= 0 && setting < 128 ? setting : null;
+  if (typeof setting == "string") {
+    var _bells = parseBells(setting);
+    if (_bells !== null) return _bells;
+  }
+  var previous = (_ref2 = current2 != null ? current2 : currentBells()) !== null && _ref2 !== void 0 ? _ref2 : 0;
+  if (typeof setting == "string") return bellsFor(setting, previous % demons.length);
+  var demonIndex = demons.indexOf(setting);
+  if (demonIndex < 0) return null;
+  if (typeof preference == "object" && "location" in preference)
+    return setting === import_kolmafia88.Monster.none ? null : configurationForReplacement(preference, demonIndex, previous);
+  var passive2 = preference === void 0 ? outcomeFor(previous).passive : preferredPassives(preference)[0];
+  return bellsFor(passive2, demonIndex);
+}
+var bellBits = [0, 1, 2, 3, 4, 5, 6];
+function changedBells(bells, current2) {
+  var difference = bells ^ current2;
+  return sum(bellBits, function(bit) {
+    return difference >> bit & 1;
+  });
+}
+function eligibleMonster(bells, _ref3) {
+  var location = _ref3.location, replace = _ref3.replace, includeBanished = _ref3.includeBanished, monster = displacedMonster(location, bells);
+  if (!monster) return null;
+  var targets = replace instanceof import_kolmafia88.Monster ? [replace] : replace;
+  return targets && !targets.includes(monster) || !includeBanished && (0, import_kolmafia88.isBanished)(monster) ? null : monster;
+}
+function configurationForReplacement(target, demonIndex, current2) {
+  var _candidates$find$bell, _candidates$find, replace = target.replace, value = target.value;
+  if (Array.isArray(replace) && replace.length === 0) return null;
+  var choices2 = target.passives === void 0 ? passives : preferredPassives(target.passives), candidates = choices2.flatMap(function(passive2) {
+    var bells = bellsFor(passive2, demonIndex);
+    return bells === null ? [] : [{
+      passive: passive2,
+      bells: bells
+    }];
+  });
+  if (target.passives === void 0 && candidates.sort(function(a, b) {
+    return changedBells(a.bells, current2) - changedBells(b.bells, current2);
+  }), !value) return (_candidates$find$bell = (_candidates$find = candidates.find(function(_ref4) {
+    var bells = _ref4.bells;
+    return eligibleMonster(bells, target);
+  })) === null || _candidates$find === void 0 ? void 0 : _candidates$find.bells) !== null && _candidates$find$bell !== void 0 ? _candidates$find$bell : null;
+  var matches = candidates.flatMap(function(_ref5) {
+    var passive2 = _ref5.passive, bells = _ref5.bells, monster = eligibleMonster(bells, target);
+    return monster ? [{
+      bells: bells,
+      score: value(passive2, monster)
+    }] : [];
+  });
+  return matches.length ? maxBy(matches, "score").bells : null;
+}
+function getOutcome() {
+  for (var _len = arguments.length, request = new Array(_len), _key = 0; _key < _len; _key++)
+    request[_key] = arguments[_key];
+  var bells = resolveConfiguration(request);
+  return bells === null ? null : outcomeFor(bells);
+}
+function getDisplacedMonster(location) {
+  for (var _len2 = arguments.length, request = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++)
+    request[_key2 - 1] = arguments[_key2];
+  var bells = resolveConfiguration(request);
+  return bells === null ? null : displacedMonster(location, bells);
+}
+function chooseConfiguration() {
+  for (var _len3 = arguments.length, request = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++)
+    request[_key3] = arguments[_key3];
+  var bells = resolveConfiguration(request);
+  return bells === null ? null : formatBells(bells);
+}
+function setConfiguration2() {
+  var current2 = currentBells();
+  if (current2 === null) return !1;
+  for (var _len4 = arguments.length, request = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++)
+    request[_key4] = arguments[_key4];
+  var bells = resolveConfiguration(request, current2);
+  if (bells === null) return !1;
+  if (current2 === bells) return !0;
+  if ((0, import_kolmafia88.currentRound)() > 0 || (0, import_kolmafia88.handlingChoice)() && (0, import_kolmafia88.lastChoice)() !== 1643) return !1;
+  var _outcomeFor = outcomeFor(bells), passive2 = _outcomeFor.passive, demon = _outcomeFor.demon, demonArg = demon === import_kolmafia88.Monster.none ? "none" : demon.name.replace(/ demon$/, "");
+  try {
+    if (!(0, import_kolmafia88.cliExecute)("hellsbells ".concat(passiveCommands[passive2], " ").concat(demonArg))) return !1;
+  } finally {
+    (0, import_kolmafia88.handlingChoice)() && (0, import_kolmafia88.lastChoice)() === 1643 && (0, import_kolmafia88.runChoice)(2);
+  }
+  return currentBells() === bells;
+}
+function demonsRemaining() {
+  return clamp(66 - get("_hellsBellChoirDemonsDefeated"), 0, 66);
+}
+function freeFightsRemaining() {
+  return clamp(7 - get("_vibratingDemonsDefeated"), 0, 7);
+}
+
 // src/resources/putty-likes.ts
 init_kolmafia_polyfill();
 function getTotalPuttyLikeCopiesMade() {
@@ -16251,12 +16523,12 @@ init_kolmafia_polyfill();
 
 // src/resources/2007/CandyHearts.ts
 init_kolmafia_polyfill();
-var _templateObject564, _templateObject2143, _templateObject3127, _templateObject4106, _templateObject565, _templateObject651, _templateObject748;
-function _taggedTemplateLiteral77(e, t) {
+var _templateObject565, _templateObject2144, _templateObject3127, _templateObject4106, _templateObject566, _templateObject651, _templateObject748;
+function _taggedTemplateLiteral78(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-var summonSkill2 = $skill(_templateObject564 || (_templateObject564 = _taggedTemplateLiteral77(["Summon Candy Heart"]))), libramChance = 1 / 6, libramExpected = /* @__PURE__ */ new Map([[$item(_templateObject2143 || (_templateObject2143 = _taggedTemplateLiteral77(["green candy heart"]))), libramChance], [$item(_templateObject3127 || (_templateObject3127 = _taggedTemplateLiteral77(["lavender candy heart"]))), libramChance], [$item(_templateObject4106 || (_templateObject4106 = _taggedTemplateLiteral77(["orange candy heart"]))), libramChance], [$item(_templateObject565 || (_templateObject565 = _taggedTemplateLiteral77(["pink candy heart"]))), libramChance], [$item(_templateObject651 || (_templateObject651 = _taggedTemplateLiteral77(["white candy heart"]))), libramChance], [$item(_templateObject748 || (_templateObject748 = _taggedTemplateLiteral77(["yellow candy heart"]))), libramChance]]);
-function have76() {
+var summonSkill2 = $skill(_templateObject565 || (_templateObject565 = _taggedTemplateLiteral78(["Summon Candy Heart"]))), libramChance = 1 / 6, libramExpected = /* @__PURE__ */ new Map([[$item(_templateObject2144 || (_templateObject2144 = _taggedTemplateLiteral78(["green candy heart"]))), libramChance], [$item(_templateObject3127 || (_templateObject3127 = _taggedTemplateLiteral78(["lavender candy heart"]))), libramChance], [$item(_templateObject4106 || (_templateObject4106 = _taggedTemplateLiteral78(["orange candy heart"]))), libramChance], [$item(_templateObject566 || (_templateObject566 = _taggedTemplateLiteral78(["pink candy heart"]))), libramChance], [$item(_templateObject651 || (_templateObject651 = _taggedTemplateLiteral78(["white candy heart"]))), libramChance], [$item(_templateObject748 || (_templateObject748 = _taggedTemplateLiteral78(["yellow candy heart"]))), libramChance]]);
+function have77() {
   return have(summonSkill2);
 }
 function expected2() {
@@ -16265,27 +16537,27 @@ function expected2() {
 
 // src/resources/2008/DivineFavors.ts
 init_kolmafia_polyfill();
-var _templateObject566, _templateObject2144, _templateObject3128, _templateObject4107, _templateObject567, _templateObject654, _templateObject749;
-function _taggedTemplateLiteral78(e, t) {
+var _templateObject567, _templateObject2145, _templateObject3128, _templateObject4107, _templateObject568, _templateObject654, _templateObject749;
+function _taggedTemplateLiteral79(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-var summonSkill3 = $skill(_templateObject566 || (_templateObject566 = _taggedTemplateLiteral78(["Summon Party Favor"])));
-function have77() {
+var summonSkill3 = $skill(_templateObject567 || (_templateObject567 = _taggedTemplateLiteral79(["Summon Party Favor"])));
+function have78() {
   return have(summonSkill3);
 }
 function expected3() {
   var rareSummons = get("_favorRareSummons"), totalRareChance = 1 / 2 ** (rareSummons + 1), commonChance2 = (1 - totalRareChance) / 3, rareChance2 = totalRareChance / 3;
-  return /* @__PURE__ */ new Map([[$item(_templateObject2144 || (_templateObject2144 = _taggedTemplateLiteral78(["divine blowout"]))), commonChance2], [$item(_templateObject3128 || (_templateObject3128 = _taggedTemplateLiteral78(["divine can of silly string"]))), commonChance2], [$item(_templateObject4107 || (_templateObject4107 = _taggedTemplateLiteral78(["divine noisemaker"]))), commonChance2], [$item(_templateObject567 || (_templateObject567 = _taggedTemplateLiteral78(["divine champagne flute"]))), rareChance2], [$item(_templateObject654 || (_templateObject654 = _taggedTemplateLiteral78(["divine champagne popper"]))), rareChance2], [$item(_templateObject749 || (_templateObject749 = _taggedTemplateLiteral78(["divine cracker"]))), rareChance2]]);
+  return /* @__PURE__ */ new Map([[$item(_templateObject2145 || (_templateObject2145 = _taggedTemplateLiteral79(["divine blowout"]))), commonChance2], [$item(_templateObject3128 || (_templateObject3128 = _taggedTemplateLiteral79(["divine can of silly string"]))), commonChance2], [$item(_templateObject4107 || (_templateObject4107 = _taggedTemplateLiteral79(["divine noisemaker"]))), commonChance2], [$item(_templateObject568 || (_templateObject568 = _taggedTemplateLiteral79(["divine champagne flute"]))), rareChance2], [$item(_templateObject654 || (_templateObject654 = _taggedTemplateLiteral79(["divine champagne popper"]))), rareChance2], [$item(_templateObject749 || (_templateObject749 = _taggedTemplateLiteral79(["divine cracker"]))), rareChance2]]);
 }
 
 // src/resources/2009/LoveSongs.ts
 init_kolmafia_polyfill();
-var _templateObject568, _templateObject2145, _templateObject3129, _templateObject4108, _templateObject569, _templateObject655, _templateObject750;
-function _taggedTemplateLiteral79(e, t) {
+var _templateObject569, _templateObject2146, _templateObject3129, _templateObject4108, _templateObject570, _templateObject655, _templateObject750;
+function _taggedTemplateLiteral80(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-var summonSkill4 = $skill(_templateObject568 || (_templateObject568 = _taggedTemplateLiteral79(["Summon Love Song"]))), libramChance2 = 1 / 6, libramExpected2 = /* @__PURE__ */ new Map([[$item(_templateObject2145 || (_templateObject2145 = _taggedTemplateLiteral79(["love song of disturbing obsession"]))), libramChance2], [$item(_templateObject3129 || (_templateObject3129 = _taggedTemplateLiteral79(["love song of icy revenge"]))), libramChance2], [$item(_templateObject4108 || (_templateObject4108 = _taggedTemplateLiteral79(["love song of naughty innuendo"]))), libramChance2], [$item(_templateObject569 || (_templateObject569 = _taggedTemplateLiteral79(["love song of smoldering passion"]))), libramChance2], [$item(_templateObject655 || (_templateObject655 = _taggedTemplateLiteral79(["love song of sugary cuteness"]))), libramChance2], [$item(_templateObject750 || (_templateObject750 = _taggedTemplateLiteral79(["love song of vague ambiguity"]))), libramChance2]]);
-function have78() {
+var summonSkill4 = $skill(_templateObject569 || (_templateObject569 = _taggedTemplateLiteral80(["Summon Love Song"]))), libramChance2 = 1 / 6, libramExpected2 = /* @__PURE__ */ new Map([[$item(_templateObject2146 || (_templateObject2146 = _taggedTemplateLiteral80(["love song of disturbing obsession"]))), libramChance2], [$item(_templateObject3129 || (_templateObject3129 = _taggedTemplateLiteral80(["love song of icy revenge"]))), libramChance2], [$item(_templateObject4108 || (_templateObject4108 = _taggedTemplateLiteral80(["love song of naughty innuendo"]))), libramChance2], [$item(_templateObject570 || (_templateObject570 = _taggedTemplateLiteral80(["love song of smoldering passion"]))), libramChance2], [$item(_templateObject655 || (_templateObject655 = _taggedTemplateLiteral80(["love song of sugary cuteness"]))), libramChance2], [$item(_templateObject750 || (_templateObject750 = _taggedTemplateLiteral80(["love song of vague ambiguity"]))), libramChance2]]);
+function have79() {
   return have(summonSkill4);
 }
 function expected4() {
@@ -16294,27 +16566,27 @@ function expected4() {
 
 // src/resources/2010/Brickos.ts
 init_kolmafia_polyfill();
-var _templateObject570, _templateObject2146, _templateObject3130;
-function _taggedTemplateLiteral80(e, t) {
+var _templateObject571, _templateObject2147, _templateObject3130;
+function _taggedTemplateLiteral81(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-var summonSkill5 = $skill(_templateObject570 || (_templateObject570 = _taggedTemplateLiteral80(["Summon BRICKOs"])));
-function have79() {
+var summonSkill5 = $skill(_templateObject571 || (_templateObject571 = _taggedTemplateLiteral81(["Summon BRICKOs"])));
+function have80() {
   return have(summonSkill5);
 }
 function expected5() {
   var eyeSummons = get("_brickoEyeSummons"), eyeChance = eyeSummons === 3 ? 0 : eyeSummons === 0 ? 0.5 : 1 / 3;
-  return /* @__PURE__ */ new Map([[$item(_templateObject2146 || (_templateObject2146 = _taggedTemplateLiteral80(["BRICKO eye brick"]))), eyeChance], [$item(_templateObject3130 || (_templateObject3130 = _taggedTemplateLiteral80(["BRICKO brick"]))), 3 - eyeChance]]);
+  return /* @__PURE__ */ new Map([[$item(_templateObject2147 || (_templateObject2147 = _taggedTemplateLiteral81(["BRICKO eye brick"]))), eyeChance], [$item(_templateObject3130 || (_templateObject3130 = _taggedTemplateLiteral81(["BRICKO brick"]))), 3 - eyeChance]]);
 }
 
 // src/resources/2011/Gygaxian.ts
 init_kolmafia_polyfill();
-var _templateObject571, _templateObject2147, _templateObject3131, _templateObject4109, _templateObject574, _templateObject656, _templateObject751;
-function _taggedTemplateLiteral81(e, t) {
+var _templateObject574, _templateObject2148, _templateObject3131, _templateObject4109, _templateObject575, _templateObject656, _templateObject751;
+function _taggedTemplateLiteral82(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-var summonSkill6 = $skill(_templateObject571 || (_templateObject571 = _taggedTemplateLiteral81(["Summon Dice"]))), libramChance3 = 1 / 6, libramExpected3 = /* @__PURE__ */ new Map([[$item(_templateObject2147 || (_templateObject2147 = _taggedTemplateLiteral81(["d4"]))), libramChance3], [$item(_templateObject3131 || (_templateObject3131 = _taggedTemplateLiteral81(["d6"]))), libramChance3], [$item(_templateObject4109 || (_templateObject4109 = _taggedTemplateLiteral81(["d8"]))), libramChance3], [$item(_templateObject574 || (_templateObject574 = _taggedTemplateLiteral81(["d10"]))), libramChance3], [$item(_templateObject656 || (_templateObject656 = _taggedTemplateLiteral81(["d12"]))), libramChance3], [$item(_templateObject751 || (_templateObject751 = _taggedTemplateLiteral81(["d20"]))), libramChance3]]);
-function have80() {
+var summonSkill6 = $skill(_templateObject574 || (_templateObject574 = _taggedTemplateLiteral82(["Summon Dice"]))), libramChance3 = 1 / 6, libramExpected3 = /* @__PURE__ */ new Map([[$item(_templateObject2148 || (_templateObject2148 = _taggedTemplateLiteral82(["d4"]))), libramChance3], [$item(_templateObject3131 || (_templateObject3131 = _taggedTemplateLiteral82(["d6"]))), libramChance3], [$item(_templateObject4109 || (_templateObject4109 = _taggedTemplateLiteral82(["d8"]))), libramChance3], [$item(_templateObject575 || (_templateObject575 = _taggedTemplateLiteral82(["d10"]))), libramChance3], [$item(_templateObject656 || (_templateObject656 = _taggedTemplateLiteral82(["d12"]))), libramChance3], [$item(_templateObject751 || (_templateObject751 = _taggedTemplateLiteral82(["d20"]))), libramChance3]]);
+function have81() {
   return have(summonSkill6);
 }
 function expected6() {
@@ -16323,12 +16595,12 @@ function expected6() {
 
 // src/resources/2012/Resolutions.ts
 init_kolmafia_polyfill();
-var _templateObject575, _templateObject2148, _templateObject3132, _templateObject4114, _templateObject576, _templateObject657, _templateObject754, _templateObject844, _templateObject935, _templateObject1031;
-function _taggedTemplateLiteral82(e, t) {
+var _templateObject576, _templateObject2149, _templateObject3132, _templateObject4114, _templateObject577, _templateObject657, _templateObject754, _templateObject844, _templateObject935, _templateObject1031;
+function _taggedTemplateLiteral83(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-var summonSkill7 = $skill(_templateObject575 || (_templateObject575 = _taggedTemplateLiteral82(["Summon Resolutions"]))), commonChance = 0.98 / 6, rareChance = 0.02 / 3, libramExpected4 = /* @__PURE__ */ new Map([[$item(_templateObject2148 || (_templateObject2148 = _taggedTemplateLiteral82(["resolution: be feistier"]))), commonChance], [$item(_templateObject3132 || (_templateObject3132 = _taggedTemplateLiteral82(["resolution: be happier"]))), commonChance], [$item(_templateObject4114 || (_templateObject4114 = _taggedTemplateLiteral82(["resolution: be sexier"]))), commonChance], [$item(_templateObject576 || (_templateObject576 = _taggedTemplateLiteral82(["resolution: be smarter"]))), commonChance], [$item(_templateObject657 || (_templateObject657 = _taggedTemplateLiteral82(["resolution: be stronger"]))), commonChance], [$item(_templateObject754 || (_templateObject754 = _taggedTemplateLiteral82(["resolution: be wealthier"]))), commonChance], [$item(_templateObject844 || (_templateObject844 = _taggedTemplateLiteral82(["resolution: be kinder"]))), rareChance], [$item(_templateObject935 || (_templateObject935 = _taggedTemplateLiteral82(["resolution: be luckier"]))), rareChance], [$item(_templateObject1031 || (_templateObject1031 = _taggedTemplateLiteral82(["resolution: be more adventurous"]))), rareChance]]);
-function have81() {
+var summonSkill7 = $skill(_templateObject576 || (_templateObject576 = _taggedTemplateLiteral83(["Summon Resolutions"]))), commonChance = 0.98 / 6, rareChance = 0.02 / 3, libramExpected4 = /* @__PURE__ */ new Map([[$item(_templateObject2149 || (_templateObject2149 = _taggedTemplateLiteral83(["resolution: be feistier"]))), commonChance], [$item(_templateObject3132 || (_templateObject3132 = _taggedTemplateLiteral83(["resolution: be happier"]))), commonChance], [$item(_templateObject4114 || (_templateObject4114 = _taggedTemplateLiteral83(["resolution: be sexier"]))), commonChance], [$item(_templateObject577 || (_templateObject577 = _taggedTemplateLiteral83(["resolution: be smarter"]))), commonChance], [$item(_templateObject657 || (_templateObject657 = _taggedTemplateLiteral83(["resolution: be stronger"]))), commonChance], [$item(_templateObject754 || (_templateObject754 = _taggedTemplateLiteral83(["resolution: be wealthier"]))), commonChance], [$item(_templateObject844 || (_templateObject844 = _taggedTemplateLiteral83(["resolution: be kinder"]))), rareChance], [$item(_templateObject935 || (_templateObject935 = _taggedTemplateLiteral83(["resolution: be luckier"]))), rareChance], [$item(_templateObject1031 || (_templateObject1031 = _taggedTemplateLiteral83(["resolution: be more adventurous"]))), rareChance]]);
+function have82() {
   return have(summonSkill7);
 }
 function expected7() {
@@ -16336,26 +16608,26 @@ function expected7() {
 }
 
 // src/resources/LibramSummon.ts
-var _templateObject577, _templateObject2149, _templateObject3133, _templateObject4115, _templateObject578, _templateObject658, _templateObject755, _templateObject845, _templateObject936, _templateObject1033, _templateObject1129, _templateObject1227, _templateObject1325, _templateObject1424;
-function _slicedToArray23(r, e) {
-  return _arrayWithHoles23(r) || _iterableToArrayLimit23(r, e) || _unsupportedIterableToArray36(r, e) || _nonIterableRest23();
+var _templateObject578, _templateObject2150, _templateObject3133, _templateObject4115, _templateObject579, _templateObject658, _templateObject755, _templateObject845, _templateObject936, _templateObject1033, _templateObject1129, _templateObject1227, _templateObject1325, _templateObject1424;
+function _slicedToArray24(r, e) {
+  return _arrayWithHoles24(r) || _iterableToArrayLimit24(r, e) || _unsupportedIterableToArray37(r, e) || _nonIterableRest24();
 }
-function _nonIterableRest23() {
+function _nonIterableRest24() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _unsupportedIterableToArray36(r, a) {
+function _unsupportedIterableToArray37(r, a) {
   if (r) {
-    if (typeof r == "string") return _arrayLikeToArray36(r, a);
+    if (typeof r == "string") return _arrayLikeToArray37(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray36(r, a) : void 0;
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray37(r, a) : void 0;
   }
 }
-function _arrayLikeToArray36(r, a) {
+function _arrayLikeToArray37(r, a) {
   (a == null || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _iterableToArrayLimit23(r, l) {
+function _iterableToArrayLimit24(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
     var e, n, i, u, a = [], f = !0, o = !1;
@@ -16376,52 +16648,52 @@ function _iterableToArrayLimit23(r, l) {
     return a;
   }
 }
-function _arrayWithHoles23(r) {
+function _arrayWithHoles24(r) {
   if (Array.isArray(r)) return r;
 }
-function _taggedTemplateLiteral83(e, t) {
+function _taggedTemplateLiteral84(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
 function expectedLibramSummon(summonSkill8) {
   switch (summonSkill8) {
-    case $skill(_templateObject577 || (_templateObject577 = _taggedTemplateLiteral83(["Summon Candy Heart"]))):
+    case $skill(_templateObject578 || (_templateObject578 = _taggedTemplateLiteral84(["Summon Candy Heart"]))):
       return expected2();
-    case $skill(_templateObject2149 || (_templateObject2149 = _taggedTemplateLiteral83(["Summon Party Favor"]))):
+    case $skill(_templateObject2150 || (_templateObject2150 = _taggedTemplateLiteral84(["Summon Party Favor"]))):
       return expected3();
-    case $skill(_templateObject3133 || (_templateObject3133 = _taggedTemplateLiteral83(["Summon Love Song"]))):
+    case $skill(_templateObject3133 || (_templateObject3133 = _taggedTemplateLiteral84(["Summon Love Song"]))):
       return expected4();
-    case $skill(_templateObject4115 || (_templateObject4115 = _taggedTemplateLiteral83(["Summon BRICKOs"]))):
+    case $skill(_templateObject4115 || (_templateObject4115 = _taggedTemplateLiteral84(["Summon BRICKOs"]))):
       return expected5();
-    case $skill(_templateObject578 || (_templateObject578 = _taggedTemplateLiteral83(["Summon Dice"]))):
+    case $skill(_templateObject579 || (_templateObject579 = _taggedTemplateLiteral84(["Summon Dice"]))):
       return expected6();
-    case $skill(_templateObject658 || (_templateObject658 = _taggedTemplateLiteral83(["Summon Resolutions"]))):
+    case $skill(_templateObject658 || (_templateObject658 = _taggedTemplateLiteral84(["Summon Resolutions"]))):
       return expected7();
-    case $skill(_templateObject755 || (_templateObject755 = _taggedTemplateLiteral83(["Summon Taffy"]))):
+    case $skill(_templateObject755 || (_templateObject755 = _taggedTemplateLiteral84(["Summon Taffy"]))):
       return expected();
   }
   return /* @__PURE__ */ new Map();
 }
 function possibleLibramSummons() {
   var results = /* @__PURE__ */ new Map();
-  return have76() && results.set($skill(_templateObject845 || (_templateObject845 = _taggedTemplateLiteral83(["Summon Candy Heart"]))), expected2()), have77() && results.set($skill(_templateObject936 || (_templateObject936 = _taggedTemplateLiteral83(["Summon Party Favor"]))), expected3()), have78() && results.set($skill(_templateObject1033 || (_templateObject1033 = _taggedTemplateLiteral83(["Summon Love Song"]))), expected4()), have79() && results.set($skill(_templateObject1129 || (_templateObject1129 = _taggedTemplateLiteral83(["Summon BRICKOs"]))), expected5()), have80() && results.set($skill(_templateObject1227 || (_templateObject1227 = _taggedTemplateLiteral83(["Summon Dice"]))), expected6()), have81() && results.set($skill(_templateObject1325 || (_templateObject1325 = _taggedTemplateLiteral83(["Summon Resolutions"]))), expected7()), have74() && results.set($skill(_templateObject1424 || (_templateObject1424 = _taggedTemplateLiteral83(["Summon Taffy"]))), expected()), results;
+  return have77() && results.set($skill(_templateObject845 || (_templateObject845 = _taggedTemplateLiteral84(["Summon Candy Heart"]))), expected2()), have78() && results.set($skill(_templateObject936 || (_templateObject936 = _taggedTemplateLiteral84(["Summon Party Favor"]))), expected3()), have79() && results.set($skill(_templateObject1033 || (_templateObject1033 = _taggedTemplateLiteral84(["Summon Love Song"]))), expected4()), have80() && results.set($skill(_templateObject1129 || (_templateObject1129 = _taggedTemplateLiteral84(["Summon BRICKOs"]))), expected5()), have81() && results.set($skill(_templateObject1227 || (_templateObject1227 = _taggedTemplateLiteral84(["Summon Dice"]))), expected6()), have82() && results.set($skill(_templateObject1325 || (_templateObject1325 = _taggedTemplateLiteral84(["Summon Resolutions"]))), expected7()), have74() && results.set($skill(_templateObject1424 || (_templateObject1424 = _taggedTemplateLiteral84(["Summon Taffy"]))), expected()), results;
 }
 function bestLibramToCast() {
   var arr = Array.from(possibleLibramSummons().entries());
   return arr.length ? maxBy(arr, function(_ref) {
-    var _ref2 = _slicedToArray23(_ref, 2), itemMap = _ref2[1];
+    var _ref2 = _slicedToArray24(_ref, 2), itemMap = _ref2[1];
     return sum(Array.from(itemMap.entries()), function(_ref3) {
-      var _ref4 = _slicedToArray23(_ref3, 2), item16 = _ref4[0], weight = _ref4[1];
+      var _ref4 = _slicedToArray24(_ref3, 2), item16 = _ref4[0], weight = _ref4[1];
       return weight * getSaleValue(item16);
     });
   })[0] : null;
 }
 
 // src/ascend.ts
-var _templateObject579, _templateObject2150, _templateObject3134, _templateObject4116, _templateObject580, _templateObject659, _templateObject756, _templateObject846, _templateObject937;
+var _templateObject580, _templateObject2151, _templateObject3134, _templateObject4116, _templateObject581, _templateObject659, _templateObject756, _templateObject846, _templateObject937;
 function _createForOfIteratorHelper12(r, e) {
   var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray37(r)) || e && r && typeof r.length == "number") {
+    if (Array.isArray(r) || (t = _unsupportedIterableToArray38(r)) || e && r && typeof r.length == "number") {
       t && (r = t);
       var _n = 0, F = function() {
       };
@@ -16449,17 +16721,17 @@ function _createForOfIteratorHelper12(r, e) {
     }
   } };
 }
-function _toConsumableArray23(r) {
-  return _arrayWithoutHoles23(r) || _iterableToArray23(r) || _unsupportedIterableToArray37(r) || _nonIterableSpread23();
+function _toConsumableArray24(r) {
+  return _arrayWithoutHoles24(r) || _iterableToArray24(r) || _unsupportedIterableToArray38(r) || _nonIterableSpread24();
 }
-function _nonIterableSpread23() {
+function _nonIterableSpread24() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray23(r) {
+function _iterableToArray24(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles23(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray37(r);
+function _arrayWithoutHoles24(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray38(r);
 }
 function ownKeys10(e, r) {
   var t = Object.keys(e);
@@ -16482,7 +16754,7 @@ function _objectSpread10(e) {
   }
   return e;
 }
-function _taggedTemplateLiteral84(e, t) {
+function _taggedTemplateLiteral85(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
 function _defineProperty19(e, r, t) {
@@ -16579,25 +16851,25 @@ function _getPrototypeOf3(t) {
     return t2.__proto__ || Object.getPrototypeOf(t2);
   }, _getPrototypeOf3(t);
 }
-function _slicedToArray24(r, e) {
-  return _arrayWithHoles24(r) || _iterableToArrayLimit24(r, e) || _unsupportedIterableToArray37(r, e) || _nonIterableRest24();
+function _slicedToArray25(r, e) {
+  return _arrayWithHoles25(r) || _iterableToArrayLimit25(r, e) || _unsupportedIterableToArray38(r, e) || _nonIterableRest25();
 }
-function _nonIterableRest24() {
+function _nonIterableRest25() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _unsupportedIterableToArray37(r, a) {
+function _unsupportedIterableToArray38(r, a) {
   if (r) {
-    if (typeof r == "string") return _arrayLikeToArray37(r, a);
+    if (typeof r == "string") return _arrayLikeToArray38(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray37(r, a) : void 0;
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray38(r, a) : void 0;
   }
 }
-function _arrayLikeToArray37(r, a) {
+function _arrayLikeToArray38(r, a) {
   (a == null || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _iterableToArrayLimit24(r, l) {
+function _iterableToArrayLimit25(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
     var e, n, i, u, a = [], f = !0, o = !1;
@@ -16618,7 +16890,7 @@ function _iterableToArrayLimit24(r, l) {
     return a;
   }
 }
-function _arrayWithHoles24(r) {
+function _arrayWithHoles25(r) {
   if (Array.isArray(r)) return r;
 }
 var Lifestyle = /* @__PURE__ */ function(Lifestyle2) {
@@ -16627,9 +16899,9 @@ var Lifestyle = /* @__PURE__ */ function(Lifestyle2) {
   return KolGender2[KolGender2.male = 1] = "male", KolGender2[KolGender2.female = 2] = "female", KolGender2;
 }({});
 function permedSkills() {
-  return new Map(Array.from(Object.entries((0, import_kolmafia88.getPermedSkills)())).map(function(_ref) {
-    var _ref2 = _slicedToArray24(_ref, 2), skillName = _ref2[0], isHardcore = _ref2[1];
-    return [(0, import_kolmafia88.toSkill)(skillName), isHardcore ? Lifestyle.hardcore : Lifestyle.softcore];
+  return new Map(Array.from(Object.entries((0, import_kolmafia89.getPermedSkills)())).map(function(_ref) {
+    var _ref2 = _slicedToArray25(_ref, 2), skillName = _ref2[0], isHardcore = _ref2[1];
+    return [(0, import_kolmafia89.toSkill)(skillName), isHardcore ? Lifestyle.hardcore : Lifestyle.softcore];
   }));
 }
 var AscendError = /* @__PURE__ */ function(_Error) {
@@ -16658,11 +16930,11 @@ function inputToMoonId(moon, playerClass) {
   if (typeof moon == "number") return moon;
   var offset = function() {
     switch (playerClass.primestat) {
-      case $stat(_templateObject579 || (_templateObject579 = _taggedTemplateLiteral84(["Muscle"]))):
+      case $stat(_templateObject580 || (_templateObject580 = _taggedTemplateLiteral85(["Muscle"]))):
         return 0;
-      case $stat(_templateObject2150 || (_templateObject2150 = _taggedTemplateLiteral84(["Mysticality"]))):
+      case $stat(_templateObject2151 || (_templateObject2151 = _taggedTemplateLiteral85(["Mysticality"]))):
         return 1;
-      case $stat(_templateObject3134 || (_templateObject3134 = _taggedTemplateLiteral84(["Moxie"]))):
+      case $stat(_templateObject3134 || (_templateObject3134 = _taggedTemplateLiteral85(["Moxie"]))):
         return 2;
       default:
         throw new AscendError("unknown prime stat for ".concat(playerClass));
@@ -16688,44 +16960,44 @@ function inputToMoonId(moon, playerClass) {
   }
 }
 function isInValhalla() {
-  var charPaneText = (0, import_kolmafia88.visitUrl)("charpane.php"), matches = charPaneText.match(/<img src="[^"]*\/otherimages\/inf_\w+\.gif">/);
+  var charPaneText = (0, import_kolmafia89.visitUrl)("charpane.php"), matches = charPaneText.match(/<img src="[^"]*\/otherimages\/inf_\w+\.gif">/);
   return matches !== null;
 }
 function ascend(options) {
   var _permOptions$permSkil, _permOptions$permSkil2, DEFAULT_OPTIONS = {
     kolGender: get("defaultGenderOverride", "female") === "male" ? KolGender.male : KolGender.female,
-    consumable: $item(_templateObject4116 || (_templateObject4116 = _taggedTemplateLiteral84(["astral six-pack"]))),
-    pet: $item(_templateObject580 || (_templateObject580 = _taggedTemplateLiteral84(["none"])))
+    consumable: $item(_templateObject4116 || (_templateObject4116 = _taggedTemplateLiteral85(["astral six-pack"]))),
+    pet: $item(_templateObject581 || (_templateObject581 = _taggedTemplateLiteral85(["none"])))
   }, prunedOptions = Object.fromEntries(Object.entries(options).filter(function(_ref3) {
-    var _ref4 = _slicedToArray24(_ref3, 2), value = _ref4[1];
+    var _ref4 = _slicedToArray25(_ref3, 2), value = _ref4[1];
     return value;
   })), _DEFAULT_OPTIONS$prun = _objectSpread10(_objectSpread10({}, DEFAULT_OPTIONS), prunedOptions), path3 = _DEFAULT_OPTIONS$prun.path, playerClass = _DEFAULT_OPTIONS$prun.playerClass, lifestyle = _DEFAULT_OPTIONS$prun.lifestyle, kolGender = _DEFAULT_OPTIONS$prun.kolGender, moon = _DEFAULT_OPTIONS$prun.moon, consumable = _DEFAULT_OPTIONS$prun.consumable, pet = _DEFAULT_OPTIONS$prun.pet, permOptions = _DEFAULT_OPTIONS$prun.permOptions;
-  if (playerClass.path !== (path3.avatar ? path3 : import_kolmafia88.Path.none))
+  if (playerClass.path !== (path3.avatar ? path3 : import_kolmafia89.Path.none))
     throw new AscendError("Invalid class ".concat(playerClass, " for this path!"));
   if (path3.id < 0) throw new AscendError("Invalid path: ".concat(path3, "!"));
   var moonId = inputToMoonId(moon, playerClass);
   if (moonId < 1 || moonId > 9) throw new Error("Invalid moon ".concat(moon));
-  if (!$items(_templateObject659 || (_templateObject659 = _taggedTemplateLiteral84(["none, astral six-pack, astral hot dog dinner, [10882]carton of astral energy drinks"]))).includes(consumable))
+  if (!$items(_templateObject659 || (_templateObject659 = _taggedTemplateLiteral85(["none, astral six-pack, astral hot dog dinner, [10882]carton of astral energy drinks"]))).includes(consumable))
     throw new AscendError("Invalid astral consumable: ".concat(consumable));
-  if (!$items(_templateObject756 || (_templateObject756 = _taggedTemplateLiteral84(["none, astral bludgeon, astral shield, astral chapeau, astral bracer, astral longbow, astral shorts, astral mace, astral trousers, astral ring, astral statuette, astral pistol, astral mask, astral pet sweater, astral shirt, astral belt"]))).includes(pet))
+  if (!$items(_templateObject756 || (_templateObject756 = _taggedTemplateLiteral85(["none, astral bludgeon, astral shield, astral chapeau, astral bracer, astral longbow, astral shorts, astral mace, astral trousers, astral ring, astral statuette, astral pistol, astral mask, astral pet sweater, astral shirt, astral belt"]))).includes(pet))
     throw new AscendError("Invalid astral pet: ".concat(pet));
-  var unownedSkills = _toConsumableArray23((_permOptions$permSkil = permOptions == null ? void 0 : permOptions.permSkills.keys()) !== null && _permOptions$permSkil !== void 0 ? _permOptions$permSkil : []).filter(function(skill2) {
-    return !(0, import_kolmafia88.haveSkill)(skill2);
+  var unownedSkills = _toConsumableArray24((_permOptions$permSkil = permOptions == null ? void 0 : permOptions.permSkills.keys()) !== null && _permOptions$permSkil !== void 0 ? _permOptions$permSkil : []).filter(function(skill2) {
+    return !(0, import_kolmafia89.haveSkill)(skill2);
   });
   if (unownedSkills.length)
     throw new AscendError("You're trying to perm the following skills, but don't actually have them: ".concat(unownedSkills.join(", ")));
-  var unpermableSkills = _toConsumableArray23((_permOptions$permSkil2 = permOptions == null ? void 0 : permOptions.permSkills.keys()) !== null && _permOptions$permSkil2 !== void 0 ? _permOptions$permSkil2 : []).filter(function(skill2) {
+  var unpermableSkills = _toConsumableArray24((_permOptions$permSkil2 = permOptions == null ? void 0 : permOptions.permSkills.keys()) !== null && _permOptions$permSkil2 !== void 0 ? _permOptions$permSkil2 : []).filter(function(skill2) {
     return !skill2.permable;
   });
   if (unpermableSkills.length)
     throw new AscendError("You're trying to perm the following skills, but they're unpermable: ".concat(unownedSkills.join(", ")));
-  if (isInValhalla() || (0, import_kolmafia88.visitUrl)("ascend.php?action=ascend&confirm=on&confirm2=on"), !isInValhalla())
+  if (isInValhalla() || (0, import_kolmafia89.visitUrl)("ascend.php?action=ascend&confirm=on&confirm2=on"), !isInValhalla())
     throw new AscendError("Failed to ascend--do you have a pending trade offer?");
-  if ((0, import_kolmafia88.visitUrl)("afterlife.php?action=pearlygates"), consumable !== $item(_templateObject846 || (_templateObject846 = _taggedTemplateLiteral84(["none"]))) && (0, import_kolmafia88.visitUrl)("afterlife.php?action=buydeli&whichitem=".concat(consumable.id)), pet !== $item(_templateObject937 || (_templateObject937 = _taggedTemplateLiteral84(["none"]))) && (0, import_kolmafia88.visitUrl)("afterlife.php?action=buyarmory&whichitem=".concat(pet.id)), permOptions) {
+  if ((0, import_kolmafia89.visitUrl)("afterlife.php?action=pearlygates"), consumable !== $item(_templateObject846 || (_templateObject846 = _taggedTemplateLiteral85(["none"]))) && (0, import_kolmafia89.visitUrl)("afterlife.php?action=buydeli&whichitem=".concat(consumable.id)), pet !== $item(_templateObject937 || (_templateObject937 = _taggedTemplateLiteral85(["none"]))) && (0, import_kolmafia89.visitUrl)("afterlife.php?action=buyarmory&whichitem=".concat(pet.id)), permOptions) {
     var currentPerms = permedSkills(), karma = get("bankedKarma"), _iterator = _createForOfIteratorHelper12(permOptions.permSkills.entries()), _step;
     try {
       for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        var _currentPerms$get, _step$value = _slicedToArray24(_step.value, 2), skill = _step$value[0], prospectivePermLevel = _step$value[1], currentPermLevel = (_currentPerms$get = currentPerms.get(skill)) !== null && _currentPerms$get !== void 0 ? _currentPerms$get : Lifestyle.casual;
+        var _currentPerms$get, _step$value = _slicedToArray25(_step.value, 2), skill = _step$value[0], prospectivePermLevel = _step$value[1], currentPermLevel = (_currentPerms$get = currentPerms.get(skill)) !== null && _currentPerms$get !== void 0 ? _currentPerms$get : Lifestyle.casual;
         if (prospectivePermLevel > currentPermLevel) {
           var expectedKarma = 100 * (prospectivePermLevel - currentPermLevel);
           if (karma < expectedKarma) {
@@ -16734,7 +17006,7 @@ function ascend(options) {
           }
           karma -= expectedKarma;
           var permText = prospectivePermLevel === Lifestyle.hardcore ? "hcperm" : "scperm";
-          (0, import_kolmafia88.visitUrl)("afterlife.php?action=".concat(permText, "&whichskill=").concat(skill.id));
+          (0, import_kolmafia89.visitUrl)("afterlife.php?action=".concat(permText, "&whichskill=").concat(skill.id));
         }
       }
     } catch (err) {
@@ -16743,22 +17015,22 @@ function ascend(options) {
       _iterator.f();
     }
   }
-  (0, import_kolmafia88.visitUrl)("afterlife.php?action=ascend&confirmascend=1&whichsign=".concat(moonId, "&gender=").concat(kolGender, "&whichclass=").concat(playerClass.id, "&whichpath=").concat(path3.id, "&asctype=").concat(lifestyle, "&nopetok=1&noskillsok=1&lamepathok=1&lamesignok=1&pwd"), !0);
+  (0, import_kolmafia89.visitUrl)("afterlife.php?action=ascend&confirmascend=1&whichsign=".concat(moonId, "&gender=").concat(kolGender, "&whichclass=").concat(playerClass.id, "&whichpath=").concat(path3.id, "&asctype=").concat(lifestyle, "&nopetok=1&noskillsok=1&lamepathok=1&lamesignok=1&pwd"), !0);
 }
 function prepareAscension() {
   var _throwOnFail, _ref5 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {}, garden = _ref5.garden, eudora = _ref5.eudora, chateau = _ref5.chateau, throwOnFail = _ref5.throwOnFail;
-  if (throwOnFail = (_throwOnFail = throwOnFail) !== null && _throwOnFail !== void 0 ? _throwOnFail : !0, garden && !Object.getOwnPropertyNames((0, import_kolmafia88.getCampground)()).includes(garden)) {
-    (0, import_kolmafia88.use)(import_kolmafia88.Item.get(garden));
-    var gardenName = Object.getOwnPropertyNames((0, import_kolmafia88.getCampground)()).find(isGarden);
+  if (throwOnFail = (_throwOnFail = throwOnFail) !== null && _throwOnFail !== void 0 ? _throwOnFail : !0, garden && !Object.getOwnPropertyNames((0, import_kolmafia89.getCampground)()).includes(garden)) {
+    (0, import_kolmafia89.use)(import_kolmafia89.Item.get(garden));
+    var gardenName = Object.getOwnPropertyNames((0, import_kolmafia89.getCampground)()).find(isGarden);
     if (gardenName !== garden && throwOnFail)
       throw new AscensionPrepError(garden, gardenName);
   }
-  if (eudora && (0, import_kolmafia88.eudoraItem)().name !== eudora) {
+  if (eudora && (0, import_kolmafia89.eudoraItem)().name !== eudora) {
     var eudoraNumber = 1 + eudorae.indexOf(eudora);
-    if (!(0, import_kolmafia88.xpath)((0, import_kolmafia88.visitUrl)("account.php?tab=correspondence"), '//select[@name="whichpenpal"]/option/@value').includes(eudoraNumber.toString()) && throwOnFail)
+    if (!(0, import_kolmafia89.xpath)((0, import_kolmafia89.visitUrl)("account.php?tab=correspondence"), '//select[@name="whichpenpal"]/option/@value').includes(eudoraNumber.toString()) && throwOnFail)
       throw new AscensionPrepError("Unable to swap eudora to ".concat(eudora, " because you are not subscribed to it."));
-    if ((0, import_kolmafia88.visitUrl)("account.php?actions[]=whichpenpal&whichpenpal=".concat(eudoraNumber, "&action=Update"), !0), (0, import_kolmafia88.eudoraItem)() !== import_kolmafia88.Item.get(eudora) && throwOnFail)
-      throw new AscensionPrepError(eudora, (0, import_kolmafia88.eudoraItem)());
+    if ((0, import_kolmafia89.visitUrl)("account.php?actions[]=whichpenpal&whichpenpal=".concat(eudoraNumber, "&action=Update"), !0), (0, import_kolmafia89.eudoraItem)() !== import_kolmafia89.Item.get(eudora) && throwOnFail)
+      throw new AscensionPrepError(eudora, (0, import_kolmafia89.eudoraItem)());
   }
   if (chateau && ChateauMantegna_exports.have()) {
     var desk = chateau.desk, ceiling = chateau.ceiling, nightstand = chateau.nightstand;
@@ -17229,23 +17501,23 @@ var EncodingMode;
 })(EncodingMode || (EncodingMode = {}));
 
 // src/Clan.ts
-var import_kolmafia89 = require("kolmafia");
-function _toConsumableArray24(r) {
-  return _arrayWithoutHoles24(r) || _iterableToArray24(r) || _unsupportedIterableToArray38(r) || _nonIterableSpread24();
+var import_kolmafia90 = require("kolmafia");
+function _toConsumableArray25(r) {
+  return _arrayWithoutHoles25(r) || _iterableToArray25(r) || _unsupportedIterableToArray39(r) || _nonIterableSpread25();
 }
-function _nonIterableSpread24() {
+function _nonIterableSpread25() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray24(r) {
+function _iterableToArray25(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles24(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray38(r);
+function _arrayWithoutHoles25(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray39(r);
 }
 function _createForOfIteratorHelper13(r, e) {
   var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray38(r)) || e && r && typeof r.length == "number") {
+    if (Array.isArray(r) || (t = _unsupportedIterableToArray39(r)) || e && r && typeof r.length == "number") {
       t && (r = t);
       var _n = 0, F = function() {
       };
@@ -17273,25 +17545,25 @@ function _createForOfIteratorHelper13(r, e) {
     }
   } };
 }
-function _slicedToArray25(r, e) {
-  return _arrayWithHoles25(r) || _iterableToArrayLimit25(r, e) || _unsupportedIterableToArray38(r, e) || _nonIterableRest25();
+function _slicedToArray26(r, e) {
+  return _arrayWithHoles26(r) || _iterableToArrayLimit26(r, e) || _unsupportedIterableToArray39(r, e) || _nonIterableRest26();
 }
-function _nonIterableRest25() {
+function _nonIterableRest26() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _unsupportedIterableToArray38(r, a) {
+function _unsupportedIterableToArray39(r, a) {
   if (r) {
-    if (typeof r == "string") return _arrayLikeToArray38(r, a);
+    if (typeof r == "string") return _arrayLikeToArray39(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray38(r, a) : void 0;
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray39(r, a) : void 0;
   }
 }
-function _arrayLikeToArray38(r, a) {
+function _arrayLikeToArray39(r, a) {
   (a == null || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _iterableToArrayLimit25(r, l) {
+function _iterableToArrayLimit26(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
     var e, n, i, u, a = [], f = !0, o = !1;
@@ -17312,7 +17584,7 @@ function _iterableToArrayLimit25(r, l) {
     return a;
   }
 }
-function _arrayWithHoles25(r) {
+function _arrayWithHoles26(r) {
   if (Array.isArray(r)) return r;
 }
 function _classCallCheck14(a, n) {
@@ -17401,7 +17673,7 @@ function _setPrototypeOf4(t, e) {
   }, _setPrototypeOf4(t, e);
 }
 var clanIdCache = {}, toPlayerId = function(player) {
-  return typeof player == "string" ? (0, import_kolmafia89.getPlayerId)(player) : player;
+  return typeof player == "string" ? (0, import_kolmafia90.getPlayerId)(player) : player;
 }, LOG_FAX_PATTERN = /* @__PURE__ */ _wrapRegExp(/(\d{2}\/\d{2}\/\d{2}, \d{2}:\d{2}(?:AM|PM): )<a [^>]+>([^<]+)<\/a>(?: faxed in a (.*?))<br>/, {
   monster: 3
 }), WHITELIST_DEGREE_PATTERN = /* @__PURE__ */ _wrapRegExp(/(.*?) \(\xB0(\d+)\)/, {
@@ -17414,7 +17686,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
   return _createClass14(Clan2, [{
     key: "_check",
     value: function() {
-      if (this.id !== (0, import_kolmafia89.getClanId)())
+      if (this.id !== (0, import_kolmafia90.getClanId)())
         throw new Error("You are no longer a member of this clan");
     }
     /**
@@ -17435,7 +17707,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
   }, {
     key: "check",
     value: function() {
-      return (0, import_kolmafia89.visitUrl)("clan_hall.php").includes("<b>".concat(this.name, "</b>"));
+      return (0, import_kolmafia90.visitUrl)("clan_hall.php").includes("<b>".concat(this.name, "</b>"));
     }
     /**
      * Determine the monster that is currently in the current clan's fax machine if any
@@ -17446,10 +17718,10 @@ var clanIdCache = {}, toPlayerId = function(player) {
     key: "getCurrentFax",
     value: function() {
       this._check();
-      var logs = (0, import_kolmafia89.visitUrl)("clan_log.php"), lastFax = logs.match(LOG_FAX_PATTERN);
+      var logs = (0, import_kolmafia90.visitUrl)("clan_log.php"), lastFax = logs.match(LOG_FAX_PATTERN);
       if (!lastFax) return null;
-      var _lastFax = _slicedToArray25(lastFax, 4), monsterName = _lastFax[3];
-      return monsterName ? import_kolmafia89.Monster.get(monsterName) : null;
+      var _lastFax = _slicedToArray26(lastFax, 4), monsterName = _lastFax[3];
+      return monsterName ? import_kolmafia90.Monster.get(monsterName) : null;
     }
     /**
      * List available ranks (name, degree and id) from the current clan
@@ -17460,11 +17732,11 @@ var clanIdCache = {}, toPlayerId = function(player) {
     key: "getRanks",
     value: function() {
       this._check();
-      var page = (0, import_kolmafia89.visitUrl)("clan_whitelist.php");
-      return (0, import_kolmafia89.xpath)(page, '//select[@name="level"]//option').map(function(option) {
-        var validHtml = "<select>".concat(option, "</select>"), match = (0, import_kolmafia89.xpath)(validHtml, "//text()")[0].match(WHITELIST_DEGREE_PATTERN), id = (0, import_kolmafia89.xpath)(validHtml, "//@value")[0];
+      var page = (0, import_kolmafia90.visitUrl)("clan_whitelist.php");
+      return (0, import_kolmafia90.xpath)(page, '//select[@name="level"]//option').map(function(option) {
+        var validHtml = "<select>".concat(option, "</select>"), match = (0, import_kolmafia90.xpath)(validHtml, "//text()")[0].match(WHITELIST_DEGREE_PATTERN), id = (0, import_kolmafia90.xpath)(validHtml, "//@value")[0];
         if (!match || !id) return null;
-        var _match = _slicedToArray25(match, 3), encodedName = _match[1], degree = _match[2];
+        var _match = _slicedToArray26(match, 3), encodedName = _match[1], degree = _match[2];
         return {
           name: decodeHTML(encodedName),
           degree: Number.parseInt(degree),
@@ -17492,7 +17764,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
         return a.degree - b.degree;
       })[0];
       if (!rank) return !1;
-      var result = (0, import_kolmafia89.visitUrl)("clan_whitelist.php?action=add&pwd&addwho=".concat(playerId, "&level=").concat(rank.id, "&title=").concat(title));
+      var result = (0, import_kolmafia90.visitUrl)("clan_whitelist.php?action=add&pwd&addwho=".concat(playerId, "&level=").concat(rank.id, "&title=").concat(title));
       return result.includes("added to whitelist.") || result.includes("That player is already on the whitelist");
     }
     /**
@@ -17505,7 +17777,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
     key: "removePlayerFromWhitelist",
     value: function(player) {
       this._check();
-      var playerId = toPlayerId(player), result = (0, import_kolmafia89.visitUrl)("clan_whitelist.php?action=updatewl&pwd&who=".concat(playerId, "&remove=Remove"));
+      var playerId = toPlayerId(player), result = (0, import_kolmafia90.visitUrl)("clan_whitelist.php?action=updatewl&pwd&who=".concat(playerId, "&remove=Remove"));
       return result.includes("Whitelist updated.");
     }
     /**
@@ -17517,7 +17789,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
     key: "getMeatInCoffer",
     value: function() {
       this._check();
-      var page = (0, import_kolmafia89.visitUrl)("clan_stash.php"), _ref = page.match(/Your <b>Clan Coffer<\/b> contains ([\d,]+) Meat./) || ["0", "0"], _ref2 = _slicedToArray25(_ref, 2), meat = _ref2[1];
+      var page = (0, import_kolmafia90.visitUrl)("clan_stash.php"), _ref = page.match(/Your <b>Clan Coffer<\/b> contains ([\d,]+) Meat./) || ["0", "0"], _ref2 = _slicedToArray26(_ref, 2), meat = _ref2[1];
       return parseNumber(meat);
     }
     /**
@@ -17530,7 +17802,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
     key: "putMeatInCoffer",
     value: function(amount2) {
       this._check();
-      var result = (0, import_kolmafia89.visitUrl)("clan_stash.php?pwd&action=contribute&howmuch=".concat(amount2));
+      var result = (0, import_kolmafia90.visitUrl)("clan_stash.php?pwd&action=contribute&howmuch=".concat(amount2));
       return result.includes("You contributed");
     }
     /**
@@ -17547,14 +17819,14 @@ var clanIdCache = {}, toPlayerId = function(player) {
       this._check();
       var map = arrayToCountedMap(items);
       return map.forEach(function(quantity, item16) {
-        var needed = Math.max(0, quantity - (0, import_kolmafia89.availableAmount)(item16));
+        var needed = Math.max(0, quantity - (0, import_kolmafia90.availableAmount)(item16));
         if (needed === 0)
           return map.set(item16, 0);
         var foldGroup = getFoldGroup(item16), _iterator = _createForOfIteratorHelper13(foldGroup), _step;
         try {
           for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-            for (var foldable = _step.value, quantityToFold = Math.min(needed, (0, import_kolmafia89.availableAmount)(foldable)), _i2 = 0; _i2 < quantityToFold; _i2++)
-              (0, import_kolmafia89.cliExecute)("fold ".concat(item16.name)), needed--;
+            for (var foldable = _step.value, quantityToFold = Math.min(needed, (0, import_kolmafia90.availableAmount)(foldable)), _i2 = 0; _i2 < quantityToFold; _i2++)
+              (0, import_kolmafia90.cliExecute)("fold ".concat(item16.name)), needed--;
             return map.set(item16, needed);
           }
         } catch (err) {
@@ -17562,16 +17834,16 @@ var clanIdCache = {}, toPlayerId = function(player) {
         } finally {
           _iterator.f();
         }
-        (0, import_kolmafia89.refreshStash)();
-        for (var _i = 0, _arr = [item16].concat(_toConsumableArray24(foldGroup)); _i < _arr.length; _i++) {
-          var matchingItem = _arr[_i], quantityToTake = Math.min(needed, (0, import_kolmafia89.stashAmount)(matchingItem));
+        (0, import_kolmafia90.refreshStash)();
+        for (var _i = 0, _arr = [item16].concat(_toConsumableArray25(foldGroup)); _i < _arr.length; _i++) {
+          var matchingItem = _arr[_i], quantityToTake = Math.min(needed, (0, import_kolmafia90.stashAmount)(matchingItem));
           if (quantityToTake !== 0) {
-            if (!(0, import_kolmafia89.takeStash)(quantityToTake, matchingItem)) return;
+            if (!(0, import_kolmafia90.takeStash)(quantityToTake, matchingItem)) return;
             if (matchingItem === item16)
               needed -= quantityToTake;
             else
               for (var i = 0; i < quantityToTake; i++)
-                (0, import_kolmafia89.cliExecute)("fold ".concat(matchingItem.name)), needed--;
+                (0, import_kolmafia90.cliExecute)("fold ".concat(matchingItem.name)), needed--;
           }
         }
       }), Array.isArray(items) ? countedMapToArray(map) : map;
@@ -17589,9 +17861,9 @@ var clanIdCache = {}, toPlayerId = function(player) {
       var map = arrayToCountedMap(items);
       if (!this.check()) throw new Error("Wanted to return ".concat(countedMapToString(map), " to ").concat(this.name, " but KoLmafia's clan data is out of sync"));
       return map.forEach(function(quantity, item16) {
-        (0, import_kolmafia89.retrieveItem)(quantity, item16);
-        var returned = Math.min(quantity, (0, import_kolmafia89.availableAmount)(item16));
-        (0, import_kolmafia89.putStash)(returned, item16), map.set(item16, quantity - returned);
+        (0, import_kolmafia90.retrieveItem)(quantity, item16);
+        var returned = Math.min(quantity, (0, import_kolmafia90.availableAmount)(item16));
+        (0, import_kolmafia90.putStash)(returned, item16), map.set(item16, quantity - returned);
       }), Array.isArray(items) ? countedMapToArray(map) : map;
     }
     /**
@@ -17612,7 +17884,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
   }], [{
     key: "_join",
     value: function(id) {
-      var result = (0, import_kolmafia89.visitUrl)("showclan.php?recruiter=1&whichclan=".concat(id, "&pwd&whichclan=").concat(id, "&action=joinclan&apply=Apply+to+this+Clan&confirm=on"));
+      var result = (0, import_kolmafia90.visitUrl)("showclan.php?recruiter=1&whichclan=".concat(id, "&pwd&whichclan=").concat(id, "&action=joinclan&apply=Apply+to+this+Clan&confirm=on"));
       if (!result.includes("clanhalltop.gif"))
         throw new Error("Could not join clan");
       return Clan2.get();
@@ -17645,7 +17917,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
       var clanId;
       if (typeof clanIdOrName == "string") {
         var clanName = clanIdOrName.toLowerCase();
-        if (clanName === (0, import_kolmafia89.getClanName)().toLowerCase())
+        if (clanName === (0, import_kolmafia90.getClanName)().toLowerCase())
           return Clan2.get();
         if (!(clanName in clanIdCache)) {
           var clan = Clan2.getWhitelisted().find(function(c) {
@@ -17656,7 +17928,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
           clanIdCache[clanName] = clan.id;
         }
         clanId = clanIdCache[clanName];
-      } else if (clanId = clanIdOrName, clanId === (0, import_kolmafia89.getClanId)())
+      } else if (clanId = clanIdOrName, clanId === (0, import_kolmafia90.getClanId)())
         return Clan2.get();
       return Clan2._join(clanId);
     }
@@ -17706,7 +17978,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
   }, {
     key: "get",
     value: function() {
-      return new Clan2((0, import_kolmafia89.getClanId)(), (0, import_kolmafia89.getClanName)());
+      return new Clan2((0, import_kolmafia90.getClanId)(), (0, import_kolmafia90.getClanName)());
     }
     /**
      * Get list of clans to which the player is whitelisted
@@ -17716,9 +17988,9 @@ var clanIdCache = {}, toPlayerId = function(player) {
   }, {
     key: "getWhitelisted",
     value: function() {
-      var page = (0, import_kolmafia89.visitUrl)("clan_signup.php");
-      return (0, import_kolmafia89.xpath)(page, '//select[@name="whichclan"]//option').map(function(option) {
-        var validHtml = "<select>".concat(option, "</select>"), id = Number.parseInt((0, import_kolmafia89.xpath)(validHtml, "//@value")[0]), name = decodeHTML((0, import_kolmafia89.xpath)(validHtml, "//text()")[0]);
+      var page = (0, import_kolmafia90.visitUrl)("clan_signup.php");
+      return (0, import_kolmafia90.xpath)(page, '//select[@name="whichclan"]//option').map(function(option) {
+        var validHtml = "<select>".concat(option, "</select>"), id = Number.parseInt((0, import_kolmafia90.xpath)(validHtml, "//@value")[0]), name = decodeHTML((0, import_kolmafia90.xpath)(validHtml, "//text()")[0]);
         return new Clan2(id, name);
       });
     }
@@ -17727,170 +17999,7 @@ var clanIdCache = {}, toPlayerId = function(player) {
 
 // src/Coinmasters.ts
 init_kolmafia_polyfill();
-var import_kolmafia90 = require("kolmafia");
-function _slicedToArray26(r, e) {
-  return _arrayWithHoles26(r) || _iterableToArrayLimit26(r, e) || _unsupportedIterableToArray39(r, e) || _nonIterableRest26();
-}
-function _nonIterableRest26() {
-  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-function _unsupportedIterableToArray39(r, a) {
-  if (r) {
-    if (typeof r == "string") return _arrayLikeToArray39(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray39(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray39(r, a) {
-  (a == null || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-function _iterableToArrayLimit26(r, l) {
-  var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
-  if (t != null) {
-    var e, n, i, u, a = [], f = !0, o = !1;
-    try {
-      if (i = (t = t.call(r)).next, l === 0) {
-        if (Object(t) !== t) return;
-        f = !1;
-      } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0) ;
-    } catch (r2) {
-      o = !0, n = r2;
-    } finally {
-      try {
-        if (!f && t.return != null && (u = t.return(), Object(u) !== u)) return;
-      } finally {
-        if (o) throw n;
-      }
-    }
-    return a;
-  }
-}
-function _arrayWithHoles26(r) {
-  if (Array.isArray(r)) return r;
-}
-function itemsSold(coinmaster) {
-  return import_kolmafia90.Item.all().filter(function(item16) {
-    return item16.seller === coinmaster;
-  });
-}
-function sellPrices(coinmaster) {
-  return new Map(itemsSold(coinmaster).map(function(item16) {
-    return [item16, (0, import_kolmafia90.sellPrice)(coinmaster, item16)];
-  }).filter(function(_ref) {
-    var _ref2 = _slicedToArray26(_ref, 2), price = _ref2[1];
-    return price > 0;
-  }));
-}
-function sellCosts(coinmaster) {
-  return new Map(itemsSold(coinmaster).map(function(item16) {
-    return [item16, new Map(Object.entries((0, import_kolmafia90.sellCost)(coinmaster, item16)).map(function(_ref3) {
-      var _ref4 = _slicedToArray26(_ref3, 2), cost = _ref4[0], amount2 = _ref4[1];
-      return [(0, import_kolmafia90.toItem)(cost), amount2];
-    }).filter(function(_ref5) {
-      var _ref6 = _slicedToArray26(_ref5, 2), item17 = _ref6[0], amount2 = _ref6[1];
-      return item17 !== import_kolmafia90.Item.none && amount2 > 0;
-    }))];
-  }).filter(function(_ref7) {
-    var _ref8 = _slicedToArray26(_ref7, 2), map = _ref8[1];
-    return map.size > 0;
-  }));
-}
-function itemsBought(coinmaster) {
-  return import_kolmafia90.Item.all().filter(function(item16) {
-    return item16.buyer === coinmaster;
-  });
-}
-function buyPrices(coinmaster) {
-  return new Map(itemsBought(coinmaster).map(function(item16) {
-    return [item16, (0, import_kolmafia90.buyPrice)(coinmaster, item16)];
-  }));
-}
-function sellMeatPerToken(item16) {
-  if (item16.seller === import_kolmafia90.Coinmaster.none) return NaN;
-  if (!item16.tradeable) return 1 / 0;
-  var tokens = (0, import_kolmafia90.sellPrice)(item16.seller, item16);
-  if (tokens <= 0) return NaN;
-  var meat = (0, import_kolmafia90.mallPrice)(item16);
-  return meat <= 0 ? 1 / 0 : meat / tokens;
-}
-function buyMeatPerToken(item16) {
-  if (item16.buyer === import_kolmafia90.Coinmaster.none) return NaN;
-  if (!item16.tradeable) return 1 / 0;
-  var tokens = (0, import_kolmafia90.buyPrice)(item16.buyer, item16);
-  if (tokens <= 0) return NaN;
-  var meat = (0, import_kolmafia90.mallPrice)(item16);
-  return meat <= 0 ? 1 / 0 : meat / tokens;
-}
-function bulkSell(coinmaster, items) {
-  return (0, import_kolmafia90.batchOpen)(), items.entries().forEach(function(_ref9) {
-    var _ref10 = _slicedToArray26(_ref9, 2), item16 = _ref10[0], quantity = _ref10[1];
-    return (0, import_kolmafia90.sell)(coinmaster, quantity, item16);
-  }), (0, import_kolmafia90.batchClose)();
-}
-
-// src/challengePaths/index.ts
-init_kolmafia_polyfill();
-
-// src/challengePaths/2014/HeavyRains.ts
-var HeavyRains_exports = {};
-__export(HeavyRains_exports, {
-  RAIN_MONSTER_WINDOW_BEGIN: function() {
-    return RAIN_MONSTER_WINDOW_BEGIN;
-  },
-  RAIN_MONSTER_WINDOW_END: function() {
-    return RAIN_MONSTER_WINDOW_END;
-  },
-  canRainMan: function() {
-    return canRainMan;
-  },
-  expectedWanderer: function() {
-    return expectedWanderer;
-  },
-  path: function() {
-    return path;
-  },
-  rainMan: function() {
-    return rainMan;
-  },
-  wanderers: function() {
-    return wanderers;
-  }
-});
-init_kolmafia_polyfill();
 var import_kolmafia91 = require("kolmafia");
-var _templateObject581, _templateObject2151, _templateObject3135, _templateObject4117, _templateObject584, _templateObject660, _templateObject757, _templateObject847;
-function _taggedTemplateLiteral85(e, t) {
-  return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
-}
-function rainMan(target) {
-  canRainMan(target) && withChoice(970, "1&whichmonster=".concat(target.id), function() {
-    return (0, import_kolmafia91.useSkill)(1, $skill(_templateObject581 || (_templateObject581 = _taggedTemplateLiteral85(["Rain Man"]))));
-  });
-}
-function canRainMan(target) {
-  if (!have($skill(_templateObject2151 || (_templateObject2151 = _taggedTemplateLiteral85(["Rain Man"])))) || // having the skill implies you are in heavy rains path
-  (0, import_kolmafia91.myRain)() < 50 || !target.copyable || target.id < 0)
-    return !1;
-  if ((0, import_kolmafia91.monsterFactoidsAvailable)(target, !1) > 0)
-    return !0;
-  var page = withChoice(970, 2, function() {
-    return (0, import_kolmafia91.visitUrl)("runskillz.php?pwd&action=Skillz&whichskill=".concat($skill(_templateObject3135 || (_templateObject3135 = _taggedTemplateLiteral85(["Rain Man"]))).id, "&quantity=1"));
-  });
-  return page.indexOf("<option value=".concat(target.id, ">")) > 0;
-}
-var RAIN_MONSTER_WINDOW_BEGIN = "Rain Monster window begin", RAIN_MONSTER_WINDOW_END = "Rain Monster window end", wanderers = Object.freeze(import_kolmafia91.Monster.get(["giant isopod", "gourmet gourami", "freshwater bonefish", "alley catfish", "piranhadon", "giant tardigrade", "aquaconda", "storm cow"]));
-function expectedWanderer(location) {
-  var difficultyWaterLevel = location.difficultyLevel === "low" ? 1 : 2, environmentWaterLevel = location.environment === "underground" ? 4 : location.environment === "indoor" ? 2 : 1, waterLevel = (0, import_kolmafia91.numericModifier)(import_kolmafia91.Modifier.get("Water Level")) + difficultyWaterLevel + environmentWaterLevel;
-  return waterLevel > 1 && waterLevel < 6 ? wanderers[waterLevel - 1] : waterLevel === 6 && location.environment === "underground" ? $monster(_templateObject4117 || (_templateObject4117 = _taggedTemplateLiteral85(["giant tardigrade"]))) : waterLevel === 6 && location.environment === "indoor" ? $monster(_templateObject584 || (_templateObject584 = _taggedTemplateLiteral85(["aquaconda"]))) : waterLevel === 6 && location.environment === "outdoor" ? $monster(_templateObject660 || (_templateObject660 = _taggedTemplateLiteral85(["storm cow"]))) : $monster(_templateObject757 || (_templateObject757 = _taggedTemplateLiteral85(["giant isopod"])));
-}
-var path = $path(_templateObject847 || (_templateObject847 = _taggedTemplateLiteral85(["Heavy Rains"])));
-
-// src/challengePaths/2015/CommunityService.ts
-init_kolmafia_polyfill();
-var import_kolmafia92 = require("kolmafia");
-var _templateObject585, _templateObject2152, _templateObject3136, _templateObject4118, _templateObject586, _templateObject661, _CommunityService, _templateObject758, _templateObject848, _templateObject938, _templateObject1034, _templateObject1130, _templateObject1228, _templateObject1326, _templateObject1425, _templateObject1522, _templateObject1622, _templateObject1721, _templateObject1821, _templateObject1920, _templateObject2019, _templateObject2153, _templateObject2220, _templateObject2319, _templateObject2418, _templateObject2517, _templateObject2616, _templateObject2716, _templateObject2814, _templateObject2914, _templateObject3013, _templateObject3137;
 function _slicedToArray27(r, e) {
   return _arrayWithHoles27(r) || _iterableToArrayLimit27(r, e) || _unsupportedIterableToArray40(r, e) || _nonIterableRest27();
 }
@@ -17933,6 +18042,169 @@ function _iterableToArrayLimit27(r, l) {
 function _arrayWithHoles27(r) {
   if (Array.isArray(r)) return r;
 }
+function itemsSold(coinmaster) {
+  return import_kolmafia91.Item.all().filter(function(item16) {
+    return item16.seller === coinmaster;
+  });
+}
+function sellPrices(coinmaster) {
+  return new Map(itemsSold(coinmaster).map(function(item16) {
+    return [item16, (0, import_kolmafia91.sellPrice)(coinmaster, item16)];
+  }).filter(function(_ref) {
+    var _ref2 = _slicedToArray27(_ref, 2), price = _ref2[1];
+    return price > 0;
+  }));
+}
+function sellCosts(coinmaster) {
+  return new Map(itemsSold(coinmaster).map(function(item16) {
+    return [item16, new Map(Object.entries((0, import_kolmafia91.sellCost)(coinmaster, item16)).map(function(_ref3) {
+      var _ref4 = _slicedToArray27(_ref3, 2), cost = _ref4[0], amount2 = _ref4[1];
+      return [(0, import_kolmafia91.toItem)(cost), amount2];
+    }).filter(function(_ref5) {
+      var _ref6 = _slicedToArray27(_ref5, 2), item17 = _ref6[0], amount2 = _ref6[1];
+      return item17 !== import_kolmafia91.Item.none && amount2 > 0;
+    }))];
+  }).filter(function(_ref7) {
+    var _ref8 = _slicedToArray27(_ref7, 2), map = _ref8[1];
+    return map.size > 0;
+  }));
+}
+function itemsBought(coinmaster) {
+  return import_kolmafia91.Item.all().filter(function(item16) {
+    return item16.buyer === coinmaster;
+  });
+}
+function buyPrices(coinmaster) {
+  return new Map(itemsBought(coinmaster).map(function(item16) {
+    return [item16, (0, import_kolmafia91.buyPrice)(coinmaster, item16)];
+  }));
+}
+function sellMeatPerToken(item16) {
+  if (item16.seller === import_kolmafia91.Coinmaster.none) return NaN;
+  if (!item16.tradeable) return 1 / 0;
+  var tokens = (0, import_kolmafia91.sellPrice)(item16.seller, item16);
+  if (tokens <= 0) return NaN;
+  var meat = (0, import_kolmafia91.mallPrice)(item16);
+  return meat <= 0 ? 1 / 0 : meat / tokens;
+}
+function buyMeatPerToken(item16) {
+  if (item16.buyer === import_kolmafia91.Coinmaster.none) return NaN;
+  if (!item16.tradeable) return 1 / 0;
+  var tokens = (0, import_kolmafia91.buyPrice)(item16.buyer, item16);
+  if (tokens <= 0) return NaN;
+  var meat = (0, import_kolmafia91.mallPrice)(item16);
+  return meat <= 0 ? 1 / 0 : meat / tokens;
+}
+function bulkSell(coinmaster, items) {
+  return (0, import_kolmafia91.batchOpen)(), items.entries().forEach(function(_ref9) {
+    var _ref10 = _slicedToArray27(_ref9, 2), item16 = _ref10[0], quantity = _ref10[1];
+    return (0, import_kolmafia91.sell)(coinmaster, quantity, item16);
+  }), (0, import_kolmafia91.batchClose)();
+}
+
+// src/challengePaths/index.ts
+init_kolmafia_polyfill();
+
+// src/challengePaths/2014/HeavyRains.ts
+var HeavyRains_exports = {};
+__export(HeavyRains_exports, {
+  RAIN_MONSTER_WINDOW_BEGIN: function() {
+    return RAIN_MONSTER_WINDOW_BEGIN;
+  },
+  RAIN_MONSTER_WINDOW_END: function() {
+    return RAIN_MONSTER_WINDOW_END;
+  },
+  canRainMan: function() {
+    return canRainMan;
+  },
+  expectedWanderer: function() {
+    return expectedWanderer;
+  },
+  path: function() {
+    return path;
+  },
+  rainMan: function() {
+    return rainMan;
+  },
+  wanderers: function() {
+    return wanderers;
+  }
+});
+init_kolmafia_polyfill();
+var import_kolmafia92 = require("kolmafia");
+var _templateObject584, _templateObject2152, _templateObject3135, _templateObject4117, _templateObject585, _templateObject660, _templateObject757, _templateObject847;
+function _taggedTemplateLiteral86(e, t) {
+  return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
+}
+function rainMan(target) {
+  canRainMan(target) && withChoice(970, "1&whichmonster=".concat(target.id), function() {
+    return (0, import_kolmafia92.useSkill)(1, $skill(_templateObject584 || (_templateObject584 = _taggedTemplateLiteral86(["Rain Man"]))));
+  });
+}
+function canRainMan(target) {
+  if (!have($skill(_templateObject2152 || (_templateObject2152 = _taggedTemplateLiteral86(["Rain Man"])))) || // having the skill implies you are in heavy rains path
+  (0, import_kolmafia92.myRain)() < 50 || !target.copyable || target.id < 0)
+    return !1;
+  if ((0, import_kolmafia92.monsterFactoidsAvailable)(target, !1) > 0)
+    return !0;
+  var page = withChoice(970, 2, function() {
+    return (0, import_kolmafia92.visitUrl)("runskillz.php?pwd&action=Skillz&whichskill=".concat($skill(_templateObject3135 || (_templateObject3135 = _taggedTemplateLiteral86(["Rain Man"]))).id, "&quantity=1"));
+  });
+  return page.indexOf("<option value=".concat(target.id, ">")) > 0;
+}
+var RAIN_MONSTER_WINDOW_BEGIN = "Rain Monster window begin", RAIN_MONSTER_WINDOW_END = "Rain Monster window end", wanderers = Object.freeze(import_kolmafia92.Monster.get(["giant isopod", "gourmet gourami", "freshwater bonefish", "alley catfish", "piranhadon", "giant tardigrade", "aquaconda", "storm cow"]));
+function expectedWanderer(location) {
+  var difficultyWaterLevel = location.difficultyLevel === "low" ? 1 : 2, environmentWaterLevel = location.environment === "underground" ? 4 : location.environment === "indoor" ? 2 : 1, waterLevel = (0, import_kolmafia92.numericModifier)(import_kolmafia92.Modifier.get("Water Level")) + difficultyWaterLevel + environmentWaterLevel;
+  return waterLevel > 1 && waterLevel < 6 ? wanderers[waterLevel - 1] : waterLevel === 6 && location.environment === "underground" ? $monster(_templateObject4117 || (_templateObject4117 = _taggedTemplateLiteral86(["giant tardigrade"]))) : waterLevel === 6 && location.environment === "indoor" ? $monster(_templateObject585 || (_templateObject585 = _taggedTemplateLiteral86(["aquaconda"]))) : waterLevel === 6 && location.environment === "outdoor" ? $monster(_templateObject660 || (_templateObject660 = _taggedTemplateLiteral86(["storm cow"]))) : $monster(_templateObject757 || (_templateObject757 = _taggedTemplateLiteral86(["giant isopod"])));
+}
+var path = $path(_templateObject847 || (_templateObject847 = _taggedTemplateLiteral86(["Heavy Rains"])));
+
+// src/challengePaths/2015/CommunityService.ts
+init_kolmafia_polyfill();
+var import_kolmafia93 = require("kolmafia");
+var _templateObject586, _templateObject2153, _templateObject3136, _templateObject4118, _templateObject587, _templateObject661, _CommunityService, _templateObject758, _templateObject848, _templateObject938, _templateObject1034, _templateObject1130, _templateObject1228, _templateObject1326, _templateObject1425, _templateObject1522, _templateObject1622, _templateObject1721, _templateObject1821, _templateObject1920, _templateObject2019, _templateObject2154, _templateObject2220, _templateObject2319, _templateObject2418, _templateObject2517, _templateObject2616, _templateObject2716, _templateObject2814, _templateObject2914, _templateObject3013, _templateObject3137;
+function _slicedToArray28(r, e) {
+  return _arrayWithHoles28(r) || _iterableToArrayLimit28(r, e) || _unsupportedIterableToArray41(r, e) || _nonIterableRest28();
+}
+function _nonIterableRest28() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray41(r, a) {
+  if (r) {
+    if (typeof r == "string") return _arrayLikeToArray41(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray41(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray41(r, a) {
+  (a == null || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit28(r, l) {
+  var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
+  if (t != null) {
+    var e, n, i, u, a = [], f = !0, o = !1;
+    try {
+      if (i = (t = t.call(r)).next, l === 0) {
+        if (Object(t) !== t) return;
+        f = !1;
+      } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0) ;
+    } catch (r2) {
+      o = !0, n = r2;
+    } finally {
+      try {
+        if (!f && t.return != null && (u = t.return(), Object(u) !== u)) return;
+      } finally {
+        if (o) throw n;
+      }
+    }
+    return a;
+  }
+}
+function _arrayWithHoles28(r) {
+  if (Array.isArray(r)) return r;
+}
 function _classCallCheck15(a, n) {
   if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
 }
@@ -17962,15 +18234,15 @@ function _toPrimitive23(t, r) {
   }
   return (r === "string" ? String : Number)(t);
 }
-function _taggedTemplateLiteral86(e, t) {
+function _taggedTemplateLiteral87(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-var thralls = /* @__PURE__ */ new Map([[$stat(_templateObject585 || (_templateObject585 = _taggedTemplateLiteral86(["muscle"]))), $thrall(_templateObject2152 || (_templateObject2152 = _taggedTemplateLiteral86(["Elbow Macaroni"])))], [$stat(_templateObject3136 || (_templateObject3136 = _taggedTemplateLiteral86(["moxie"]))), $thrall(_templateObject4118 || (_templateObject4118 = _taggedTemplateLiteral86(["Penne Dreadful"])))]]), statCommunityServicePredictor = function(stat) {
+var thralls = /* @__PURE__ */ new Map([[$stat(_templateObject586 || (_templateObject586 = _taggedTemplateLiteral87(["muscle"]))), $thrall(_templateObject2153 || (_templateObject2153 = _taggedTemplateLiteral87(["Elbow Macaroni"])))], [$stat(_templateObject3136 || (_templateObject3136 = _taggedTemplateLiteral87(["moxie"]))), $thrall(_templateObject4118 || (_templateObject4118 = _taggedTemplateLiteral87(["Penne Dreadful"])))]]), statCommunityServicePredictor = function(stat) {
   return function() {
-    return 60 - Math.floor(1 / 30 * ((0, import_kolmafia92.myBuffedstat)(stat) - (0, import_kolmafia92.myBasestat)(thralls.get(stat) === (0, import_kolmafia92.myThrall)() && !have($effect(_templateObject586 || (_templateObject586 = _taggedTemplateLiteral86(["Expert Oiliness"])))) ? $stat(_templateObject661 || (_templateObject661 = _taggedTemplateLiteral86(["mysticality"]))) : stat)));
+    return 60 - Math.floor(1 / 30 * ((0, import_kolmafia93.myBuffedstat)(stat) - (0, import_kolmafia93.myBasestat)(thralls.get(stat) === (0, import_kolmafia93.myThrall)() && !have($effect(_templateObject587 || (_templateObject587 = _taggedTemplateLiteral87(["Expert Oiliness"])))) ? $stat(_templateObject661 || (_templateObject661 = _taggedTemplateLiteral87(["mysticality"]))) : stat)));
   };
 }, visitCouncil = function() {
-  return (0, import_kolmafia92.visitUrl)("council.php");
+  return (0, import_kolmafia93.visitUrl)("council.php");
 };
 function hypotheticalModifier(modifier) {
   for (var _len = arguments.length, effects = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++)
@@ -17978,8 +18250,8 @@ function hypotheticalModifier(modifier) {
   var newEffects = effects.filter(function(e) {
     return !have(e);
   });
-  return (0, import_kolmafia92.numericModifier)(modifier) + sum(newEffects, function(effect2) {
-    return (0, import_kolmafia92.numericModifier)(effect2, modifier);
+  return (0, import_kolmafia93.numericModifier)(modifier) + sum(newEffects, function(effect2) {
+    return (0, import_kolmafia93.numericModifier)(effect2, modifier);
   });
 }
 var CommunityService = /* @__PURE__ */ function() {
@@ -18032,7 +18304,7 @@ var CommunityService = /* @__PURE__ */ function() {
       var _this$timer;
       (_this$timer = this.timer) !== null && _this$timer !== void 0 || (this.timer = {
         time: Date.now(),
-        turns: (0, import_kolmafia92.myTurncount)()
+        turns: (0, import_kolmafia93.myTurncount)()
       });
     }
   }, {
@@ -18064,7 +18336,7 @@ var CommunityService = /* @__PURE__ */ function() {
     key: "do",
     value: function() {
       get("csServicesPerformed").trim().length === 0 && visitCouncil(), visitCouncil();
-      var councilText = (0, import_kolmafia92.runChoice)(this.choice);
+      var councilText = (0, import_kolmafia93.runChoice)(this.choice);
       return this._verifyIsDone(councilText);
     }
     /**
@@ -18081,18 +18353,18 @@ var CommunityService = /* @__PURE__ */ function() {
       if (this.isDone()) return "already completed";
       var _ref = (_this$timer2 = this.timer) !== null && _this$timer2 !== void 0 ? _this$timer2 : {
         time: Date.now(),
-        turns: (0, import_kolmafia92.myTurncount)()
+        turns: (0, import_kolmafia93.myTurncount)()
       }, time = _ref.time, turns2 = _ref.turns, additionalTurns;
       try {
         var result = prepare();
         additionalTurns = typeof result == "number" ? result : 0;
       } catch (e) {
-        return (0, import_kolmafia92.print)("".concat(e), "red"), "failed";
+        return (0, import_kolmafia93.print)("".concat(e), "red"), "failed";
       }
       var prediction = this.predictor(), council = visitCouncil(), turnCost = this._actualCost(council);
-      return turnCost ? turnCost > Math.min(maxTurns, (0, import_kolmafia92.myAdventures)()) || !this.do() ? "failed" : (CommunityService2.log[this.property] = {
+      return turnCost ? turnCost > Math.min(maxTurns, (0, import_kolmafia93.myAdventures)()) || !this.do() ? "failed" : (CommunityService2.log[this.property] = {
         predictedTurns: prediction + additionalTurns,
-        turnCost: (0, import_kolmafia92.myTurncount)() - turns2,
+        turnCost: (0, import_kolmafia93.myTurncount)() - turns2,
         seconds: (Date.now() - time) / 1e3,
         type: "test"
       }, "completed") : "already completed";
@@ -18152,7 +18424,7 @@ var CommunityService = /* @__PURE__ */ function() {
       function(name) {
         this.taskTimers.has(name) || this.taskTimers.set(name, {
           time: Date.now(),
-          turns: (0, import_kolmafia92.myTurncount)()
+          turns: (0, import_kolmafia93.myTurncount)()
         });
       }
     )
@@ -18161,11 +18433,11 @@ var CommunityService = /* @__PURE__ */ function() {
     value: function(name, action) {
       var _this$taskTimers$get, _action, _ref2 = (_this$taskTimers$get = this.taskTimers.get(name)) !== null && _this$taskTimers$get !== void 0 ? _this$taskTimers$get : {
         time: Date.now(),
-        turns: (0, import_kolmafia92.myTurncount)()
+        turns: (0, import_kolmafia93.myTurncount)()
       }, time = _ref2.time, turns2 = _ref2.turns, estimatedTurns = (_action = action()) !== null && _action !== void 0 ? _action : 0;
       CommunityService2.log[name] = {
         type: "task",
-        turnCost: (0, import_kolmafia92.myTurncount)() - turns2,
+        turnCost: (0, import_kolmafia93.myTurncount)() - turns2,
         predictedTurns: estimatedTurns,
         seconds: (Date.now() - time) / 1e3
       };
@@ -18180,14 +18452,14 @@ var CommunityService = /* @__PURE__ */ function() {
        */
       function() {
         for (var colour = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "blue", logEntries = Object.entries(CommunityService2.log), _i = 0, _logEntries = logEntries; _i < _logEntries.length; _i++) {
-          var _logEntries$_i = _slicedToArray27(_logEntries[_i], 2), testName = _logEntries$_i[0], testEntry = _logEntries$_i[1], type = testEntry.type, predictedTurns = testEntry.predictedTurns, turnCost = testEntry.turnCost, seconds = testEntry.seconds;
-          type === "test" ? ((0, import_kolmafia92.print)("We predicted the ".concat(testName, " test would take ").concat(predictedTurns, " turns, ").concat(predictedTurns === turnCost ? "and" : "but", " it took ").concat(turnCost, " turns."), colour), (0, import_kolmafia92.print)("".concat(testName, " took ").concat(seconds.toFixed(1), " seconds."), colour)) : (predictedTurns === 0 && turnCost === 0 || (0, import_kolmafia92.print)("We predicted the task ".concat(testName, " would take ").concat(predictedTurns, " turns, ").concat(predictedTurns === turnCost ? "and" : "but", " it took ").concat(turnCost, " turns."), colour), (0, import_kolmafia92.print)("The task ".concat(testName, " took ").concat(seconds.toFixed(1), " seconds."), colour));
+          var _logEntries$_i = _slicedToArray28(_logEntries[_i], 2), testName = _logEntries$_i[0], testEntry = _logEntries$_i[1], type = testEntry.type, predictedTurns = testEntry.predictedTurns, turnCost = testEntry.turnCost, seconds = testEntry.seconds;
+          type === "test" ? ((0, import_kolmafia93.print)("We predicted the ".concat(testName, " test would take ").concat(predictedTurns, " turns, ").concat(predictedTurns === turnCost ? "and" : "but", " it took ").concat(turnCost, " turns."), colour), (0, import_kolmafia93.print)("".concat(testName, " took ").concat(seconds.toFixed(1), " seconds."), colour)) : (predictedTurns === 0 && turnCost === 0 || (0, import_kolmafia93.print)("We predicted the task ".concat(testName, " would take ").concat(predictedTurns, " turns, ").concat(predictedTurns === turnCost ? "and" : "but", " it took ").concat(turnCost, " turns."), colour), (0, import_kolmafia93.print)("The task ".concat(testName, " took ").concat(seconds.toFixed(1), " seconds."), colour));
         }
         var totalTime = sum(logEntries, function(_ref3) {
-          var _ref4 = _slicedToArray27(_ref3, 2), testEntry2 = _ref4[1];
+          var _ref4 = _slicedToArray28(_ref3, 2), testEntry2 = _ref4[1];
           return testEntry2.seconds;
         });
-        (0, import_kolmafia92.print)("All together, you have spent ".concat(totalTime.toFixed(1), " seconds during this Community Service run"), colour);
+        (0, import_kolmafia93.print)("All together, you have spent ".concat(totalTime.toFixed(1), " seconds during this Community Service run"), colour);
       }
     )
     // Below, we have the tests themselves.
@@ -18197,52 +18469,52 @@ _CommunityService = CommunityService;
 _defineProperty21(CommunityService, "taskTimers", /* @__PURE__ */ new Map());
 _defineProperty21(CommunityService, "log", {});
 _defineProperty21(CommunityService, "HP", new _CommunityService(1, "HP", "Donate Blood", function() {
-  return 60 - Math.floor(((0, import_kolmafia92.myMaxhp)() - (0, import_kolmafia92.myBuffedstat)($stat(_templateObject758 || (_templateObject758 = _taggedTemplateLiteral86(["muscle"])))) - 3) / 30);
+  return 60 - Math.floor(((0, import_kolmafia93.myMaxhp)() - (0, import_kolmafia93.myBuffedstat)($stat(_templateObject758 || (_templateObject758 = _taggedTemplateLiteral87(["muscle"])))) - 3) / 30);
 }, new Requirement(["HP"], {})));
-_defineProperty21(CommunityService, "Muscle", new _CommunityService(2, "Muscle", "Feed The Children", statCommunityServicePredictor($stat(_templateObject848 || (_templateObject848 = _taggedTemplateLiteral86(["Muscle"])))), new Requirement(["Muscle"], {})));
-_defineProperty21(CommunityService, "Mysticality", new _CommunityService(3, "Mysticality", "Build Playground Mazes", statCommunityServicePredictor($stat(_templateObject938 || (_templateObject938 = _taggedTemplateLiteral86(["Mysticality"])))), new Requirement(["Mysticality"], {})));
-_defineProperty21(CommunityService, "Moxie", new _CommunityService(4, "Moxie", "Feed Conspirators", statCommunityServicePredictor($stat(_templateObject1034 || (_templateObject1034 = _taggedTemplateLiteral86(["Moxie"])))), new Requirement(["Moxie"], {})));
+_defineProperty21(CommunityService, "Muscle", new _CommunityService(2, "Muscle", "Feed The Children", statCommunityServicePredictor($stat(_templateObject848 || (_templateObject848 = _taggedTemplateLiteral87(["Muscle"])))), new Requirement(["Muscle"], {})));
+_defineProperty21(CommunityService, "Mysticality", new _CommunityService(3, "Mysticality", "Build Playground Mazes", statCommunityServicePredictor($stat(_templateObject938 || (_templateObject938 = _taggedTemplateLiteral87(["Mysticality"])))), new Requirement(["Mysticality"], {})));
+_defineProperty21(CommunityService, "Moxie", new _CommunityService(4, "Moxie", "Feed Conspirators", statCommunityServicePredictor($stat(_templateObject1034 || (_templateObject1034 = _taggedTemplateLiteral87(["Moxie"])))), new Requirement(["Moxie"], {})));
 _defineProperty21(CommunityService, "FamiliarWeight", new _CommunityService(5, "Familiar Weight", "Breed More Collies", function() {
   for (var _len2 = arguments.length, effects = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++)
     effects[_key2] = arguments[_key2];
-  return 60 - Math.floor((totalFamiliarWeight((0, import_kolmafia92.myFamiliar)(), !1) + hypotheticalModifier.apply(void 0, ["Familiar Weight"].concat(effects))) / 5);
+  return 60 - Math.floor((totalFamiliarWeight((0, import_kolmafia93.myFamiliar)(), !1) + hypotheticalModifier.apply(void 0, ["Familiar Weight"].concat(effects))) / 5);
 }, new Requirement(["Familiar Weight"], {})));
 _defineProperty21(CommunityService, "WeaponDamage", new _CommunityService(6, "Weapon Damage", "Reduce Gazelle Population", function() {
-  for (var weaponPower = (0, import_kolmafia92.getPower)((0, import_kolmafia92.equippedItem)($slot(_templateObject1130 || (_templateObject1130 = _taggedTemplateLiteral86(["weapon"]))))), offhandPower = (0, import_kolmafia92.toSlot)((0, import_kolmafia92.equippedItem)($slot(_templateObject1228 || (_templateObject1228 = _taggedTemplateLiteral86(["off-hand"]))))) === $slot(_templateObject1326 || (_templateObject1326 = _taggedTemplateLiteral86(["weapon"]))) ? (0, import_kolmafia92.getPower)((0, import_kolmafia92.equippedItem)($slot(_templateObject1425 || (_templateObject1425 = _taggedTemplateLiteral86(["off-hand"]))))) : 0, familiarPower = (0, import_kolmafia92.toSlot)((0, import_kolmafia92.equippedItem)($slot(_templateObject1522 || (_templateObject1522 = _taggedTemplateLiteral86(["familiar"]))))) === $slot(_templateObject1622 || (_templateObject1622 = _taggedTemplateLiteral86(["weapon"]))) ? (0, import_kolmafia92.getPower)((0, import_kolmafia92.equippedItem)($slot(_templateObject1721 || (_templateObject1721 = _taggedTemplateLiteral86(["familiar"]))))) : 0, multiplier = have($effect(_templateObject1821 || (_templateObject1821 = _taggedTemplateLiteral86(["Bow-Legged Swagger"])))) ? 2 : 1, _len3 = arguments.length, effects = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++)
+  for (var weaponPower = (0, import_kolmafia93.getPower)((0, import_kolmafia93.equippedItem)($slot(_templateObject1130 || (_templateObject1130 = _taggedTemplateLiteral87(["weapon"]))))), offhandPower = (0, import_kolmafia93.toSlot)((0, import_kolmafia93.equippedItem)($slot(_templateObject1228 || (_templateObject1228 = _taggedTemplateLiteral87(["off-hand"]))))) === $slot(_templateObject1326 || (_templateObject1326 = _taggedTemplateLiteral87(["weapon"]))) ? (0, import_kolmafia93.getPower)((0, import_kolmafia93.equippedItem)($slot(_templateObject1425 || (_templateObject1425 = _taggedTemplateLiteral87(["off-hand"]))))) : 0, familiarPower = (0, import_kolmafia93.toSlot)((0, import_kolmafia93.equippedItem)($slot(_templateObject1522 || (_templateObject1522 = _taggedTemplateLiteral87(["familiar"]))))) === $slot(_templateObject1622 || (_templateObject1622 = _taggedTemplateLiteral87(["weapon"]))) ? (0, import_kolmafia93.getPower)((0, import_kolmafia93.equippedItem)($slot(_templateObject1721 || (_templateObject1721 = _taggedTemplateLiteral87(["familiar"]))))) : 0, multiplier = have($effect(_templateObject1821 || (_templateObject1821 = _taggedTemplateLiteral87(["Bow-Legged Swagger"])))) ? 2 : 1, _len3 = arguments.length, effects = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++)
     effects[_key3] = arguments[_key3];
   return 60 - Math.floor(multiplier * (hypotheticalModifier.apply(void 0, ["Weapon Damage"].concat(effects)) - 0.15 * (weaponPower + offhandPower + familiarPower)) / 50 + 1e-3) - Math.floor(multiplier * hypotheticalModifier.apply(void 0, ["Weapon Damage Percent"].concat(effects)) / 50 + 1e-3);
 }, new Requirement(["Weapon Damage", "Weapon Damage Percent"], {})));
 _defineProperty21(CommunityService, "SpellDamage", new _CommunityService(7, "Spell Damage", "Make Sausage", function() {
-  for (var dragonfishDamage = (0, import_kolmafia92.myFamiliar)() === $familiar(_templateObject1920 || (_templateObject1920 = _taggedTemplateLiteral86(["Magic Dragonfish"]))) ? (0, import_kolmafia92.numericModifier)($familiar(_templateObject2019 || (_templateObject2019 = _taggedTemplateLiteral86(["Magic Dragonfish"]))), "Spell Damage Percent", totalFamiliarWeight(), $item.none) : 0, _len4 = arguments.length, effects = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++)
+  for (var dragonfishDamage = (0, import_kolmafia93.myFamiliar)() === $familiar(_templateObject1920 || (_templateObject1920 = _taggedTemplateLiteral87(["Magic Dragonfish"]))) ? (0, import_kolmafia93.numericModifier)($familiar(_templateObject2019 || (_templateObject2019 = _taggedTemplateLiteral87(["Magic Dragonfish"]))), "Spell Damage Percent", totalFamiliarWeight(), $item.none) : 0, _len4 = arguments.length, effects = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++)
     effects[_key4] = arguments[_key4];
   return 60 - Math.floor(hypotheticalModifier.apply(void 0, ["Spell Damage"].concat(effects)) / 50 + 1e-3) - Math.floor((hypotheticalModifier.apply(void 0, ["Spell Damage Percent"].concat(effects)) - dragonfishDamage) / 50 + 1e-3);
 }, new Requirement(["Spell Damage", "Spell Damage Percent"], {})));
 _defineProperty21(CommunityService, "Noncombat", new _CommunityService(8, "Non-Combat", "Be a Living Statue", function() {
   for (var _len5 = arguments.length, effects = new Array(_len5), _key5 = 0; _key5 < _len5; _key5++)
     effects[_key5] = arguments[_key5];
-  var noncombatRate = -1 * hypotheticalModifier.apply(void 0, ["Raw Combat Rate"].concat(effects)), currentFamiliarModifier = -1 * (0, import_kolmafia92.numericModifier)((0, import_kolmafia92.myFamiliar)(), "Raw Combat Rate", totalFamiliarWeight(), (0, import_kolmafia92.equippedItem)($slot(_templateObject2153 || (_templateObject2153 = _taggedTemplateLiteral86(["familiar"]))))), newFamiliarModifier = -1 * (0, import_kolmafia92.numericModifier)((0, import_kolmafia92.myFamiliar)(), "Raw Combat Rate", totalFamiliarWeight((0, import_kolmafia92.myFamiliar)(), !1) + hypotheticalModifier.apply(void 0, ["Familiar Weight"].concat(effects)), (0, import_kolmafia92.equippedItem)($slot(_templateObject2220 || (_templateObject2220 = _taggedTemplateLiteral86(["familiar"]))))), adjustedRate = noncombatRate - currentFamiliarModifier + newFamiliarModifier;
+  var noncombatRate = -1 * hypotheticalModifier.apply(void 0, ["Raw Combat Rate"].concat(effects)), currentFamiliarModifier = -1 * (0, import_kolmafia93.numericModifier)((0, import_kolmafia93.myFamiliar)(), "Raw Combat Rate", totalFamiliarWeight(), (0, import_kolmafia93.equippedItem)($slot(_templateObject2154 || (_templateObject2154 = _taggedTemplateLiteral87(["familiar"]))))), newFamiliarModifier = -1 * (0, import_kolmafia93.numericModifier)((0, import_kolmafia93.myFamiliar)(), "Raw Combat Rate", totalFamiliarWeight((0, import_kolmafia93.myFamiliar)(), !1) + hypotheticalModifier.apply(void 0, ["Familiar Weight"].concat(effects)), (0, import_kolmafia93.equippedItem)($slot(_templateObject2220 || (_templateObject2220 = _taggedTemplateLiteral87(["familiar"]))))), adjustedRate = noncombatRate - currentFamiliarModifier + newFamiliarModifier;
   return 60 - 3 * Math.floor(adjustedRate / 5);
 }, new Requirement(["-Raw Combat Rate"], {})));
 _defineProperty21(CommunityService, "BoozeDrop", new _CommunityService(9, "Item Drop", "Make Margaritas", function() {
-  for (var mummingCostume = MummingTrunk_exports.currentCostumes().get((0, import_kolmafia92.myFamiliar)()), mummingBuff = mummingCostume && mummingCostume[0] === "Item Drop" ? mummingCostume[1] : 0, familiarItemDrop = (0, import_kolmafia92.numericModifier)((0, import_kolmafia92.myFamiliar)(), "Item Drop", totalFamiliarWeight(), (0, import_kolmafia92.equippedItem)($slot(_templateObject2319 || (_templateObject2319 = _taggedTemplateLiteral86(["familiar"]))))) + mummingBuff - (0, import_kolmafia92.numericModifier)((0, import_kolmafia92.equippedItem)($slot(_templateObject2418 || (_templateObject2418 = _taggedTemplateLiteral86(["familiar"])))), "Item Drop"), familiarBoozeDrop = (0, import_kolmafia92.numericModifier)((0, import_kolmafia92.myFamiliar)(), "Booze Drop", totalFamiliarWeight(), (0, import_kolmafia92.equippedItem)($slot(_templateObject2517 || (_templateObject2517 = _taggedTemplateLiteral86(["familiar"]))))) - (0, import_kolmafia92.numericModifier)((0, import_kolmafia92.equippedItem)($slot(_templateObject2616 || (_templateObject2616 = _taggedTemplateLiteral86(["familiar"])))), "Booze Drop"), multiplier = (0, import_kolmafia92.haveEquipped)($item(_templateObject2716 || (_templateObject2716 = _taggedTemplateLiteral86(["broken champagne bottle"])))) && get("garbageChampagneCharge") > 0 ? 0.5 : 1, _len6 = arguments.length, effects = new Array(_len6), _key6 = 0; _key6 < _len6; _key6++)
+  for (var mummingCostume = MummingTrunk_exports.currentCostumes().get((0, import_kolmafia93.myFamiliar)()), mummingBuff = mummingCostume && mummingCostume[0] === "Item Drop" ? mummingCostume[1] : 0, familiarItemDrop = (0, import_kolmafia93.numericModifier)((0, import_kolmafia93.myFamiliar)(), "Item Drop", totalFamiliarWeight(), (0, import_kolmafia93.equippedItem)($slot(_templateObject2319 || (_templateObject2319 = _taggedTemplateLiteral87(["familiar"]))))) + mummingBuff - (0, import_kolmafia93.numericModifier)((0, import_kolmafia93.equippedItem)($slot(_templateObject2418 || (_templateObject2418 = _taggedTemplateLiteral87(["familiar"])))), "Item Drop"), familiarBoozeDrop = (0, import_kolmafia93.numericModifier)((0, import_kolmafia93.myFamiliar)(), "Booze Drop", totalFamiliarWeight(), (0, import_kolmafia93.equippedItem)($slot(_templateObject2517 || (_templateObject2517 = _taggedTemplateLiteral87(["familiar"]))))) - (0, import_kolmafia93.numericModifier)((0, import_kolmafia93.equippedItem)($slot(_templateObject2616 || (_templateObject2616 = _taggedTemplateLiteral87(["familiar"])))), "Booze Drop"), multiplier = (0, import_kolmafia93.haveEquipped)($item(_templateObject2716 || (_templateObject2716 = _taggedTemplateLiteral87(["broken champagne bottle"])))) && get("garbageChampagneCharge") > 0 ? 0.5 : 1, _len6 = arguments.length, effects = new Array(_len6), _key6 = 0; _key6 < _len6; _key6++)
     effects[_key6] = arguments[_key6];
-  return 60 - Math.floor(multiplier * (hypotheticalModifier.apply(void 0, ["Item Drop"].concat(effects)) - familiarItemDrop - (0, import_kolmafia92.numericModifier)((0, import_kolmafia92.myThrall)(), "Item Drop")) / 30 + 1e-3) - Math.floor((hypotheticalModifier.apply(void 0, ["Booze Drop"].concat(effects)) - familiarBoozeDrop) / 15 + 1e-3);
+  return 60 - Math.floor(multiplier * (hypotheticalModifier.apply(void 0, ["Item Drop"].concat(effects)) - familiarItemDrop - (0, import_kolmafia93.numericModifier)((0, import_kolmafia93.myThrall)(), "Item Drop")) / 30 + 1e-3) - Math.floor((hypotheticalModifier.apply(void 0, ["Booze Drop"].concat(effects)) - familiarBoozeDrop) / 15 + 1e-3);
 }, new Requirement(["Item Drop", "2 Booze Drop"], {
-  preventEquip: $items(_templateObject2814 || (_templateObject2814 = _taggedTemplateLiteral86(["broken champagne bottle"])))
+  preventEquip: $items(_templateObject2814 || (_templateObject2814 = _taggedTemplateLiteral87(["broken champagne bottle"])))
 })));
 _defineProperty21(CommunityService, "HotRes", new _CommunityService(10, "Hot Resistance", "Clean Steam Tunnels", function() {
-  for (var currentFamiliarModifier = (0, import_kolmafia92.numericModifier)((0, import_kolmafia92.myFamiliar)(), "Hot Resistance", totalFamiliarWeight(), (0, import_kolmafia92.equippedItem)($slot(_templateObject2914 || (_templateObject2914 = _taggedTemplateLiteral86(["familiar"]))))), _len7 = arguments.length, effects = new Array(_len7), _key7 = 0; _key7 < _len7; _key7++)
+  for (var currentFamiliarModifier = (0, import_kolmafia93.numericModifier)((0, import_kolmafia93.myFamiliar)(), "Hot Resistance", totalFamiliarWeight(), (0, import_kolmafia93.equippedItem)($slot(_templateObject2914 || (_templateObject2914 = _taggedTemplateLiteral87(["familiar"]))))), _len7 = arguments.length, effects = new Array(_len7), _key7 = 0; _key7 < _len7; _key7++)
     effects[_key7] = arguments[_key7];
-  var newFamiliarModifier = (0, import_kolmafia92.numericModifier)((0, import_kolmafia92.myFamiliar)(), "Hot Resistance", totalFamiliarWeight((0, import_kolmafia92.myFamiliar)(), !1) + hypotheticalModifier.apply(void 0, ["Familiar Weight"].concat(effects)), (0, import_kolmafia92.equippedItem)($slot(_templateObject3013 || (_templateObject3013 = _taggedTemplateLiteral86(["familiar"])))));
+  var newFamiliarModifier = (0, import_kolmafia93.numericModifier)((0, import_kolmafia93.myFamiliar)(), "Hot Resistance", totalFamiliarWeight((0, import_kolmafia93.myFamiliar)(), !1) + hypotheticalModifier.apply(void 0, ["Familiar Weight"].concat(effects)), (0, import_kolmafia93.equippedItem)($slot(_templateObject3013 || (_templateObject3013 = _taggedTemplateLiteral87(["familiar"])))));
   return 60 - (hypotheticalModifier.apply(void 0, ["Hot Resistance"].concat(effects)) - currentFamiliarModifier + newFamiliarModifier);
 }, new Requirement(["Hot Resistance"], {})));
 _defineProperty21(CommunityService, "CoilWire", new _CommunityService(11, "Coil Wire", "Coil Wire", function() {
   return 60;
 }, new Requirement([], {})));
 _defineProperty21(CommunityService, "donate", function() {
-  visitCouncil(), (0, import_kolmafia92.visitUrl)("choice.php?whichchoice=1089&option=30");
+  visitCouncil(), (0, import_kolmafia93.visitUrl)("choice.php?whichchoice=1089&option=30");
 });
-_defineProperty21(CommunityService, "path", $path(_templateObject3137 || (_templateObject3137 = _taggedTemplateLiteral86(["Community Service"]))));
+_defineProperty21(CommunityService, "path", $path(_templateObject3137 || (_templateObject3137 = _taggedTemplateLiteral87(["Community Service"]))));
 
 // src/challengePaths/2016/NuclearAutumn.ts
 var NuclearAutumn_exports = {};
@@ -18261,47 +18533,47 @@ __export(NuclearAutumn_exports, {
   }
 });
 init_kolmafia_polyfill();
-var import_kolmafia93 = require("kolmafia");
-var _templateObject587;
-function _taggedTemplateLiteral87(e, t) {
+var import_kolmafia94 = require("kolmafia");
+var _templateObject588;
+function _taggedTemplateLiteral88(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
 function coolingTank() {
-  (0, import_kolmafia93.visitUrl)("place.php?whichplace=falloutshelter&action=vault8");
+  (0, import_kolmafia94.visitUrl)("place.php?whichplace=falloutshelter&action=vault8");
 }
 function spa() {
-  (0, import_kolmafia93.visitUrl)("place.php?whichplace=falloutshelter&action=vault3");
+  (0, import_kolmafia94.visitUrl)("place.php?whichplace=falloutshelter&action=vault3");
 }
 function chronoLab() {
-  (0, import_kolmafia93.visitUrl)("place.php?whichplace=falloutshelter&action=vault5");
+  (0, import_kolmafia94.visitUrl)("place.php?whichplace=falloutshelter&action=vault5");
 }
-var path2 = $path(_templateObject587 || (_templateObject587 = _taggedTemplateLiteral87(["Nuclear Autumn"])));
+var path2 = $path(_templateObject588 || (_templateObject588 = _taggedTemplateLiteral88(["Nuclear Autumn"])));
 
 // src/diet/index.ts
 init_kolmafia_polyfill();
-var import_kolmafia94 = require("kolmafia");
+var import_kolmafia95 = require("kolmafia");
 
 // src/diet/knapsack.ts
 init_kolmafia_polyfill();
-function _toConsumableArray25(r) {
-  return _arrayWithoutHoles25(r) || _iterableToArray25(r) || _unsupportedIterableToArray41(r) || _nonIterableSpread25();
+function _toConsumableArray26(r) {
+  return _arrayWithoutHoles26(r) || _iterableToArray26(r) || _unsupportedIterableToArray42(r) || _nonIterableSpread26();
 }
-function _nonIterableSpread25() {
+function _nonIterableSpread26() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray25(r) {
+function _iterableToArray26(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles25(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray41(r);
+function _arrayWithoutHoles26(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray42(r);
 }
-function _slicedToArray28(r, e) {
-  return _arrayWithHoles28(r) || _iterableToArrayLimit28(r, e) || _unsupportedIterableToArray41(r, e) || _nonIterableRest28();
+function _slicedToArray29(r, e) {
+  return _arrayWithHoles29(r) || _iterableToArrayLimit29(r, e) || _unsupportedIterableToArray42(r, e) || _nonIterableRest29();
 }
-function _nonIterableRest28() {
+function _nonIterableRest29() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArrayLimit28(r, l) {
+function _iterableToArrayLimit29(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
     var e, n, i, u, a = [], f = !0, o = !1;
@@ -18322,13 +18594,13 @@ function _iterableToArrayLimit28(r, l) {
     return a;
   }
 }
-function _arrayWithHoles28(r) {
+function _arrayWithHoles29(r) {
   if (Array.isArray(r)) return r;
 }
 function _createForOfIteratorHelper14(r, e) {
   var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray41(r)) || e && r && typeof r.length == "number") {
+    if (Array.isArray(r) || (t = _unsupportedIterableToArray42(r)) || e && r && typeof r.length == "number") {
       t && (r = t);
       var _n = 0, F = function() {
       };
@@ -18356,14 +18628,14 @@ function _createForOfIteratorHelper14(r, e) {
     }
   } };
 }
-function _unsupportedIterableToArray41(r, a) {
+function _unsupportedIterableToArray42(r, a) {
   if (r) {
-    if (typeof r == "string") return _arrayLikeToArray41(r, a);
+    if (typeof r == "string") return _arrayLikeToArray42(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray41(r, a) : void 0;
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray42(r, a) : void 0;
   }
 }
-function _arrayLikeToArray41(r, a) {
+function _arrayLikeToArray42(r, a) {
   (a == null || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -18408,7 +18680,7 @@ function aggregate(list, isEqual) {
       if (aggregatedList.length === 0)
         aggregatedList.push([item16, 1]);
       else {
-        var last = aggregatedList[aggregatedList.length - 1], _last = _slicedToArray28(last, 1), lastItem = _last[0];
+        var last = aggregatedList[aggregatedList.length - 1], _last = _slicedToArray29(last, 1), lastItem = _last[0];
         (isEqual ? isEqual(item16, lastItem) : item16 === lastItem) ? last[1]++ : aggregatedList.push([item16, 1]);
       }
     }
@@ -18424,18 +18696,18 @@ function knapsack(values, capacity) {
   if (!Number.isFinite(capacity))
     throw new Error("Invalid capacity.");
   var valuesInverted = values.map(function(_ref) {
-    var _ref2 = _slicedToArray28(_ref, 4), thing = _ref2[0], value2 = _ref2[1], weight = _ref2[2], maximum2 = _ref2[3];
+    var _ref2 = _slicedToArray29(_ref, 4), thing = _ref2[0], value2 = _ref2[1], weight = _ref2[2], maximum2 = _ref2[3];
     return weight < 0 && maximum2 !== void 0 ? [new Not(thing), -value2, -weight, maximum2] : [thing, value2, weight, maximum2];
   }), capacityAdjustment = sum(values, function(_ref3) {
-    var _ref4 = _slicedToArray28(_ref3, 4), weight = _ref4[2], maximum2 = _ref4[3];
+    var _ref4 = _slicedToArray29(_ref3, 4), weight = _ref4[2], maximum2 = _ref4[3];
     return weight < 0 && maximum2 !== void 0 ? -weight * maximum2 : 0;
   }), adjustedCapacity = capacity + capacityAdjustment;
   if (adjustedCapacity < 0)
     return [-1 / 0, []];
-  for (var valuesSorted = _toConsumableArray25(valuesInverted).sort(function(x, y) {
+  for (var valuesSorted = _toConsumableArray26(valuesInverted).sort(function(x, y) {
     return x[2] - y[2];
-  }), values01 = (_ref5 = []).concat.apply(_ref5, _toConsumableArray25(valuesSorted.map(function(_ref6) {
-    var _ref7 = _slicedToArray28(_ref6, 4), thing = _ref7[0], value2 = _ref7[1], weight = _ref7[2], maximum2 = _ref7[3];
+  }), values01 = (_ref5 = []).concat.apply(_ref5, _toConsumableArray26(valuesSorted.map(function(_ref6) {
+    var _ref7 = _slicedToArray29(_ref6, 4), thing = _ref7[0], value2 = _ref7[1], weight = _ref7[2], maximum2 = _ref7[3];
     if (!Number.isFinite(weight) || weight < 0)
       throw new Error("Invalid weight ".concat(weight, " for ").concat(thing instanceof Not ? "not ".concat(thing.thing) : thing));
     var maxQuantity = Math.floor(maximum2 != null ? maximum2 : adjustedCapacity / weight);
@@ -18444,13 +18716,13 @@ function knapsack(values, capacity) {
     return new Array(maxQuantity).fill([thing, value2, weight]);
   }))), memoizationTable = new Array(values01.length), i = 0; i < values01.length; i++)
     memoizationTable[i] = new Array(adjustedCapacity).fill(null);
-  var _bestSolution = bestSolution(memoizationTable, values01, values01.length - 1, adjustedCapacity), _bestSolution2 = _slicedToArray28(_bestSolution, 2), value = _bestSolution2[0], invertedSolution = _bestSolution2[1], aggregatedSolution = aggregate(invertedSolution), countMap = new Map(aggregatedSolution), valueAdjustment = 0, solution = aggregatedSolution.filter(function(_ref8) {
-    var _ref9 = _slicedToArray28(_ref8, 1), thingOrNot2 = _ref9[0];
+  var _bestSolution = bestSolution(memoizationTable, values01, values01.length - 1, adjustedCapacity), _bestSolution2 = _slicedToArray29(_bestSolution, 2), value = _bestSolution2[0], invertedSolution = _bestSolution2[1], aggregatedSolution = aggregate(invertedSolution), countMap = new Map(aggregatedSolution), valueAdjustment = 0, solution = aggregatedSolution.filter(function(_ref8) {
+    var _ref9 = _slicedToArray29(_ref8, 1), thingOrNot2 = _ref9[0];
     return !(thingOrNot2 instanceof Not);
   }), _iterator2 = _createForOfIteratorHelper14(valuesSorted), _step2;
   try {
     for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-      var _step2$value = _slicedToArray28(_step2.value, 4), thingOrNot = _step2$value[0], _value = _step2$value[1], maximum = _step2$value[3];
+      var _step2$value = _slicedToArray29(_step2.value, 4), thingOrNot = _step2$value[0], _value = _step2$value[1], maximum = _step2$value[3];
       if (thingOrNot instanceof Not) {
         var _countMap$get, notCount = (_countMap$get = countMap.get(thingOrNot)) !== null && _countMap$get !== void 0 ? _countMap$get : 0;
         if (maximum === void 0)
@@ -18472,16 +18744,16 @@ function bestSolution(memoizationTable, values, currentIndex, remainingCapacity)
   if (remainingCapacity === 0 || currentIndex < 0) return [0, []];
   var memoized = memoizationTable[currentIndex][remainingCapacity - 1];
   if (memoized !== null) return memoized;
-  var _values$currentIndex = _slicedToArray28(values[currentIndex], 3), item16 = _values$currentIndex[0], value = _values$currentIndex[1], weight = _values$currentIndex[2], _bestSolution3 = bestSolution(memoizationTable, values, currentIndex - 1, remainingCapacity - weight), _bestSolution4 = _slicedToArray28(_bestSolution3, 2), valueIncludeRest = _bestSolution4[0], itemsInclude = _bestSolution4[1], valueInclude = valueIncludeRest + value, _bestSolution5 = bestSolution(memoizationTable, values, currentIndex - 1, remainingCapacity), _bestSolution6 = _slicedToArray28(_bestSolution5, 2), valueExclude = _bestSolution6[0], itemsExclude = _bestSolution6[1], result = valueInclude > valueExclude ? [valueInclude, [].concat(_toConsumableArray25(itemsInclude), [item16])] : [valueExclude, itemsExclude];
+  var _values$currentIndex = _slicedToArray29(values[currentIndex], 3), item16 = _values$currentIndex[0], value = _values$currentIndex[1], weight = _values$currentIndex[2], _bestSolution3 = bestSolution(memoizationTable, values, currentIndex - 1, remainingCapacity - weight), _bestSolution4 = _slicedToArray29(_bestSolution3, 2), valueIncludeRest = _bestSolution4[0], itemsInclude = _bestSolution4[1], valueInclude = valueIncludeRest + value, _bestSolution5 = bestSolution(memoizationTable, values, currentIndex - 1, remainingCapacity), _bestSolution6 = _slicedToArray29(_bestSolution5, 2), valueExclude = _bestSolution6[0], itemsExclude = _bestSolution6[1], result = valueInclude > valueExclude ? [valueInclude, [].concat(_toConsumableArray26(itemsInclude), [item16])] : [valueExclude, itemsExclude];
   return memoizationTable[currentIndex][remainingCapacity - 1] = result, result;
 }
 
 // src/diet/index.ts
-var _templateObject588, _templateObject2154, _templateObject3138, _templateObject4119, _templateObject589, _templateObject664, _templateObject759, _templateObject849, _templateObject939, _templateObject1035, _templateObject1131, _templateObject1229, _templateObject1327, _templateObject1426, _templateObject1523, _templateObject1623, _templateObject1722, _templateObject1822, _templateObject1921, _templateObject2020, _templateObject2155, _templateObject2221, _templateObject2320, _templateObject2419, _templateObject2518, _templateObject2617, _templateObject2717, _templateObject2815, _templateObject2915, _templateObject3014, _templateObject3139, _templateObject3215, _templateObject3314, _templateObject3413, _templateObject3512, _templateObject3611, _templateObject3711, _templateObject3811, _templateObject3911, _templateObject4011, _templateObject4120, _templateObject4213, _templateObject4312, _templateObject4411, _templateObject4510, _templateObject4610, _templateObject4710, _templateObject4810, _templateObject4910, _templateObject5010, _templateObject5112, _templateObject5211, _templateObject5310, _templateObject5410, _templateObject5510, _templateObject5610, _templateObject5710, _templateObject5810, _templateObject594, _templateObject604, _templateObject6111, _templateObject6210, _templateObject6310, _templateObject6410, _templateObject6510, _templateObject665, _templateObject674, _templateObject684, _templateObject694, _templateObject704, _templateObject7110, _templateObject7210;
+var _templateObject589, _templateObject2155, _templateObject3138, _templateObject4119, _templateObject590, _templateObject664, _templateObject759, _templateObject849, _templateObject939, _templateObject1035, _templateObject1131, _templateObject1229, _templateObject1327, _templateObject1426, _templateObject1523, _templateObject1623, _templateObject1722, _templateObject1822, _templateObject1921, _templateObject2020, _templateObject2156, _templateObject2221, _templateObject2320, _templateObject2419, _templateObject2518, _templateObject2617, _templateObject2717, _templateObject2815, _templateObject2915, _templateObject3014, _templateObject3139, _templateObject3215, _templateObject3314, _templateObject3413, _templateObject3512, _templateObject3611, _templateObject3711, _templateObject3811, _templateObject3911, _templateObject4011, _templateObject4120, _templateObject4213, _templateObject4312, _templateObject4411, _templateObject4510, _templateObject4610, _templateObject4710, _templateObject4810, _templateObject4910, _templateObject5010, _templateObject5112, _templateObject5211, _templateObject5310, _templateObject5410, _templateObject5510, _templateObject5610, _templateObject5710, _templateObject5810, _templateObject594, _templateObject604, _templateObject6111, _templateObject6210, _templateObject6310, _templateObject6410, _templateObject6510, _templateObject665, _templateObject674, _templateObject684, _templateObject694, _templateObject704, _templateObject7110, _templateObject7210;
 function _createForOfIteratorHelper15(r, e) {
   var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray42(r)) || e && r && typeof r.length == "number") {
+    if (Array.isArray(r) || (t = _unsupportedIterableToArray43(r)) || e && r && typeof r.length == "number") {
       t && (r = t);
       var _n = 0, F = function() {
       };
@@ -18559,37 +18831,37 @@ function _toPrimitive25(t, r) {
   }
   return (r === "string" ? String : Number)(t);
 }
-function _toConsumableArray26(r) {
-  return _arrayWithoutHoles26(r) || _iterableToArray26(r) || _unsupportedIterableToArray42(r) || _nonIterableSpread26();
+function _toConsumableArray27(r) {
+  return _arrayWithoutHoles27(r) || _iterableToArray27(r) || _unsupportedIterableToArray43(r) || _nonIterableSpread27();
 }
-function _nonIterableSpread26() {
+function _nonIterableSpread27() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray26(r) {
+function _iterableToArray27(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles26(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray42(r);
+function _arrayWithoutHoles27(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray43(r);
 }
-function _slicedToArray29(r, e) {
-  return _arrayWithHoles29(r) || _iterableToArrayLimit29(r, e) || _unsupportedIterableToArray42(r, e) || _nonIterableRest29();
+function _slicedToArray30(r, e) {
+  return _arrayWithHoles30(r) || _iterableToArrayLimit30(r, e) || _unsupportedIterableToArray43(r, e) || _nonIterableRest30();
 }
-function _nonIterableRest29() {
+function _nonIterableRest30() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _unsupportedIterableToArray42(r, a) {
+function _unsupportedIterableToArray43(r, a) {
   if (r) {
-    if (typeof r == "string") return _arrayLikeToArray42(r, a);
+    if (typeof r == "string") return _arrayLikeToArray43(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray42(r, a) : void 0;
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray43(r, a) : void 0;
   }
 }
-function _arrayLikeToArray42(r, a) {
+function _arrayLikeToArray43(r, a) {
   (a == null || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _iterableToArrayLimit29(r, l) {
+function _iterableToArrayLimit30(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
     var e, n, i, u, a = [], f = !0, o = !1;
@@ -18610,28 +18882,28 @@ function _iterableToArrayLimit29(r, l) {
     return a;
   }
 }
-function _arrayWithHoles29(r) {
+function _arrayWithHoles30(r) {
   if (Array.isArray(r)) return r;
 }
-function _taggedTemplateLiteral88(e, t) {
+function _taggedTemplateLiteral89(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
 function isMonday() {
-  return get2("Muscle Percent", $item(_templateObject588 || (_templateObject588 = _taggedTemplateLiteral88(["Tuesday's ruby"])))) > 0;
+  return get2("Muscle Percent", $item(_templateObject589 || (_templateObject589 = _taggedTemplateLiteral89(["Tuesday's ruby"])))) > 0;
 }
 function seasoningAdventures(item16) {
-  var _getRange = getRange(item16.adventures), _getRange2 = _slicedToArray29(_getRange, 2), min = _getRange2[0], max = _getRange2[1];
+  var _getRange = getRange(item16.adventures), _getRange2 = _slicedToArray30(_getRange, 2), min = _getRange2[0], max = _getRange2[1];
   return max - min <= 1 ? 1 : 0.5;
 }
 function _expectedAdventures(menuItem, modifiers2) {
   var _item$notes, _item$notes2, _item$notes3, _item$notes4, _item$notes5, item16 = menuItem.item;
   if (item16.adventures === "") return 0;
-  var _getRange3 = getRange(item16.adventures), _getRange4 = _slicedToArray29(_getRange3, 2), min = _getRange4[0], max = _getRange4[1], interpolated = _toConsumableArray26(new Array(max - min + 1).keys()).map(function(n) {
+  var _getRange3 = getRange(item16.adventures), _getRange4 = _slicedToArray30(_getRange3, 2), min = _getRange4[0], max = _getRange4[1], interpolated = _toConsumableArray27(new Array(max - min + 1).keys()).map(function(n) {
     return n + min;
   }), forkMugMultiplier = menuItem.itemType() === "food" && (_item$notes = item16.notes) !== null && _item$notes !== void 0 && _item$notes.includes("SALAD") || menuItem.itemType() === "booze" && (_item$notes2 = item16.notes) !== null && _item$notes2 !== void 0 && _item$notes2.includes("BEER") ? 1.5 : 1.3, aioliAdventures = item16.fullness, garish = modifiers2.garish && ((_item$notes3 = item16.notes) === null || _item$notes3 === void 0 ? void 0 : _item$notes3.includes("LASAGNA")) && !isMonday(), refinedPalate = modifiers2.refinedPalate && ((_item$notes4 = item16.notes) === null || _item$notes4 === void 0 ? void 0 : _item$notes4.includes("WINE")), pinkyRing = modifiers2.pinkyRing && ((_item$notes5 = item16.notes) === null || _item$notes5 === void 0 ? void 0 : _item$notes5.includes("WINE"));
   return sum(interpolated, function(baseAdventures) {
     var _item$notes6, _item$notes7, adventures = baseAdventures;
-    return modifiers2.forkMug && (adventures = Math.floor(adventures * forkMugMultiplier)), (_item$notes6 = item16.notes) !== null && _item$notes6 !== void 0 && _item$notes6.includes("SAUCY") && modifiers2.saucemaven && (adventures += (0, import_kolmafia94.myPrimestat)() === $stat(_templateObject2154 || (_templateObject2154 = _taggedTemplateLiteral88(["Mysticality"]))) ? 5 : 3), garish && (adventures += 5), refinedPalate && (adventures = Math.floor(adventures * 1.25)), pinkyRing && (adventures = Math.round(adventures * 1.125)), (_item$notes7 = item16.notes) !== null && _item$notes7 !== void 0 && _item$notes7.includes("MARTINI") && modifiers2.tuxedoShirt && (adventures += 2), menuItem.itemType() === "food" && modifiers2.mayoflex && adventures++, menuItem.itemType() === "food" && modifiers2.seasoning && (adventures += seasoningAdventures(item16)), menuItem.itemType() === "food" && modifiers2.aioli && (adventures += aioliAdventures), menuItem.itemType() === "food" && modifiers2.whetStone && adventures++, adventures;
+    return modifiers2.forkMug && (adventures = Math.floor(adventures * forkMugMultiplier)), (_item$notes6 = item16.notes) !== null && _item$notes6 !== void 0 && _item$notes6.includes("SAUCY") && modifiers2.saucemaven && (adventures += (0, import_kolmafia95.myPrimestat)() === $stat(_templateObject2155 || (_templateObject2155 = _taggedTemplateLiteral89(["Mysticality"]))) ? 5 : 3), garish && (adventures += 5), refinedPalate && (adventures = Math.floor(adventures * 1.25)), pinkyRing && (adventures = Math.round(adventures * 1.125)), (_item$notes7 = item16.notes) !== null && _item$notes7 !== void 0 && _item$notes7.includes("MARTINI") && modifiers2.tuxedoShirt && (adventures += 2), menuItem.itemType() === "food" && modifiers2.mayoflex && adventures++, menuItem.itemType() === "food" && modifiers2.seasoning && (adventures += seasoningAdventures(item16)), menuItem.itemType() === "food" && modifiers2.aioli && (adventures += aioliAdventures), menuItem.itemType() === "food" && modifiers2.whetStone && adventures++, adventures;
   }) / interpolated.length;
 }
 var MenuItem = /* @__PURE__ */ function() {
@@ -18642,7 +18914,7 @@ var MenuItem = /* @__PURE__ */ function() {
     if (this.item = item16, notNullish(maximum) && (this.maximum = maximum === "auto" ? item16.dailyusesleft : maximum), notNullish(additionalValue) && (this.additionalValue = additionalValue), notNullish(effect2) && (this.effect = effect2), notNullish(priceOverride) && (this.priceOverride = priceOverride), notNullish(mayo) && (this.mayo = mayo), notNullish(data) && (this.data = data), notNullish(organ))
       this.organ = organ;
     else {
-      var typ = (0, import_kolmafia94.itemType)(this.item);
+      var typ = (0, import_kolmafia95.itemType)(this.item);
       isOrgan(typ) && (this.organ = typ);
     }
     this.size = size != null ? size : this.organ === "food" ? this.item.fullness : this.organ === "booze" ? this.item.inebriety : this.organ === "spleen item" ? this.item.spleen : 0;
@@ -18669,69 +18941,69 @@ var MenuItem = /* @__PURE__ */ function() {
   }, {
     key: "itemType",
     value: function() {
-      return this.itemTypeCached || (this.itemTypeCached = (0, import_kolmafia94.itemType)(this.item)), this.itemTypeCached;
+      return this.itemTypeCached || (this.itemTypeCached = (0, import_kolmafia95.itemType)(this.item)), this.itemTypeCached;
     }
   }], [{
     key: "defaultOptions",
     value: function() {
-      return /* @__PURE__ */ new Map([[$item(_templateObject3138 || (_templateObject3138 = _taggedTemplateLiteral88(["distention pill"]))), {
+      return /* @__PURE__ */ new Map([[$item(_templateObject3138 || (_templateObject3138 = _taggedTemplateLiteral89(["distention pill"]))), {
         organ: "food",
-        maximum: !have($item(_templateObject4119 || (_templateObject4119 = _taggedTemplateLiteral88(["distention pill"])))) || get("_distentionPillUsed") ? 0 : 1,
+        maximum: !have($item(_templateObject4119 || (_templateObject4119 = _taggedTemplateLiteral89(["distention pill"])))) || get("_distentionPillUsed") ? 0 : 1,
         size: -1
-      }], [$item(_templateObject589 || (_templateObject589 = _taggedTemplateLiteral88(["synthetic dog hair pill"]))), {
+      }], [$item(_templateObject590 || (_templateObject590 = _taggedTemplateLiteral89(["synthetic dog hair pill"]))), {
         organ: "booze",
-        maximum: !have($item(_templateObject664 || (_templateObject664 = _taggedTemplateLiteral88(["synthetic dog hair pill"])))) || get("_syntheticDogHairPillUsed") ? 0 : 1,
+        maximum: !have($item(_templateObject664 || (_templateObject664 = _taggedTemplateLiteral89(["synthetic dog hair pill"])))) || get("_syntheticDogHairPillUsed") ? 0 : 1,
         size: -1
-      }], [$item(_templateObject759 || (_templateObject759 = _taggedTemplateLiteral88(["cuppa Voraci tea"]))), {
+      }], [$item(_templateObject759 || (_templateObject759 = _taggedTemplateLiteral89(["cuppa Voraci tea"]))), {
         organ: "food",
         maximum: get("_voraciTeaUsed") ? 0 : 1,
         size: -1
-      }], [$item(_templateObject849 || (_templateObject849 = _taggedTemplateLiteral88(["cuppa Sobrie tea"]))), {
+      }], [$item(_templateObject849 || (_templateObject849 = _taggedTemplateLiteral89(["cuppa Sobrie tea"]))), {
         organ: "booze",
         maximum: get("_sobrieTeaUsed") ? 0 : 1,
         size: -1
-      }], [$item(_templateObject939 || (_templateObject939 = _taggedTemplateLiteral88(["mojo filter"]))), {
+      }], [$item(_templateObject939 || (_templateObject939 = _taggedTemplateLiteral89(["mojo filter"]))), {
         organ: "spleen item",
         maximum: 3 - get("currentMojoFilters"),
         size: -1
-      }], [$item(_templateObject1035 || (_templateObject1035 = _taggedTemplateLiteral88(["spice melange"]))), {
+      }], [$item(_templateObject1035 || (_templateObject1035 = _taggedTemplateLiteral89(["spice melange"]))), {
         maximum: get("spiceMelangeUsed") ? 0 : 1
-      }], [$item(_templateObject1131 || (_templateObject1131 = _taggedTemplateLiteral88(["Ultra Mega Sour Ball"]))), {
+      }], [$item(_templateObject1131 || (_templateObject1131 = _taggedTemplateLiteral89(["Ultra Mega Sour Ball"]))), {
         maximum: get("_ultraMegaSourBallUsed") ? 0 : 1
-      }], [$item(_templateObject1229 || (_templateObject1229 = _taggedTemplateLiteral88(["The Plumber's mushroom stew"]))), {
+      }], [$item(_templateObject1229 || (_templateObject1229 = _taggedTemplateLiteral89(["The Plumber's mushroom stew"]))), {
         maximum: get("_plumbersMushroomStewEaten") ? 0 : 1
-      }], [$item(_templateObject1327 || (_templateObject1327 = _taggedTemplateLiteral88(["The Mad Liquor"]))), {
+      }], [$item(_templateObject1327 || (_templateObject1327 = _taggedTemplateLiteral89(["The Mad Liquor"]))), {
         maximum: get("_madLiquorDrunk") ? 0 : 1
-      }], [$item(_templateObject1426 || (_templateObject1426 = _taggedTemplateLiteral88(["Doc Clock's thyme cocktail"]))), {
+      }], [$item(_templateObject1426 || (_templateObject1426 = _taggedTemplateLiteral89(["Doc Clock's thyme cocktail"]))), {
         maximum: get("_docClocksThymeCocktailDrunk") ? 0 : 1
-      }], [$item(_templateObject1523 || (_templateObject1523 = _taggedTemplateLiteral88(["Mr. Burnsger"]))), {
+      }], [$item(_templateObject1523 || (_templateObject1523 = _taggedTemplateLiteral89(["Mr. Burnsger"]))), {
         maximum: get("_mrBurnsgerEaten") ? 0 : 1
-      }], [$item(_templateObject1623 || (_templateObject1623 = _taggedTemplateLiteral88(["Calzone of Legend"]))), {
+      }], [$item(_templateObject1623 || (_templateObject1623 = _taggedTemplateLiteral89(["Calzone of Legend"]))), {
         maximum: get("calzoneOfLegendEaten") ? 0 : 1
-      }], [$item(_templateObject1722 || (_templateObject1722 = _taggedTemplateLiteral88(["Deep Dish of Legend"]))), {
+      }], [$item(_templateObject1722 || (_templateObject1722 = _taggedTemplateLiteral89(["Deep Dish of Legend"]))), {
         maximum: get("deepDishOfLegendEaten") ? 0 : 1
-      }], [$item(_templateObject1822 || (_templateObject1822 = _taggedTemplateLiteral88(["Pizza of Legend"]))), {
+      }], [$item(_templateObject1822 || (_templateObject1822 = _taggedTemplateLiteral89(["Pizza of Legend"]))), {
         maximum: get("pizzaOfLegendEaten") ? 0 : 1
-      }], [$item(_templateObject1921 || (_templateObject1921 = _taggedTemplateLiteral88(["jar of fermented pickle juice"]))), {
+      }], [$item(_templateObject1921 || (_templateObject1921 = _taggedTemplateLiteral89(["jar of fermented pickle juice"]))), {
         maximum: get("_pickleJuiceDrunk") ? 0 : 1
-      }], [$item(_templateObject2020 || (_templateObject2020 = _taggedTemplateLiteral88(["extra-greasy slider"]))), {
+      }], [$item(_templateObject2020 || (_templateObject2020 = _taggedTemplateLiteral89(["extra-greasy slider"]))), {
         maximum: get("_extraGreasySliderEaten") ? 0 : 1
-      }], [$item(_templateObject2155 || (_templateObject2155 = _taggedTemplateLiteral88(["voodoo snuff"]))), {
+      }], [$item(_templateObject2156 || (_templateObject2156 = _taggedTemplateLiteral89(["voodoo snuff"]))), {
         maximum: get("_voodooSnuffUsed") ? 0 : 1
-      }], [$item(_templateObject2221 || (_templateObject2221 = _taggedTemplateLiteral88(["Ol' Scratch's salad fork"]))), {
+      }], [$item(_templateObject2221 || (_templateObject2221 = _taggedTemplateLiteral89(["Ol' Scratch's salad fork"]))), {
         maximum: get("_saladForkUsed") ? 0 : 1
-      }], [$item(_templateObject2320 || (_templateObject2320 = _taggedTemplateLiteral88(["Frosty's frosty mug"]))), {
+      }], [$item(_templateObject2320 || (_templateObject2320 = _taggedTemplateLiteral89(["Frosty's frosty mug"]))), {
         maximum: get("_frostyMugUsed") ? 0 : 1
-      }], [$item(_templateObject2419 || (_templateObject2419 = _taggedTemplateLiteral88(["tin cup of mulligan stew"]))), {
+      }], [$item(_templateObject2419 || (_templateObject2419 = _taggedTemplateLiteral89(["tin cup of mulligan stew"]))), {
         maximum: get("_mulliganStewEaten") ? 0 : 1
-      }], [$item(_templateObject2518 || (_templateObject2518 = _taggedTemplateLiteral88(["Hodgman's blanket"]))), {
+      }], [$item(_templateObject2518 || (_templateObject2518 = _taggedTemplateLiteral89(["Hodgman's blanket"]))), {
         maximum: get("_hodgmansBlanketDrunk") ? 0 : 1
       }]]);
     }
   }]);
 }();
 _defineProperty23(MenuItem, "defaultPriceFunction", function(item16) {
-  return (0, import_kolmafia94.npcPrice)(item16) > 0 ? (0, import_kolmafia94.npcPrice)(item16) : (0, import_kolmafia94.mallPrice)(item16);
+  return (0, import_kolmafia95.npcPrice)(item16) > 0 ? (0, import_kolmafia95.npcPrice)(item16) : (0, import_kolmafia95.mallPrice)(item16);
 });
 var organs = ["food", "booze", "spleen item"];
 function isOrgan(x) {
@@ -18747,30 +19019,30 @@ var DietPlanner = /* @__PURE__ */ function() {
       whetStone: !1,
       aioli: !1,
       mayoflex: !1,
-      refinedPalate: have($effect(_templateObject2617 || (_templateObject2617 = _taggedTemplateLiteral88(["Refined Palate"])))),
-      garish: have($effect(_templateObject2717 || (_templateObject2717 = _taggedTemplateLiteral88(["Gar-ish"])))),
-      saucemaven: have($skill(_templateObject2815 || (_templateObject2815 = _taggedTemplateLiteral88(["Saucemaven"])))),
-      pinkyRing: have($item(_templateObject2915 || (_templateObject2915 = _taggedTemplateLiteral88(["mafia pinky ring"])))) && (0, import_kolmafia94.canEquip)($item(_templateObject3014 || (_templateObject3014 = _taggedTemplateLiteral88(["mafia pinky ring"])))),
-      tuxedoShirt: have($item(_templateObject3139 || (_templateObject3139 = _taggedTemplateLiteral88(["tuxedo shirt"])))) && (0, import_kolmafia94.canEquip)($item(_templateObject3215 || (_templateObject3215 = _taggedTemplateLiteral88(["tuxedo shirt"]))))
+      refinedPalate: have($effect(_templateObject2617 || (_templateObject2617 = _taggedTemplateLiteral89(["Refined Palate"])))),
+      garish: have($effect(_templateObject2717 || (_templateObject2717 = _taggedTemplateLiteral89(["Gar-ish"])))),
+      saucemaven: have($skill(_templateObject2815 || (_templateObject2815 = _taggedTemplateLiteral89(["Saucemaven"])))),
+      pinkyRing: have($item(_templateObject2915 || (_templateObject2915 = _taggedTemplateLiteral89(["mafia pinky ring"])))) && (0, import_kolmafia95.canEquip)($item(_templateObject3014 || (_templateObject3014 = _taggedTemplateLiteral89(["mafia pinky ring"])))),
+      tuxedoShirt: have($item(_templateObject3139 || (_templateObject3139 = _taggedTemplateLiteral89(["tuxedo shirt"])))) && (0, import_kolmafia95.canEquip)($item(_templateObject3215 || (_templateObject3215 = _taggedTemplateLiteral89(["tuxedo shirt"]))))
     }), this.mpa = mpa;
     var fork = menu.find(function(item16) {
-      return item16.item === $item(_templateObject3314 || (_templateObject3314 = _taggedTemplateLiteral88(["Ol' Scratch's salad fork"])));
+      return item16.item === $item(_templateObject3314 || (_templateObject3314 = _taggedTemplateLiteral89(["Ol' Scratch's salad fork"])));
     });
     fork && (this.fork = fork);
     var mug = menu.find(function(item16) {
-      return item16.item === $item(_templateObject3413 || (_templateObject3413 = _taggedTemplateLiteral88(["Frosty's frosty mug"])));
+      return item16.item === $item(_templateObject3413 || (_templateObject3413 = _taggedTemplateLiteral89(["Frosty's frosty mug"])));
     });
     mug && (this.mug = mug);
     var seasoning = menu.find(function(item16) {
-      return item16.item === $item(_templateObject3512 || (_templateObject3512 = _taggedTemplateLiteral88(["Special Seasoning"])));
+      return item16.item === $item(_templateObject3512 || (_templateObject3512 = _taggedTemplateLiteral89(["Special Seasoning"])));
     });
     seasoning && (this.seasoning = seasoning);
     var whetStone = menu.find(function(item16) {
-      return item16.item === $item(_templateObject3611 || (_templateObject3611 = _taggedTemplateLiteral88(["whet stone"])));
+      return item16.item === $item(_templateObject3611 || (_templateObject3611 = _taggedTemplateLiteral89(["whet stone"])));
     });
     whetStone && (this.whetStone = whetStone);
     var aioli = menu.find(function(item16) {
-      return item16.item === $item(_templateObject3711 || (_templateObject3711 = _taggedTemplateLiteral88(["mini kiwi aioli"])));
+      return item16.item === $item(_templateObject3711 || (_templateObject3711 = _taggedTemplateLiteral89(["mini kiwi aioli"])));
     });
     if (aioli && (this.aioli = aioli), this.mayoLookup = /* @__PURE__ */ new Map(), installed3())
       for (var _loop = function() {
@@ -18783,16 +19055,16 @@ var DietPlanner = /* @__PURE__ */ function() {
     this.menu = menu.filter(function(item16) {
       return item16.organ;
     }), menu.filter(function(item16) {
-      return (0, import_kolmafia94.historicalPrice)(item16.item) === 0 || (0, import_kolmafia94.historicalAge)(item16.item) >= 1;
-    }).length > 100 && ((0, import_kolmafia94.mallPrices)("food"), (0, import_kolmafia94.mallPrices)("booze"));
+      return (0, import_kolmafia95.historicalPrice)(item16.item) === 0 || (0, import_kolmafia95.historicalAge)(item16.item) >= 1;
+    }).length > 100 && ((0, import_kolmafia95.mallPrices)("food"), (0, import_kolmafia95.mallPrices)("booze"));
     var spleenItems = menu.filter(function(item16) {
-      return (0, import_kolmafia94.itemType)(item16.item) === "spleen item";
+      return (0, import_kolmafia95.itemType)(item16.item) === "spleen item";
     });
     if (spleenItems.sort(function(x, y) {
       return -(_this2.consumptionValue(x) / x.item.spleen - _this2.consumptionValue(y) / y.item.spleen);
     }), spleenItems.length > 0) {
       var bestMarginalSpleenItem = spleenItems.find(function(spleenItem) {
-        return spleenItem.maximum === void 0 || spleenItem.maximum * spleenItem.size >= (0, import_kolmafia94.spleenLimit)() - (0, import_kolmafia94.mySpleenUse)();
+        return spleenItem.maximum === void 0 || spleenItem.maximum * spleenItem.size >= (0, import_kolmafia95.spleenLimit)() - (0, import_kolmafia95.mySpleenUse)();
       });
       bestMarginalSpleenItem && (this.spleenValue = Math.max(0, this.consumptionValue(bestMarginalSpleenItem) / bestMarginalSpleenItem.size));
     }
@@ -18827,7 +19099,7 @@ var DietPlanner = /* @__PURE__ */ function() {
         return item16.price();
       }), valueRaw = _expectedAdventures(menuItem, defaultModifiers) * this.mpa - baseCost + ((_menuItem$additionalV = menuItem.additionalValue) !== null && _menuItem$additionalV !== void 0 ? _menuItem$additionalV : 0), valueForkMug = _expectedAdventures(menuItem, _objectSpread11(_objectSpread11({}, defaultModifiers), {}, {
         forkMug: !0
-      })) * this.mpa - baseCost - forkMugPrice + ((_menuItem$additionalV2 = menuItem.additionalValue) !== null && _menuItem$additionalV2 !== void 0 ? _menuItem$additionalV2 : 0), valueSpleen = $items(_templateObject3811 || (_templateObject3811 = _taggedTemplateLiteral88(["jar of fermented pickle juice, extra-greasy slider"]))).includes(menuItem.item) ? 5 * this.spleenValue : 0;
+      })) * this.mpa - baseCost - forkMugPrice + ((_menuItem$additionalV2 = menuItem.additionalValue) !== null && _menuItem$additionalV2 !== void 0 ? _menuItem$additionalV2 : 0), valueSpleen = $items(_templateObject3811 || (_templateObject3811 = _taggedTemplateLiteral89(["jar of fermented pickle juice, extra-greasy slider"]))).includes(menuItem.item) ? 5 * this.spleenValue : 0;
       return forkMug && valueForkMug > valueRaw ? [[].concat(helpers, [forkMug, menuItem]), valueForkMug + valueSpleen] : [[].concat(helpers, [menuItem]), valueRaw + valueSpleen];
     }
     /**
@@ -18843,9 +19115,9 @@ var DietPlanner = /* @__PURE__ */ function() {
     value: function(organ, capacity) {
       var _this = this;
       var overrideModifiers = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {}, submenu = this.menu.filter(function(menuItem) {
-        return menuItem.organ === organ && (0, import_kolmafia94.myLevel)() >= menuItem.item.levelreq;
+        return menuItem.organ === organ && (0, import_kolmafia95.myLevel)() >= menuItem.item.levelreq;
       }), knapsackValues = submenu.map(function(menuItem) {
-        return [].concat(_toConsumableArray26(_this.consumptionHelpersAndValue(menuItem, overrideModifiers)), [menuItem.size, menuItem.maximum]);
+        return [].concat(_toConsumableArray27(_this.consumptionHelpersAndValue(menuItem, overrideModifiers)), [menuItem.size, menuItem.maximum]);
       });
       return knapsack(knapsackValues, capacity);
     }
@@ -18861,14 +19133,14 @@ var DietPlanner = /* @__PURE__ */ function() {
     value: function(organCapacities) {
       var _this = this;
       var _ref5, overrideModifiers = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, valuePlans = organCapacities.map(function(_ref) {
-        var _ref2 = _slicedToArray29(_ref, 2), organ = _ref2[0], capacity = _ref2[1];
+        var _ref2 = _slicedToArray30(_ref, 2), organ = _ref2[0], capacity = _ref2[1];
         return _this.planOrgan(organ, capacity, overrideModifiers);
       });
       return [sum(valuePlans, function(_ref3) {
-        var _ref4 = _slicedToArray29(_ref3, 1), value = _ref4[0];
+        var _ref4 = _slicedToArray30(_ref3, 1), value = _ref4[0];
         return value;
-      }), (_ref5 = []).concat.apply(_ref5, _toConsumableArray26(valuePlans.map(function(_ref6) {
-        var _ref7 = _slicedToArray29(_ref6, 2), plan = _ref7[1];
+      }), (_ref5 = []).concat.apply(_ref5, _toConsumableArray27(valuePlans.map(function(_ref6) {
+        var _ref7 = _slicedToArray30(_ref6, 2), plan = _ref7[1];
         return plan;
       })))];
     }
@@ -18886,13 +19158,13 @@ var DietPlanner = /* @__PURE__ */ function() {
     value: function(organCapacities, trialItems, overrideModifiers) {
       if (trialItems.length === 0)
         return this.planOrgans(organCapacities, overrideModifiers);
-      var _trialItems$ = _slicedToArray29(trialItems[0], 2), trialItem = _trialItems$[0], organSizes = _trialItems$[1];
+      var _trialItems$ = _slicedToArray30(trialItems[0], 2), trialItem = _trialItems$[0], organSizes = _trialItems$[1];
       if (trialItem.maximum !== void 0 && trialItem.maximum <= 0)
         return this.planOrgansWithTrials(organCapacities, trialItems.slice(1), overrideModifiers);
       var organCapacitiesWithMap = new Map(organCapacities), _iterator = _createForOfIteratorHelper15(organSizes), _step;
       try {
         for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-          var _step$value = _slicedToArray29(_step.value, 2), organ = _step$value[0], size = _step$value[1], current2 = organCapacitiesWithMap.get(organ);
+          var _step$value = _slicedToArray30(_step.value, 2), organ = _step$value[0], size = _step$value[1], current2 = organCapacitiesWithMap.get(organ);
           if (current2 === void 0)
             return this.planOrgansWithTrials(organCapacities, trialItems.slice(1), overrideModifiers);
           organCapacitiesWithMap.set(organ, current2 - size);
@@ -18902,26 +19174,26 @@ var DietPlanner = /* @__PURE__ */ function() {
       } finally {
         _iterator.f();
       }
-      var organCapacitiesWith = _toConsumableArray26(organCapacitiesWithMap), isRefinedPalate = trialItem.item === $item(_templateObject3911 || (_templateObject3911 = _taggedTemplateLiteral88(["pocket wish"]))) && trialItem.effect === $effect(_templateObject4011 || (_templateObject4011 = _taggedTemplateLiteral88(["Refined Palate"]))) || trialItem.item === $item(_templateObject4120 || (_templateObject4120 = _taggedTemplateLiteral88(["toasted brie"]))), isGarish = trialItem.item === $item(_templateObject4213 || (_templateObject4213 = _taggedTemplateLiteral88(["pocket wish"]))) && trialItem.effect === $effect(_templateObject4312 || (_templateObject4312 = _taggedTemplateLiteral88(["Gar-ish"]))) || trialItem.item === $item(_templateObject4411 || (_templateObject4411 = _taggedTemplateLiteral88(["potion of the field gar"]))), _this$planOrgansWithT = this.planOrgansWithTrials(organCapacities, trialItems.slice(1), overrideModifiers), _this$planOrgansWithT2 = _slicedToArray29(_this$planOrgansWithT, 2), valueWithout = _this$planOrgansWithT2[0], planWithout = _this$planOrgansWithT2[1], _this$planOrgansWithT3 = this.planOrgansWithTrials(organCapacitiesWith, trialItems.slice(1), _objectSpread11(_objectSpread11(_objectSpread11({}, overrideModifiers), isRefinedPalate ? {
+      var organCapacitiesWith = _toConsumableArray27(organCapacitiesWithMap), isRefinedPalate = trialItem.item === $item(_templateObject3911 || (_templateObject3911 = _taggedTemplateLiteral89(["pocket wish"]))) && trialItem.effect === $effect(_templateObject4011 || (_templateObject4011 = _taggedTemplateLiteral89(["Refined Palate"]))) || trialItem.item === $item(_templateObject4120 || (_templateObject4120 = _taggedTemplateLiteral89(["toasted brie"]))), isGarish = trialItem.item === $item(_templateObject4213 || (_templateObject4213 = _taggedTemplateLiteral89(["pocket wish"]))) && trialItem.effect === $effect(_templateObject4312 || (_templateObject4312 = _taggedTemplateLiteral89(["Gar-ish"]))) || trialItem.item === $item(_templateObject4411 || (_templateObject4411 = _taggedTemplateLiteral89(["potion of the field gar"]))), _this$planOrgansWithT = this.planOrgansWithTrials(organCapacities, trialItems.slice(1), overrideModifiers), _this$planOrgansWithT2 = _slicedToArray30(_this$planOrgansWithT, 2), valueWithout = _this$planOrgansWithT2[0], planWithout = _this$planOrgansWithT2[1], _this$planOrgansWithT3 = this.planOrgansWithTrials(organCapacitiesWith, trialItems.slice(1), _objectSpread11(_objectSpread11(_objectSpread11({}, overrideModifiers), isRefinedPalate ? {
         refinedPalate: !0
       } : {}), isGarish ? {
         garish: !0
-      } : {})), _this$planOrgansWithT4 = _slicedToArray29(_this$planOrgansWithT3, 2), valueWith = _this$planOrgansWithT4[0], planWith = _this$planOrgansWithT4[1], _this$consumptionHelp = this.consumptionHelpersAndValue(trialItem, {}), _this$consumptionHelp2 = _slicedToArray29(_this$consumptionHelp, 2), helpersAndItem = _this$consumptionHelp2[0], value = _this$consumptionHelp2[1];
-      return valueWithout > valueWith + value ? [valueWithout, planWithout] : [valueWith + value, [].concat(_toConsumableArray26(planWith), [[helpersAndItem, 1]])];
+      } : {})), _this$planOrgansWithT4 = _slicedToArray30(_this$planOrgansWithT3, 2), valueWith = _this$planOrgansWithT4[0], planWith = _this$planOrgansWithT4[1], _this$consumptionHelp = this.consumptionHelpersAndValue(trialItem, {}), _this$consumptionHelp2 = _slicedToArray30(_this$consumptionHelp, 2), helpersAndItem = _this$consumptionHelp2[0], value = _this$consumptionHelp2[1];
+      return valueWithout > valueWith + value ? [valueWithout, planWithout] : [valueWith + value, [].concat(_toConsumableArray27(planWith), [[helpersAndItem, 1]])];
     }
   }]);
-}(), interactingItems = [[$item(_templateObject4510 || (_templateObject4510 = _taggedTemplateLiteral88(["spice melange"]))), [["food", -3], ["booze", -3]]], [$item(_templateObject4610 || (_templateObject4610 = _taggedTemplateLiteral88(["Ultra Mega Sour Ball"]))), [["food", -3], ["booze", -3]]], [$item(_templateObject4710 || (_templateObject4710 = _taggedTemplateLiteral88(["The Plumber's mushroom stew"]))), [["food", 3], ["booze", -1]]], [$item(_templateObject4810 || (_templateObject4810 = _taggedTemplateLiteral88(["The Mad Liquor"]))), [["food", -1], ["booze", 3]]], [$item(_templateObject4910 || (_templateObject4910 = _taggedTemplateLiteral88(["Doc Clock's thyme cocktail"]))), [["food", -2], ["booze", 4]]], [$item(_templateObject5010 || (_templateObject5010 = _taggedTemplateLiteral88(["Mr. Burnsger"]))), [["food", 4], ["booze", -2]]], [$effect(_templateObject5112 || (_templateObject5112 = _taggedTemplateLiteral88(["Refined Palate"]))), []], [$item(_templateObject5211 || (_templateObject5211 = _taggedTemplateLiteral88(["toasted brie"]))), [["food", 2]]], [$effect(_templateObject5310 || (_templateObject5310 = _taggedTemplateLiteral88(["Gar-ish"]))), []], [$item(_templateObject5410 || (_templateObject5410 = _taggedTemplateLiteral88(["potion of the field gar"]))), []]];
+}(), interactingItems = [[$item(_templateObject4510 || (_templateObject4510 = _taggedTemplateLiteral89(["spice melange"]))), [["food", -3], ["booze", -3]]], [$item(_templateObject4610 || (_templateObject4610 = _taggedTemplateLiteral89(["Ultra Mega Sour Ball"]))), [["food", -3], ["booze", -3]]], [$item(_templateObject4710 || (_templateObject4710 = _taggedTemplateLiteral89(["The Plumber's mushroom stew"]))), [["food", 3], ["booze", -1]]], [$item(_templateObject4810 || (_templateObject4810 = _taggedTemplateLiteral89(["The Mad Liquor"]))), [["food", -1], ["booze", 3]]], [$item(_templateObject4910 || (_templateObject4910 = _taggedTemplateLiteral89(["Doc Clock's thyme cocktail"]))), [["food", -2], ["booze", 4]]], [$item(_templateObject5010 || (_templateObject5010 = _taggedTemplateLiteral89(["Mr. Burnsger"]))), [["food", 4], ["booze", -2]]], [$effect(_templateObject5112 || (_templateObject5112 = _taggedTemplateLiteral89(["Refined Palate"]))), []], [$item(_templateObject5211 || (_templateObject5211 = _taggedTemplateLiteral89(["toasted brie"]))), [["food", 2]]], [$effect(_templateObject5310 || (_templateObject5310 = _taggedTemplateLiteral89(["Gar-ish"]))), []], [$item(_templateObject5410 || (_templateObject5410 = _taggedTemplateLiteral89(["potion of the field gar"]))), []]];
 function planDiet(mpa, menu) {
   var organCapacities = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : [["food", null], ["booze", null], ["spleen item", null]], resolvedOrganCapacities = organCapacities.map(function(_ref8) {
-    var _ref9 = _slicedToArray29(_ref8, 2), organ = _ref9[0], size = _ref9[1];
-    return [organ, size != null ? size : organ === "food" ? (0, import_kolmafia94.fullnessLimit)() - (0, import_kolmafia94.myFullness)() : organ === "booze" ? (0, import_kolmafia94.inebrietyLimit)() - (0, import_kolmafia94.myInebriety)() : organ === "spleen item" ? (0, import_kolmafia94.spleenLimit)() - (0, import_kolmafia94.mySpleenUse)() : 0];
+    var _ref9 = _slicedToArray30(_ref8, 2), organ = _ref9[0], size = _ref9[1];
+    return [organ, size != null ? size : organ === "food" ? (0, import_kolmafia95.fullnessLimit)() - (0, import_kolmafia95.myFullness)() : organ === "booze" ? (0, import_kolmafia95.inebrietyLimit)() - (0, import_kolmafia95.myInebriety)() : organ === "spleen item" ? (0, import_kolmafia95.spleenLimit)() - (0, import_kolmafia95.mySpleenUse)() : 0];
   }), includedInteractingItems = menu.map(function(menuItem) {
     var interacting = interactingItems.find(function(_ref10) {
-      var _ref11 = _slicedToArray29(_ref10, 1), itemOrEffect = _ref11[0];
-      return menuItem.item === itemOrEffect || menuItem.item === $item(_templateObject5510 || (_templateObject5510 = _taggedTemplateLiteral88(["pocket wish"]))) && menuItem.effect === itemOrEffect;
+      var _ref11 = _slicedToArray30(_ref10, 1), itemOrEffect = _ref11[0];
+      return menuItem.item === itemOrEffect || menuItem.item === $item(_templateObject5510 || (_templateObject5510 = _taggedTemplateLiteral89(["pocket wish"]))) && menuItem.effect === itemOrEffect;
     });
     if (interacting) {
-      var _interacting = _slicedToArray29(interacting, 2), organSizes = _interacting[1];
+      var _interacting = _slicedToArray30(interacting, 2), organSizes = _interacting[1];
       return [menuItem, organSizes];
     } else
       return null;
@@ -18929,24 +19201,24 @@ function planDiet(mpa, menu) {
     return value !== null;
   }), dietPlanner = new DietPlanner(mpa, menu.filter(function(menuItem) {
     return !includedInteractingItems.some(function(_ref12) {
-      var _ref13 = _slicedToArray29(_ref12, 1), interacting = _ref13[0];
+      var _ref13 = _slicedToArray30(_ref12, 1), interacting = _ref13[0];
       return interacting === menuItem;
     });
   })), _dietPlanner$planOrga = dietPlanner.planOrgansWithTrials(resolvedOrganCapacities.filter(function(_ref14) {
-    var _ref15 = _slicedToArray29(_ref14, 2), organ = _ref15[0], capacity = _ref15[1];
+    var _ref15 = _slicedToArray30(_ref14, 2), organ = _ref15[0], capacity = _ref15[1];
     return ["food", "booze"].includes(organ) && capacity >= 0;
-  }), includedInteractingItems, {}), _dietPlanner$planOrga2 = _slicedToArray29(_dietPlanner$planOrga, 2), planFoodBooze = _dietPlanner$planOrga2[1], spleenCapacity = resolvedOrganCapacities.find(function(_ref16) {
-    var _ref17 = _slicedToArray29(_ref16, 1), organ = _ref17[0];
+  }), includedInteractingItems, {}), _dietPlanner$planOrga2 = _slicedToArray30(_dietPlanner$planOrga, 2), planFoodBooze = _dietPlanner$planOrga2[1], spleenCapacity = resolvedOrganCapacities.find(function(_ref16) {
+    var _ref17 = _slicedToArray30(_ref16, 1), organ = _ref17[0];
     return organ === "spleen item";
   });
   if (spleenCapacity) {
     var additionalSpleen = sum(planFoodBooze, function(_ref18) {
-      var _ref19 = _slicedToArray29(_ref18, 2), items = _ref19[0], number = _ref19[1];
+      var _ref19 = _slicedToArray30(_ref18, 2), items = _ref19[0], number = _ref19[1];
       return items.some(function(menuItem) {
-        return $items(_templateObject5610 || (_templateObject5610 = _taggedTemplateLiteral88(["jar of fermented pickle juice, extra-greasy slider"]))).includes(menuItem.item);
+        return $items(_templateObject5610 || (_templateObject5610 = _taggedTemplateLiteral89(["jar of fermented pickle juice, extra-greasy slider"]))).includes(menuItem.item);
       }) ? 5 * number : 0;
-    }), _spleenCapacity = _slicedToArray29(spleenCapacity, 2), availableSpleen = _spleenCapacity[1], _dietPlanner$planOrga3 = dietPlanner.planOrgan("spleen item", availableSpleen + additionalSpleen), _dietPlanner$planOrga4 = _slicedToArray29(_dietPlanner$planOrga3, 2), planSpleen = _dietPlanner$planOrga4[1];
-    return [].concat(_toConsumableArray26(planFoodBooze), _toConsumableArray26(planSpleen));
+    }), _spleenCapacity = _slicedToArray30(spleenCapacity, 2), availableSpleen = _spleenCapacity[1], _dietPlanner$planOrga3 = dietPlanner.planOrgan("spleen item", availableSpleen + additionalSpleen), _dietPlanner$planOrga4 = _slicedToArray30(_dietPlanner$planOrga3, 2), planSpleen = _dietPlanner$planOrga4[1];
+    return [].concat(_toConsumableArray27(planFoodBooze), _toConsumableArray27(planSpleen));
   } else
     return planFoodBooze;
 }
@@ -18972,12 +19244,12 @@ var DietEntry = /* @__PURE__ */ function() {
           return 0;
         var items = this.menuItems.map(function(m) {
           return m.item;
-        }), targetItem = this.menuItems[this.menuItems.length - 1].item, fork = (0, import_kolmafia94.itemType)(targetItem) === "food" && items.includes($item(_templateObject5710 || (_templateObject5710 = _taggedTemplateLiteral88(["Ol' Scratch's salad fork"])))), mug = (0, import_kolmafia94.itemType)(targetItem) === "booze" && items.includes($item(_templateObject5810 || (_templateObject5810 = _taggedTemplateLiteral88(["Frosty's frosty mug"]))));
+        }), targetItem = this.menuItems[this.menuItems.length - 1].item, fork = (0, import_kolmafia95.itemType)(targetItem) === "food" && items.includes($item(_templateObject5710 || (_templateObject5710 = _taggedTemplateLiteral89(["Ol' Scratch's salad fork"])))), mug = (0, import_kolmafia95.itemType)(targetItem) === "booze" && items.includes($item(_templateObject5810 || (_templateObject5810 = _taggedTemplateLiteral89(["Frosty's frosty mug"]))));
         return this.quantity * _expectedAdventures(this.menuItems[this.menuItems.length - 1], {
           forkMug: fork || mug,
-          seasoning: items.includes($item(_templateObject594 || (_templateObject594 = _taggedTemplateLiteral88(["Special Seasoning"])))),
-          whetStone: items.includes($item(_templateObject604 || (_templateObject604 = _taggedTemplateLiteral88(["whet stone"])))),
-          aioli: items.includes($item(_templateObject6111 || (_templateObject6111 = _taggedTemplateLiteral88(["mini kiwi aioli"])))),
+          seasoning: items.includes($item(_templateObject594 || (_templateObject594 = _taggedTemplateLiteral89(["Special Seasoning"])))),
+          whetStone: items.includes($item(_templateObject604 || (_templateObject604 = _taggedTemplateLiteral89(["whet stone"])))),
+          aioli: items.includes($item(_templateObject6111 || (_templateObject6111 = _taggedTemplateLiteral89(["mini kiwi aioli"])))),
           mayoflex: items.includes(Mayo.flex),
           refinedPalate: diet.refinedPalate,
           garish: diet.garish,
@@ -19014,7 +19286,7 @@ var DietEntry = /* @__PURE__ */ function() {
     get: function() {
       return this.entries.some(function(dietEntry) {
         return dietEntry.menuItems.some(function(trialItem) {
-          return trialItem.item === $item(_templateObject6210 || (_templateObject6210 = _taggedTemplateLiteral88(["pocket wish"]))) && trialItem.effect === $effect(_templateObject6310 || (_templateObject6310 = _taggedTemplateLiteral88(["Refined Palate"]))) || trialItem.item === $item(_templateObject6410 || (_templateObject6410 = _taggedTemplateLiteral88(["toasted brie"])));
+          return trialItem.item === $item(_templateObject6210 || (_templateObject6210 = _taggedTemplateLiteral89(["pocket wish"]))) && trialItem.effect === $effect(_templateObject6310 || (_templateObject6310 = _taggedTemplateLiteral89(["Refined Palate"]))) || trialItem.item === $item(_templateObject6410 || (_templateObject6410 = _taggedTemplateLiteral89(["toasted brie"])));
         });
       });
     }
@@ -19023,24 +19295,24 @@ var DietEntry = /* @__PURE__ */ function() {
     get: function() {
       return this.entries.some(function(dietEntry) {
         return dietEntry.menuItems.some(function(trialItem) {
-          return trialItem.item === $item(_templateObject6510 || (_templateObject6510 = _taggedTemplateLiteral88(["pocket wish"]))) && trialItem.effect === $effect(_templateObject665 || (_templateObject665 = _taggedTemplateLiteral88(["Gar-ish"]))) || trialItem.item === $item(_templateObject674 || (_templateObject674 = _taggedTemplateLiteral88(["potion of the field gar"])));
+          return trialItem.item === $item(_templateObject6510 || (_templateObject6510 = _taggedTemplateLiteral89(["pocket wish"]))) && trialItem.effect === $effect(_templateObject665 || (_templateObject665 = _taggedTemplateLiteral89(["Gar-ish"]))) || trialItem.item === $item(_templateObject674 || (_templateObject674 = _taggedTemplateLiteral89(["potion of the field gar"])));
         });
       });
     }
   }, {
     key: "saucemaven",
     get: function() {
-      return have($skill(_templateObject684 || (_templateObject684 = _taggedTemplateLiteral88(["Saucemaven"]))));
+      return have($skill(_templateObject684 || (_templateObject684 = _taggedTemplateLiteral89(["Saucemaven"]))));
     }
   }, {
     key: "tuxedoShirt",
     get: function() {
-      return have($item(_templateObject694 || (_templateObject694 = _taggedTemplateLiteral88(["tuxedo shirt"])))) && (0, import_kolmafia94.canEquip)($item(_templateObject704 || (_templateObject704 = _taggedTemplateLiteral88(["tuxedo shirt"]))));
+      return have($item(_templateObject694 || (_templateObject694 = _taggedTemplateLiteral89(["tuxedo shirt"])))) && (0, import_kolmafia95.canEquip)($item(_templateObject704 || (_templateObject704 = _taggedTemplateLiteral89(["tuxedo shirt"]))));
     }
   }, {
     key: "pinkyRing",
     get: function() {
-      return have($item(_templateObject7110 || (_templateObject7110 = _taggedTemplateLiteral88(["mafia pinky ring"])))) && (0, import_kolmafia94.canEquip)($item(_templateObject7210 || (_templateObject7210 = _taggedTemplateLiteral88(["mafia pinky ring"]))));
+      return have($item(_templateObject7110 || (_templateObject7110 = _taggedTemplateLiteral89(["mafia pinky ring"])))) && (0, import_kolmafia95.canEquip)($item(_templateObject7210 || (_templateObject7210 = _taggedTemplateLiteral89(["mafia pinky ring"]))));
     }
   }, {
     key: "expectedAdventures",
@@ -19069,13 +19341,13 @@ var DietEntry = /* @__PURE__ */ function() {
   }, {
     key: "copy",
     value: function() {
-      return new Diet2(_toConsumableArray26(this.entries));
+      return new Diet2(_toConsumableArray27(this.entries));
     }
   }], [{
     key: "from",
     value: function(rawDiet) {
       var diet = rawDiet.map(function(item16) {
-        var _item = _slicedToArray29(item16, 2), menuItems = _item[0], quantity = _item[1];
+        var _item = _slicedToArray30(item16, 2), menuItems = _item[0], quantity = _item[1];
         return new DietEntry(menuItems, quantity);
       });
       return new Diet2(diet);
@@ -19095,15 +19367,15 @@ var DietEntry = /* @__PURE__ */ function() {
 
 // src/Dungeon.ts
 init_kolmafia_polyfill();
-var import_kolmafia95 = require("kolmafia");
-var _templateObject590, _templateObject2156, _templateObject3140;
-function _taggedTemplateLiteral89(e, t) {
+var import_kolmafia96 = require("kolmafia");
+var _templateObject591, _templateObject2157, _templateObject3140;
+function _taggedTemplateLiteral90(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
 function _createForOfIteratorHelper16(r, e) {
   var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray43(r)) || e && r && typeof r.length == "number") {
+    if (Array.isArray(r) || (t = _unsupportedIterableToArray44(r)) || e && r && typeof r.length == "number") {
       t && (r = t);
       var _n = 0, F = function() {
       };
@@ -19131,26 +19403,26 @@ function _createForOfIteratorHelper16(r, e) {
     }
   } };
 }
-function _toConsumableArray27(r) {
-  return _arrayWithoutHoles27(r) || _iterableToArray27(r) || _unsupportedIterableToArray43(r) || _nonIterableSpread27();
+function _toConsumableArray28(r) {
+  return _arrayWithoutHoles28(r) || _iterableToArray28(r) || _unsupportedIterableToArray44(r) || _nonIterableSpread28();
 }
-function _nonIterableSpread27() {
+function _nonIterableSpread28() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _unsupportedIterableToArray43(r, a) {
+function _unsupportedIterableToArray44(r, a) {
   if (r) {
-    if (typeof r == "string") return _arrayLikeToArray43(r, a);
+    if (typeof r == "string") return _arrayLikeToArray44(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray43(r, a) : void 0;
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray44(r, a) : void 0;
   }
 }
-function _iterableToArray27(r) {
+function _iterableToArray28(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles27(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray43(r);
+function _arrayWithoutHoles28(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray44(r);
 }
-function _arrayLikeToArray43(r, a) {
+function _arrayLikeToArray44(r, a) {
   (a == null || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -19191,7 +19463,7 @@ var Dungeon = /* @__PURE__ */ function() {
   return _createClass18(Dungeon2, [{
     key: "possibleLoot",
     get: function() {
-      return _toConsumableArray27(this.loot);
+      return _toConsumableArray28(this.loot);
     }
   }, {
     key: "name",
@@ -19207,12 +19479,12 @@ var Dungeon = /* @__PURE__ */ function() {
       });
       if (badLoot)
         throw new Error("".concat(badLoot, " is not a valid piece of dungeon loot"));
-      var pageText = (0, import_kolmafia95.visitUrl)("clan_basement.php");
+      var pageText = (0, import_kolmafia96.visitUrl)("clan_basement.php");
       if (!pageText.match(new RegExp(player.name, "i")))
-        throw new Error("".concat(player.name, " cannot be distributed loot from ").concat((0, import_kolmafia95.getClanName)()));
-      var itemname_s = (0, import_kolmafia95.xpath)(pageText, "//tr/td[2]/b/text()"), whichLoots = (0, import_kolmafia95.xpath)(pageText, '//form[@action="clan_basement.php"]//input[@type="hidden"][@name_="whichloot"]/@value');
+        throw new Error("".concat(player.name, " cannot be distributed loot from ").concat((0, import_kolmafia96.getClanName)()));
+      var itemname_s = (0, import_kolmafia96.xpath)(pageText, "//tr/td[2]/b/text()"), whichLoots = (0, import_kolmafia96.xpath)(pageText, '//form[@action="clan_basement.php"]//input[@type="hidden"][@name_="whichloot"]/@value');
       itemname_s.forEach(function(itemname_, index) {
-        lootList.includes((0, import_kolmafia95.toItem)(itemname_)) && ((0, import_kolmafia95.visitUrl)("clan_basement.php?whichloot=".concat(whichLoots[index], "&recipient=").concat(player.id)), distributeAllOfAGivenItem || lootList.splice(lootList.indexOf((0, import_kolmafia95.toItem)(itemname_))));
+        lootList.includes((0, import_kolmafia96.toItem)(itemname_)) && ((0, import_kolmafia96.visitUrl)("clan_basement.php?whichloot=".concat(whichLoots[index], "&recipient=").concat(player.id)), distributeAllOfAGivenItem || lootList.splice(lootList.indexOf((0, import_kolmafia96.toItem)(itemname_))));
       });
     }
     /**
@@ -19223,8 +19495,8 @@ var Dungeon = /* @__PURE__ */ function() {
   }, {
     key: "close",
     value: function() {
-      (0, import_kolmafia95.visitUrl)("clan_basement.php?action=".concat(this.closeAction, "&confirm=true"), !0);
-      var pageText = (0, import_kolmafia95.visitUrl)("clan_basement.php");
+      (0, import_kolmafia96.visitUrl)("clan_basement.php?action=".concat(this.closeAction, "&confirm=true"), !0);
+      var pageText = (0, import_kolmafia96.visitUrl)("clan_basement.php");
       return pageText.includes(this.closedImage);
     }
     /**
@@ -19236,7 +19508,7 @@ var Dungeon = /* @__PURE__ */ function() {
   }, {
     key: "open",
     value: function() {
-      var paymentPolicy = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "Difference", pageText = (0, import_kolmafia95.visitUrl)("clan_basement.php");
+      var paymentPolicy = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "Difference", pageText = (0, import_kolmafia96.visitUrl)("clan_basement.php");
       if (pageText.includes(this.openImage)) return !0;
       var clan = Clan.get();
       if (paymentPolicy === "All")
@@ -19248,7 +19520,7 @@ var Dungeon = /* @__PURE__ */ function() {
           clan.putMeatInCoffer(payDifference);
         }
       }
-      return (0, import_kolmafia95.visitUrl)("clan_basement.php?action=".concat(this.openAction), !0), (0, import_kolmafia95.visitUrl)("clan_basement.php").includes(this.openImage);
+      return (0, import_kolmafia96.visitUrl)("clan_basement.php?action=".concat(this.openAction), !0), (0, import_kolmafia96.visitUrl)("clan_basement.php").includes(this.openImage);
     }
     /**
      * @returns A counted map of all loot from this dungeon eligible for distribution
@@ -19256,7 +19528,7 @@ var Dungeon = /* @__PURE__ */ function() {
   }, {
     key: "findLoot",
     value: function() {
-      var result = /* @__PURE__ */ new Map(), pageText = (0, import_kolmafia95.visitUrl)("clan_basement.php"), _iterator = _createForOfIteratorHelper16(this.loot), _step;
+      var result = /* @__PURE__ */ new Map(), pageText = (0, import_kolmafia96.visitUrl)("clan_basement.php"), _iterator = _createForOfIteratorHelper16(this.loot), _step;
       try {
         for (_iterator.s(); !(_step = _iterator.n()).done; ) {
           var _pageText$match$lengt, _pageText$match, lootItem = _step.value;
@@ -19270,7 +19542,7 @@ var Dungeon = /* @__PURE__ */ function() {
       return result;
     }
   }]);
-}(), Dreadsylvania = new Dungeon("Dreadsylvania", $items(_templateObject590 || (_templateObject590 = _taggedTemplateLiteral89(["Great Wolf's headband, Great Wolf's right paw, Great Wolf's left paw, Great Wolf's lice, Great Wolf's rocket launcher, Great Wolf's beastly trousers, Drapes-You-Regally, Warms-Your-Tush, Covers-Your-Head, Protects-Your-Junk, Quiets-Your-Steps, Helps-You-Sleep, Mayor Ghost's khakis, Mayor Ghost's cloak, Mayor Ghost's toupee, Mayor Ghost's scissors, Mayor Ghost's sash, Mayor Ghost's gavel, zombie mariachi hat, zombie accordion, zombie mariachi pants, HOA regulation book, HOA zombie eyes, HOA citation pad, Unkillable Skeleton's skullcap, Unkillable Skeleton's shinguards, Unkillable Skeleton's breastplate, Unkillable Skeleton's shield, Unkillable Skeleton's sawsword, Unkillable Skeleton's restless leg, skull capacitor, Thunkula's drinking cap, Drunkula's silky pants, Drunkula's cape, Drunkula's ring of haze, Drunkula's wineglass, Drunkula's bell, bottle of Bloodweiser, bottle of Bloodweiser, bottle of Bloodweiser, bottle of Bloodweiser, electric Kool-Aid, electric Kool-Aid, electric Kool-Aid, electric Kool-Aid, ghost pepper, ghost pepper, ghost pepper, ghost pepper, Gets-You-Drunk, Gets-You-Drunk, Gets-You-Drunk, Gets-You-Drunk, wriggling severed nose, wriggling severed nose, wriggling severed nose, wriggling severed nose, Hunger\u2122 Sauce, Hunger\u2122 Sauce, Hunger\u2122 Sauce, Hunger\u2122 Sauce"]))), "translatemap", "foldmap", 1e6, "dvmap.gif", "foldmap.gif"), Hobopolis = new Dungeon("Hobopolis", $items(_templateObject2156 || (_templateObject2156 = _taggedTemplateLiteral89(["Ol' Scratch's ash can, Ol' Scratch's ol' britches, Ol' Scratch's stovepipe hat, Ol' Scratch's infernal pitchfork, Ol' Scratch's manacles, Ol' Scratch's stove door, Frosty's carrot, Frosty's nailbat, Frosty's old silk hat, Frosty's arm, Frosty's iceball, Frosty's snowball sack, Oscus's dumpster waders, Oscus's pelt, Wand of Oscus, Oscus's flypaper pants, Oscus's garbage can lid, Oscus's neverending soda, Zombo's grievous greaves, Zombo's shield, Zombo's skullcap, Zombo's empty eye, Zombo's shoulder blade, Zombo's skull ring, Chester's bag of candy, Chester's cutoffs, Chester's moustache, Chester's Aquarius medallion, Chester's muscle shirt, Chester's sunglasses, Hodgman's bow tie, Hodgman's porkpie hat, Hodgman's lobsterskin pants, Hodgman's almanac, Hodgman's lucky sock, Hodgman's metal detector, Hodgman's varcolac paw, Hodgman's harmonica, Hodgman's garbage sticker, Hodgman's cane, Hodgman's whackin' stick, Hodgman's disgusting technicolor overcoat, Hodgman's imaginary hamster"]))), "cleansewer", "floodsewer", 1e6, "opengrate.gif", "sewergrate.gif"), SlimeTube = new Dungeon("The Slime Tube", $items(_templateObject3140 || (_templateObject3140 = _taggedTemplateLiteral89(["slime-soaked brain, slime-soaked hypophysis, slime-soaked sweat gland, squirming Slime larva, caustic slime nodule, caustic slime nodule, hardened slime belt, hardened slime hat, hardened slime pants"]))), "cleanspot", "sealtube", 25e4, "slimehole.gif", "greasespot.gif");
+}(), Dreadsylvania = new Dungeon("Dreadsylvania", $items(_templateObject591 || (_templateObject591 = _taggedTemplateLiteral90(["Great Wolf's headband, Great Wolf's right paw, Great Wolf's left paw, Great Wolf's lice, Great Wolf's rocket launcher, Great Wolf's beastly trousers, Drapes-You-Regally, Warms-Your-Tush, Covers-Your-Head, Protects-Your-Junk, Quiets-Your-Steps, Helps-You-Sleep, Mayor Ghost's khakis, Mayor Ghost's cloak, Mayor Ghost's toupee, Mayor Ghost's scissors, Mayor Ghost's sash, Mayor Ghost's gavel, zombie mariachi hat, zombie accordion, zombie mariachi pants, HOA regulation book, HOA zombie eyes, HOA citation pad, Unkillable Skeleton's skullcap, Unkillable Skeleton's shinguards, Unkillable Skeleton's breastplate, Unkillable Skeleton's shield, Unkillable Skeleton's sawsword, Unkillable Skeleton's restless leg, skull capacitor, Thunkula's drinking cap, Drunkula's silky pants, Drunkula's cape, Drunkula's ring of haze, Drunkula's wineglass, Drunkula's bell, bottle of Bloodweiser, bottle of Bloodweiser, bottle of Bloodweiser, bottle of Bloodweiser, electric Kool-Aid, electric Kool-Aid, electric Kool-Aid, electric Kool-Aid, ghost pepper, ghost pepper, ghost pepper, ghost pepper, Gets-You-Drunk, Gets-You-Drunk, Gets-You-Drunk, Gets-You-Drunk, wriggling severed nose, wriggling severed nose, wriggling severed nose, wriggling severed nose, Hunger\u2122 Sauce, Hunger\u2122 Sauce, Hunger\u2122 Sauce, Hunger\u2122 Sauce"]))), "translatemap", "foldmap", 1e6, "dvmap.gif", "foldmap.gif"), Hobopolis = new Dungeon("Hobopolis", $items(_templateObject2157 || (_templateObject2157 = _taggedTemplateLiteral90(["Ol' Scratch's ash can, Ol' Scratch's ol' britches, Ol' Scratch's stovepipe hat, Ol' Scratch's infernal pitchfork, Ol' Scratch's manacles, Ol' Scratch's stove door, Frosty's carrot, Frosty's nailbat, Frosty's old silk hat, Frosty's arm, Frosty's iceball, Frosty's snowball sack, Oscus's dumpster waders, Oscus's pelt, Wand of Oscus, Oscus's flypaper pants, Oscus's garbage can lid, Oscus's neverending soda, Zombo's grievous greaves, Zombo's shield, Zombo's skullcap, Zombo's empty eye, Zombo's shoulder blade, Zombo's skull ring, Chester's bag of candy, Chester's cutoffs, Chester's moustache, Chester's Aquarius medallion, Chester's muscle shirt, Chester's sunglasses, Hodgman's bow tie, Hodgman's porkpie hat, Hodgman's lobsterskin pants, Hodgman's almanac, Hodgman's lucky sock, Hodgman's metal detector, Hodgman's varcolac paw, Hodgman's harmonica, Hodgman's garbage sticker, Hodgman's cane, Hodgman's whackin' stick, Hodgman's disgusting technicolor overcoat, Hodgman's imaginary hamster"]))), "cleansewer", "floodsewer", 1e6, "opengrate.gif", "sewergrate.gif"), SlimeTube = new Dungeon("The Slime Tube", $items(_templateObject3140 || (_templateObject3140 = _taggedTemplateLiteral90(["slime-soaked brain, slime-soaked hypophysis, slime-soaked sweat gland, squirming Slime larva, caustic slime nodule, caustic slime nodule, hardened slime belt, hardened slime hat, hardened slime pants"]))), "cleanspot", "sealtube", 25e4, "slimehole.gif", "greasespot.gif");
 
 // src/external/index.ts
 init_kolmafia_polyfill();
@@ -19283,10 +19555,10 @@ __export(PriceGun_exports, {
   }
 });
 init_kolmafia_polyfill();
-var import_kolmafia96 = require("kolmafia");
+var import_kolmafia97 = require("kolmafia");
 function fetchPricegunItem(item16) {
   try {
-    var text = (0, import_kolmafia96.visitUrl)("https://pricegun.loathers.net/api/".concat(item16.id));
+    var text = (0, import_kolmafia97.visitUrl)("https://pricegun.loathers.net/api/".concat(item16.id));
     return JSON.parse(text);
   } catch (_unused) {
     return null;
@@ -19346,39 +19618,39 @@ __export(mining_exports, {
   }
 });
 init_kolmafia_polyfill();
-var import_kolmafia97 = require("kolmafia");
-var _templateObject591, _templateObject2157, _templateObject3141, _templateObject4121, _templateObject595, _templateObject666, _templateObject760, _templateObject850;
-function _toConsumableArray28(r) {
-  return _arrayWithoutHoles28(r) || _iterableToArray28(r) || _unsupportedIterableToArray44(r) || _nonIterableSpread28();
+var import_kolmafia98 = require("kolmafia");
+var _templateObject595, _templateObject2158, _templateObject3141, _templateObject4121, _templateObject596, _templateObject666, _templateObject760, _templateObject850;
+function _toConsumableArray29(r) {
+  return _arrayWithoutHoles29(r) || _iterableToArray29(r) || _unsupportedIterableToArray45(r) || _nonIterableSpread29();
 }
-function _nonIterableSpread28() {
+function _nonIterableSpread29() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray28(r) {
+function _iterableToArray29(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles28(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray44(r);
+function _arrayWithoutHoles29(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray45(r);
 }
-function _slicedToArray30(r, e) {
-  return _arrayWithHoles30(r) || _iterableToArrayLimit30(r, e) || _unsupportedIterableToArray44(r, e) || _nonIterableRest30();
+function _slicedToArray31(r, e) {
+  return _arrayWithHoles31(r) || _iterableToArrayLimit31(r, e) || _unsupportedIterableToArray45(r, e) || _nonIterableRest31();
 }
-function _nonIterableRest30() {
+function _nonIterableRest31() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _unsupportedIterableToArray44(r, a) {
+function _unsupportedIterableToArray45(r, a) {
   if (r) {
-    if (typeof r == "string") return _arrayLikeToArray44(r, a);
+    if (typeof r == "string") return _arrayLikeToArray45(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray44(r, a) : void 0;
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray45(r, a) : void 0;
   }
 }
-function _arrayLikeToArray44(r, a) {
+function _arrayLikeToArray45(r, a) {
   (a == null || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _iterableToArrayLimit30(r, l) {
+function _iterableToArrayLimit31(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
     var e, n, i, u, a = [], f = !0, o = !1;
@@ -19399,10 +19671,10 @@ function _iterableToArrayLimit30(r, l) {
     return a;
   }
 }
-function _arrayWithHoles30(r) {
+function _arrayWithHoles31(r) {
   if (Array.isArray(r)) return r;
 }
-function _taggedTemplateLiteral90(e, t) {
+function _taggedTemplateLiteral91(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
 var Mine = /* @__PURE__ */ function(Mine2) {
@@ -19412,20 +19684,20 @@ var Mine = /* @__PURE__ */ function(Mine2) {
 };
 function hasObjectDetection() {
   var mine = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : Mine.ITZNOTYERZITZ;
-  return mine === Mine.CRIMBONIUM && have($effect(_templateObject591 || (_templateObject591 = _taggedTemplateLiteral90(["Crimbonar"])))) ? !0 : (0, import_kolmafia97.haveEffect)($effect(_templateObject2157 || (_templateObject2157 = _taggedTemplateLiteral90(["Object Detection"])))) !== 0 || (0, import_kolmafia97.isWearingOutfit)("Dwarvish War Uniform");
+  return mine === Mine.CRIMBONIUM && have($effect(_templateObject595 || (_templateObject595 = _taggedTemplateLiteral91(["Crimbonar"])))) ? !0 : (0, import_kolmafia98.haveEffect)($effect(_templateObject2158 || (_templateObject2158 = _taggedTemplateLiteral91(["Object Detection"])))) !== 0 || (0, import_kolmafia98.isWearingOutfit)("Dwarvish War Uniform");
 }
 function caveInCost(mine) {
   switch (mine) {
     case Mine.ITZNOTYERZITZ:
     case Mine.GUMMI:
     case Mine.CRIMBONIUM:
-      return (0, import_kolmafia97.myBuffedstat)($stat(_templateObject3141 || (_templateObject3141 = _taggedTemplateLiteral90(["muscle"])))) * 1.5;
+      return (0, import_kolmafia98.myBuffedstat)($stat(_templateObject3141 || (_templateObject3141 = _taggedTemplateLiteral91(["muscle"])))) * 1.5;
     case Mine.KNOB:
-      return (0, import_kolmafia97.myBuffedstat)($stat(_templateObject4121 || (_templateObject4121 = _taggedTemplateLiteral90(["muscle"])))) * 0.5;
+      return (0, import_kolmafia98.myBuffedstat)($stat(_templateObject4121 || (_templateObject4121 = _taggedTemplateLiteral91(["muscle"])))) * 0.5;
     case Mine.ANEMONE:
-      return (0, import_kolmafia97.myBuffedstat)($stat(_templateObject595 || (_templateObject595 = _taggedTemplateLiteral90(["muscle"])))) * 2.5;
+      return (0, import_kolmafia98.myBuffedstat)($stat(_templateObject596 || (_templateObject596 = _taggedTemplateLiteral91(["muscle"])))) * 2.5;
     case Mine.VOLCANO:
-      return damageTakenByElement(75, $element(_templateObject666 || (_templateObject666 = _taggedTemplateLiteral90(["hot"]))));
+      return damageTakenByElement(75, $element(_templateObject666 || (_templateObject666 = _taggedTemplateLiteral91(["hot"]))));
     default:
       return 0;
   }
@@ -19437,7 +19709,7 @@ var stateIndexToCoord = function(position) {
 }, getAccessibleSparklesForIndex = function(state, index) {
   var coords = stateIndexToCoord(index), col = coords[0] - 1, row = coords[1] - 1;
   return row >= 5 && state[index] === "*" ? [coords] : state[index] !== "o" ? [] : [[-1, 0], [1, 0], [0, -1], [0, 1]].map(function(_ref) {
-    var _ref2 = _slicedToArray30(_ref, 2), dy = _ref2[0], dx = _ref2[1], y = col + dy, x = row + dx;
+    var _ref2 = _slicedToArray31(_ref, 2), dy = _ref2[0], dx = _ref2[1], y = col + dy, x = row + dx;
     return x < 0 || x > 5 || y < 0 || y > 5 ? null : x * 6 + y;
   }).filter(function(i) {
     return i !== null;
@@ -19447,7 +19719,7 @@ var stateIndexToCoord = function(position) {
 };
 function getAccessibleSparkles(mine) {
   var state = get("mineState".concat(mine), "");
-  return _toConsumableArray28(Array(state.length).fill(0)).flatMap(function(v, position) {
+  return _toConsumableArray29(Array(state.length).fill(0)).flatMap(function(v, position) {
     return getAccessibleSparklesForIndex(state, position);
   });
 }
@@ -19457,14 +19729,14 @@ function minedSpots(mine) {
   }).length;
 }
 function findNewCavern(mine) {
-  return (0, import_kolmafia97.visitUrl)("mining.php?mine=".concat(mine, "&reset=1&pwd"), !0);
+  return (0, import_kolmafia98.visitUrl)("mining.php?mine=".concat(mine, "&reset=1&pwd"), !0);
 }
 function mineCoordinate(mine, _ref3) {
-  var _ref4 = _slicedToArray30(_ref3, 2), col = _ref4[0], row = _ref4[1], page = (0, import_kolmafia97.visitUrl)("mining.php?mine=".concat(mine, "&which=").concat(col + 8 * row, "&pwd"), !0);
+  var _ref4 = _slicedToArray31(_ref3, 2), col = _ref4[0], row = _ref4[1], page = (0, import_kolmafia98.visitUrl)("mining.php?mine=".concat(mine, "&which=").concat(col + 8 * row, "&pwd"), !0);
   return extractItems(page);
 }
 function visit2(mine) {
-  return (0, import_kolmafia97.visitUrl)("mining.php?mine=".concat(mine));
+  return (0, import_kolmafia98.visitUrl)("mining.php?mine=".concat(mine));
 }
 function getState(mine) {
   return get("mineState".concat(mine), "");
@@ -19473,24 +19745,24 @@ function getAsMatrix(mine) {
   return chunk(getState(mine).split(""), 6);
 }
 function countFreeMines() {
-  return (have($skill(_templateObject760 || (_templateObject760 = _taggedTemplateLiteral90(["Unaccompanied Miner"])))) ? 5 - get("_unaccompaniedMinerUsed") : 0) + (0, import_kolmafia97.haveEffect)($effect(_templateObject850 || (_templateObject850 = _taggedTemplateLiteral90(["Loded"]))));
+  return (have($skill(_templateObject760 || (_templateObject760 = _taggedTemplateLiteral91(["Unaccompanied Miner"])))) ? 5 - get("_unaccompaniedMinerUsed") : 0) + (0, import_kolmafia98.haveEffect)($effect(_templateObject850 || (_templateObject850 = _taggedTemplateLiteral91(["Loded"]))));
 }
 
 // src/mood.ts
 init_kolmafia_polyfill();
-var import_kolmafia98 = require("kolmafia");
-var _templateObject596, _templateObject2158, _templateObject3142, _templateObject4122, _templateObject597, _templateObject667, _templateObject761, _templateObject851, _templateObject940, _templateObject1036, _templateObject1132, _templateObject1230, _templateObject1328, _templateObject1427, _templateObject1524, _templateObject1624, _templateObject1723, _templateObject1823, _templateObject1922, _templateObject2021, _templateObject2159, _templateObject2222, _templateObject2321, _templateObject2420, _templateObject2519, _templateObject2618, _templateObject2718, _templateObject2816, _OscusSoda, _templateObject2916, _templateObject3015, _MagicalSausages, _templateObject3143, _templateObject3216, _templateObject3315, _templateObject3414, _templateObject3513, _BatWingsRest, _templateObject3612, _templateObject3712, _templateObject3812, _templateObject3912, _templateObject4012, _templateObject4123, _templateObject4214, _templateObject4313, _templateObject4412, _templateObject4511, _templateObject4611, _templateObject4711;
-function _toConsumableArray29(r) {
-  return _arrayWithoutHoles29(r) || _iterableToArray29(r) || _unsupportedIterableToArray45(r) || _nonIterableSpread29();
+var import_kolmafia99 = require("kolmafia");
+var _templateObject597, _templateObject2159, _templateObject3142, _templateObject4122, _templateObject598, _templateObject667, _templateObject761, _templateObject851, _templateObject940, _templateObject1036, _templateObject1132, _templateObject1230, _templateObject1328, _templateObject1427, _templateObject1524, _templateObject1624, _templateObject1723, _templateObject1823, _templateObject1922, _templateObject2021, _templateObject2160, _templateObject2222, _templateObject2321, _templateObject2420, _templateObject2519, _templateObject2618, _templateObject2718, _templateObject2816, _OscusSoda, _templateObject2916, _templateObject3015, _MagicalSausages, _templateObject3143, _templateObject3216, _templateObject3315, _templateObject3414, _templateObject3513, _BatWingsRest, _templateObject3612, _templateObject3712, _templateObject3812, _templateObject3912, _templateObject4012, _templateObject4123, _templateObject4214, _templateObject4313, _templateObject4412, _templateObject4511, _templateObject4611, _templateObject4711;
+function _toConsumableArray30(r) {
+  return _arrayWithoutHoles30(r) || _iterableToArray30(r) || _unsupportedIterableToArray46(r) || _nonIterableSpread30();
 }
-function _nonIterableSpread29() {
+function _nonIterableSpread30() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray29(r) {
+function _iterableToArray30(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles29(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray45(r);
+function _arrayWithoutHoles30(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray46(r);
 }
 function ownKeys12(e, r) {
   var t = Object.keys(e);
@@ -19516,7 +19788,7 @@ function _objectSpread12(e) {
 function _createForOfIteratorHelper17(r, e) {
   var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray45(r)) || e && r && typeof r.length == "number") {
+    if (Array.isArray(r) || (t = _unsupportedIterableToArray46(r)) || e && r && typeof r.length == "number") {
       t && (r = t);
       var _n = 0, F = function() {
       };
@@ -19544,14 +19816,14 @@ function _createForOfIteratorHelper17(r, e) {
     }
   } };
 }
-function _unsupportedIterableToArray45(r, a) {
+function _unsupportedIterableToArray46(r, a) {
   if (r) {
-    if (typeof r == "string") return _arrayLikeToArray45(r, a);
+    if (typeof r == "string") return _arrayLikeToArray46(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray45(r, a) : void 0;
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray46(r, a) : void 0;
   }
 }
-function _arrayLikeToArray45(r, a) {
+function _arrayLikeToArray46(r, a) {
   (a == null || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -19621,10 +19893,10 @@ function _toPrimitive27(t, r) {
   }
   return (r === "string" ? String : Number)(t);
 }
-function _taggedTemplateLiteral91(e, t) {
+function _taggedTemplateLiteral92(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-var aprilShieldEffects = /* @__PURE__ */ new Map([[$skill(_templateObject596 || (_templateObject596 = _taggedTemplateLiteral91(["Empathy of the Newt"]))), $effect(_templateObject2158 || (_templateObject2158 = _taggedTemplateLiteral91(["Thoughtful Empathy"])))], [$skill(_templateObject3142 || (_templateObject3142 = _taggedTemplateLiteral91(["Sauce Contemplation"]))), $effect(_templateObject4122 || (_templateObject4122 = _taggedTemplateLiteral91(["Lubricating Sauce"])))], [$skill(_templateObject597 || (_templateObject597 = _taggedTemplateLiteral91(["Manicotti Meditation"]))), $effect(_templateObject667 || (_templateObject667 = _taggedTemplateLiteral91(["Tubes of Universal Meat"])))], [$skill(_templateObject761 || (_templateObject761 = _taggedTemplateLiteral91(["Seal Clubbing Frenzy"]))), $effect(_templateObject851 || (_templateObject851 = _taggedTemplateLiteral91(["Slippery as a Seal"])))], [$skill(_templateObject940 || (_templateObject940 = _taggedTemplateLiteral91(["Patience of the Tortoise"]))), $effect(_templateObject1036 || (_templateObject1036 = _taggedTemplateLiteral91(["Strength of the Tortoise"])))], [$skill(_templateObject1132 || (_templateObject1132 = _taggedTemplateLiteral91(["Disco Aerobics"]))), $effect(_templateObject1230 || (_templateObject1230 = _taggedTemplateLiteral91(["Disco over Matter"])))], [$skill(_templateObject1328 || (_templateObject1328 = _taggedTemplateLiteral91(["Moxie of the Mariachi"]))), $effect(_templateObject1427 || (_templateObject1427 = _taggedTemplateLiteral91(["Mariachi Moisture"])))]]), pastaWandEffects = /* @__PURE__ */ new Map([[$skill(_templateObject1524 || (_templateObject1524 = _taggedTemplateLiteral91(["Bind Vampieroghi"]))), $effect(_templateObject1624 || (_templateObject1624 = _taggedTemplateLiteral91(["Legendary Bloody Potato Bits"])))], [$skill(_templateObject1723 || (_templateObject1723 = _taggedTemplateLiteral91(["Bind Vermincelli"]))), $effect(_templateObject1823 || (_templateObject1823 = _taggedTemplateLiteral91(["Legendary Slinking Noodle Glob"])))], [$skill(_templateObject1922 || (_templateObject1922 = _taggedTemplateLiteral91(["Bind Angel Hair Wisp"]))), $effect(_templateObject2021 || (_templateObject2021 = _taggedTemplateLiteral91(["Legendary Whispering Strands"])))], [$skill(_templateObject2159 || (_templateObject2159 = _taggedTemplateLiteral91(["Bind Undead Elbow Macaroni"]))), $effect(_templateObject2222 || (_templateObject2222 = _taggedTemplateLiteral91(["Legendary Macaroni Coating"])))], [$skill(_templateObject2321 || (_templateObject2321 = _taggedTemplateLiteral91(["Bind Penne Dreadful"]))), $effect(_templateObject2420 || (_templateObject2420 = _taggedTemplateLiteral91(["Legendary Penne Fedora"])))], [$skill(_templateObject2519 || (_templateObject2519 = _taggedTemplateLiteral91(["Bind Lasagmbie"]))), $effect(_templateObject2618 || (_templateObject2618 = _taggedTemplateLiteral91(["Legendary Pasta Eyeball"])))], [$skill(_templateObject2718 || (_templateObject2718 = _taggedTemplateLiteral91(["Bind Spice Ghost"]))), $effect(_templateObject2816 || (_templateObject2816 = _taggedTemplateLiteral91(["Legendary Spice Haze"])))]]), MpSource = /* @__PURE__ */ function() {
+var aprilShieldEffects = /* @__PURE__ */ new Map([[$skill(_templateObject597 || (_templateObject597 = _taggedTemplateLiteral92(["Empathy of the Newt"]))), $effect(_templateObject2159 || (_templateObject2159 = _taggedTemplateLiteral92(["Thoughtful Empathy"])))], [$skill(_templateObject3142 || (_templateObject3142 = _taggedTemplateLiteral92(["Sauce Contemplation"]))), $effect(_templateObject4122 || (_templateObject4122 = _taggedTemplateLiteral92(["Lubricating Sauce"])))], [$skill(_templateObject598 || (_templateObject598 = _taggedTemplateLiteral92(["Manicotti Meditation"]))), $effect(_templateObject667 || (_templateObject667 = _taggedTemplateLiteral92(["Tubes of Universal Meat"])))], [$skill(_templateObject761 || (_templateObject761 = _taggedTemplateLiteral92(["Seal Clubbing Frenzy"]))), $effect(_templateObject851 || (_templateObject851 = _taggedTemplateLiteral92(["Slippery as a Seal"])))], [$skill(_templateObject940 || (_templateObject940 = _taggedTemplateLiteral92(["Patience of the Tortoise"]))), $effect(_templateObject1036 || (_templateObject1036 = _taggedTemplateLiteral92(["Strength of the Tortoise"])))], [$skill(_templateObject1132 || (_templateObject1132 = _taggedTemplateLiteral92(["Disco Aerobics"]))), $effect(_templateObject1230 || (_templateObject1230 = _taggedTemplateLiteral92(["Disco over Matter"])))], [$skill(_templateObject1328 || (_templateObject1328 = _taggedTemplateLiteral92(["Moxie of the Mariachi"]))), $effect(_templateObject1427 || (_templateObject1427 = _taggedTemplateLiteral92(["Mariachi Moisture"])))]]), pastaWandEffects = /* @__PURE__ */ new Map([[$skill(_templateObject1524 || (_templateObject1524 = _taggedTemplateLiteral92(["Bind Vampieroghi"]))), $effect(_templateObject1624 || (_templateObject1624 = _taggedTemplateLiteral92(["Legendary Bloody Potato Bits"])))], [$skill(_templateObject1723 || (_templateObject1723 = _taggedTemplateLiteral92(["Bind Vermincelli"]))), $effect(_templateObject1823 || (_templateObject1823 = _taggedTemplateLiteral92(["Legendary Slinking Noodle Glob"])))], [$skill(_templateObject1922 || (_templateObject1922 = _taggedTemplateLiteral92(["Bind Angel Hair Wisp"]))), $effect(_templateObject2021 || (_templateObject2021 = _taggedTemplateLiteral92(["Legendary Whispering Strands"])))], [$skill(_templateObject2160 || (_templateObject2160 = _taggedTemplateLiteral92(["Bind Undead Elbow Macaroni"]))), $effect(_templateObject2222 || (_templateObject2222 = _taggedTemplateLiteral92(["Legendary Macaroni Coating"])))], [$skill(_templateObject2321 || (_templateObject2321 = _taggedTemplateLiteral92(["Bind Penne Dreadful"]))), $effect(_templateObject2420 || (_templateObject2420 = _taggedTemplateLiteral92(["Legendary Penne Fedora"])))], [$skill(_templateObject2519 || (_templateObject2519 = _taggedTemplateLiteral92(["Bind Lasagmbie"]))), $effect(_templateObject2618 || (_templateObject2618 = _taggedTemplateLiteral92(["Legendary Pasta Eyeball"])))], [$skill(_templateObject2718 || (_templateObject2718 = _taggedTemplateLiteral92(["Bind Spice Ghost"]))), $effect(_templateObject2816 || (_templateObject2816 = _taggedTemplateLiteral92(["Legendary Spice Haze"])))]]), MpSource = /* @__PURE__ */ function() {
   function MpSource2() {
     _classCallCheck19(this, MpSource2);
   }
@@ -19646,7 +19918,7 @@ var aprilShieldEffects = /* @__PURE__ */ new Map([[$skill(_templateObject596 || 
   return _inherits5(OscusSoda2, _MpSource), _createClass19(OscusSoda2, [{
     key: "available",
     value: function() {
-      return have($item(_templateObject2916 || (_templateObject2916 = _taggedTemplateLiteral91(["Oscus's neverending soda"]))));
+      return have($item(_templateObject2916 || (_templateObject2916 = _taggedTemplateLiteral92(["Oscus's neverending soda"]))));
     }
   }, {
     key: "usesRemaining",
@@ -19666,7 +19938,7 @@ var aprilShieldEffects = /* @__PURE__ */ new Map([[$skill(_templateObject596 || 
   }, {
     key: "execute",
     value: function() {
-      (0, import_kolmafia98.use)($item(_templateObject3015 || (_templateObject3015 = _taggedTemplateLiteral91(["Oscus's neverending soda"]))));
+      (0, import_kolmafia99.use)($item(_templateObject3015 || (_templateObject3015 = _taggedTemplateLiteral92(["Oscus's neverending soda"]))));
     }
   }]);
 }(MpSource);
@@ -19679,26 +19951,26 @@ var MagicalSausages = /* @__PURE__ */ function(_MpSource2) {
   return _inherits5(MagicalSausages2, _MpSource2), _createClass19(MagicalSausages2, [{
     key: "available",
     value: function() {
-      return have($item(_templateObject3143 || (_templateObject3143 = _taggedTemplateLiteral91(["Kramco Sausage-o-Matic\u2122"]))));
+      return have($item(_templateObject3143 || (_templateObject3143 = _taggedTemplateLiteral92(["Kramco Sausage-o-Matic\u2122"]))));
     }
   }, {
     key: "usesRemaining",
     value: function() {
-      var maxSausages = (0, import_kolmafia98.availableAmount)($item(_templateObject3216 || (_templateObject3216 = _taggedTemplateLiteral91(["magical sausage"])))) + (0, import_kolmafia98.availableAmount)($item(_templateObject3315 || (_templateObject3315 = _taggedTemplateLiteral91(["magical sausage casing"]))));
+      var maxSausages = (0, import_kolmafia99.availableAmount)($item(_templateObject3216 || (_templateObject3216 = _taggedTemplateLiteral92(["magical sausage"])))) + (0, import_kolmafia99.availableAmount)($item(_templateObject3315 || (_templateObject3315 = _taggedTemplateLiteral92(["magical sausage casing"]))));
       return this.available() ? clamp(23 - get("_sausagesEaten"), 0, maxSausages) : 0;
     }
   }, {
     key: "availableMpMin",
     value: function() {
-      return this.available() ? Math.min((0, import_kolmafia98.myMaxmp)(), 999) * this.usesRemaining() : 0;
+      return this.available() ? Math.min((0, import_kolmafia99.myMaxmp)(), 999) * this.usesRemaining() : 0;
     }
   }, {
     key: "execute",
     value: function() {
-      var mpSpaceAvailable = (0, import_kolmafia98.myMaxmp)() - (0, import_kolmafia98.myMp)();
+      var mpSpaceAvailable = (0, import_kolmafia99.myMaxmp)() - (0, import_kolmafia99.myMp)();
       if (!(mpSpaceAvailable < 700)) {
-        var maxSausages = Math.min(this.usesRemaining(), Math.floor(((0, import_kolmafia98.myMaxmp)() - (0, import_kolmafia98.myMp)()) / Math.min((0, import_kolmafia98.myMaxmp)() - (0, import_kolmafia98.myMp)(), 999)));
-        (0, import_kolmafia98.retrieveItem)(maxSausages, $item(_templateObject3414 || (_templateObject3414 = _taggedTemplateLiteral91(["magical sausage"])))), (0, import_kolmafia98.eat)(maxSausages, $item(_templateObject3513 || (_templateObject3513 = _taggedTemplateLiteral91(["magical sausage"]))));
+        var maxSausages = Math.min(this.usesRemaining(), Math.floor(((0, import_kolmafia99.myMaxmp)() - (0, import_kolmafia99.myMp)()) / Math.min((0, import_kolmafia99.myMaxmp)() - (0, import_kolmafia99.myMp)(), 999)));
+        (0, import_kolmafia99.retrieveItem)(maxSausages, $item(_templateObject3414 || (_templateObject3414 = _taggedTemplateLiteral92(["magical sausage"])))), (0, import_kolmafia99.eat)(maxSausages, $item(_templateObject3513 || (_templateObject3513 = _taggedTemplateLiteral92(["magical sausage"]))));
       }
     }
   }]);
@@ -19712,7 +19984,7 @@ var BatWingsRest = /* @__PURE__ */ function(_MpSource3) {
   return _inherits5(BatWingsRest2, _MpSource3), _createClass19(BatWingsRest2, [{
     key: "available",
     value: function() {
-      return have($item(_templateObject3612 || (_templateObject3612 = _taggedTemplateLiteral91(["bat wings"]))));
+      return have($item(_templateObject3612 || (_templateObject3612 = _taggedTemplateLiteral92(["bat wings"]))));
     }
   }, {
     key: "usesRemaining",
@@ -19722,16 +19994,16 @@ var BatWingsRest = /* @__PURE__ */ function(_MpSource3) {
   }, {
     key: "availableMpMin",
     value: function() {
-      return this.available() ? Math.min((0, import_kolmafia98.myMaxmp)(), 1e3) * this.usesRemaining() : 0;
+      return this.available() ? Math.min((0, import_kolmafia99.myMaxmp)(), 1e3) * this.usesRemaining() : 0;
     }
   }, {
     key: "execute",
     value: function() {
-      var mpSpaceAvailable = (0, import_kolmafia98.myMaxmp)() - (0, import_kolmafia98.myMp)();
+      var mpSpaceAvailable = (0, import_kolmafia99.myMaxmp)() - (0, import_kolmafia99.myMp)();
       if (!(mpSpaceAvailable < 700)) {
-        var maxUses = Math.min(this.usesRemaining(), Math.floor(((0, import_kolmafia98.myMaxmp)() - (0, import_kolmafia98.myMp)()) / Math.min((0, import_kolmafia98.myMaxmp)() - (0, import_kolmafia98.myMp)(), 1e3)));
+        var maxUses = Math.min(this.usesRemaining(), Math.floor(((0, import_kolmafia99.myMaxmp)() - (0, import_kolmafia99.myMp)()) / Math.min((0, import_kolmafia99.myMaxmp)() - (0, import_kolmafia99.myMp)(), 1e3)));
         withOutfitCheckpoint(function() {
-          (0, import_kolmafia98.equip)($item(_templateObject3712 || (_templateObject3712 = _taggedTemplateLiteral91(["bat wings"])))), (0, import_kolmafia98.useSkill)(maxUses, $skill(_templateObject3812 || (_templateObject3812 = _taggedTemplateLiteral91(["Rest upside down"]))));
+          (0, import_kolmafia99.equip)($item(_templateObject3712 || (_templateObject3712 = _taggedTemplateLiteral92(["bat wings"])))), (0, import_kolmafia99.useSkill)(maxUses, $skill(_templateObject3812 || (_templateObject3812 = _taggedTemplateLiteral92(["Rest upside down"]))));
         });
       }
     }
@@ -19760,28 +20032,28 @@ var MoodElement = /* @__PURE__ */ function() {
     if (_classCallCheck19(this, SkillMoodElement2), _this = _callSuper4(this, SkillMoodElement2), _defineProperty25(_this, "skill", void 0), _defineProperty25(_this, "effect", void 0), _defineProperty25(_this, "options", void 0), _this.skill = skill, options.requireAprilShield) {
       var _aprilShieldEffects$g;
       _this.effect = (_aprilShieldEffects$g = aprilShieldEffects.get(skill)) !== null && _aprilShieldEffects$g !== void 0 ? _aprilShieldEffects$g : $effect.none;
-    } else if (have($item(_templateObject3912 || (_templateObject3912 = _taggedTemplateLiteral91(["legendary pasta wand"]))))) {
+    } else if (have($item(_templateObject3912 || (_templateObject3912 = _taggedTemplateLiteral92(["legendary pasta wand"]))))) {
       var legendaryPastaEffect = pastaWandEffects.get(skill);
-      _this.effect = legendaryPastaEffect != null ? legendaryPastaEffect : (0, import_kolmafia98.toEffect)(skill);
+      _this.effect = legendaryPastaEffect != null ? legendaryPastaEffect : (0, import_kolmafia99.toEffect)(skill);
     } else
-      _this.effect = (0, import_kolmafia98.toEffect)(skill);
+      _this.effect = (0, import_kolmafia99.toEffect)(skill);
     return _this.options = options, _this;
   }
   return _inherits5(SkillMoodElement2, _MoodElement), _createClass19(SkillMoodElement2, [{
     key: "aprilShieldRestricted",
     get: function() {
-      return !this.options.requireAprilShield && this.skill === $skill(_templateObject4012 || (_templateObject4012 = _taggedTemplateLiteral91(["Empathy of the Newt"])));
+      return !this.options.requireAprilShield && this.skill === $skill(_templateObject4012 || (_templateObject4012 = _taggedTemplateLiteral92(["Empathy of the Newt"])));
     }
   }, {
     key: "mpCostPerTurn",
     value: function() {
-      var turns2 = (0, import_kolmafia98.turnsPerCast)(this.skill);
-      return turns2 > 0 ? (0, import_kolmafia98.mpCost)(this.skill) / turns2 : 0;
+      var turns2 = (0, import_kolmafia99.turnsPerCast)(this.skill);
+      return turns2 > 0 ? (0, import_kolmafia99.mpCost)(this.skill) / turns2 : 0;
     }
   }, {
     key: "turnIncrement",
     value: function() {
-      return (0, import_kolmafia98.turnsPerCast)(this.skill);
+      return (0, import_kolmafia99.turnsPerCast)(this.skill);
     }
   }, {
     key: "execute",
@@ -19789,11 +20061,11 @@ var MoodElement = /* @__PURE__ */ function() {
       var _this = this;
       var _this2 = this;
       if (this.effect === $effect.none) return !1;
-      var initialTurns = (0, import_kolmafia98.haveEffect)(this.effect), shieldSlot = import_kolmafia98.Slot.all().find(function(slot) {
-        return (0, import_kolmafia98.equippedItem)(slot) === $item(_templateObject4123 || (_templateObject4123 = _taggedTemplateLiteral91(["April Shower Thoughts shield"])));
-      }), initialWeapon = (0, import_kolmafia98.equippedItem)($slot(_templateObject4214 || (_templateObject4214 = _taggedTemplateLiteral91(["weapon"]))));
-      return initialTurns >= ensureTurns ? !0 : (0, import_kolmafia98.haveSkill)(this.skill) ? withOutfitCheckpoint(function() {
-        if (_this.aprilShieldRestricted && shieldSlot && unequip($item(_templateObject4313 || (_templateObject4313 = _taggedTemplateLiteral91(["April Shower Thoughts shield"])))), mood.options.songSlots && isSong(_this.skill) && !have(_this.effect)) {
+      var initialTurns = (0, import_kolmafia99.haveEffect)(this.effect), shieldSlot = import_kolmafia99.Slot.all().find(function(slot) {
+        return (0, import_kolmafia99.equippedItem)(slot) === $item(_templateObject4123 || (_templateObject4123 = _taggedTemplateLiteral92(["April Shower Thoughts shield"])));
+      }), initialWeapon = (0, import_kolmafia99.equippedItem)($slot(_templateObject4214 || (_templateObject4214 = _taggedTemplateLiteral92(["weapon"]))));
+      return initialTurns >= ensureTurns ? !0 : (0, import_kolmafia99.haveSkill)(this.skill) ? withOutfitCheckpoint(function() {
+        if (_this.aprilShieldRestricted && shieldSlot && unequip($item(_templateObject4313 || (_templateObject4313 = _taggedTemplateLiteral92(["April Shower Thoughts shield"])))), mood.options.songSlots && isSong(_this.skill) && !have(_this.effect)) {
           var activeSongs = getActiveSongs(), _iterator = _createForOfIteratorHelper17(activeSongs), _step;
           try {
             var _loop = function() {
@@ -19801,7 +20073,7 @@ var MoodElement = /* @__PURE__ */ function() {
                 return slot2.includes(song2);
               });
               if (!slot || slot.includes(_this2.effect))
-                return (0, import_kolmafia98.cliExecute)("shrug ".concat(song2)), 1;
+                return (0, import_kolmafia99.cliExecute)("shrug ".concat(song2)), 1;
             };
             for (_iterator.s(); !(_step = _iterator.n()).done && !_loop(); )
               ;
@@ -19811,23 +20083,23 @@ var MoodElement = /* @__PURE__ */ function() {
             _iterator.f();
           }
         }
-        for (var oldRemainingCasts = -1, remainingCasts = Math.ceil((ensureTurns - (0, import_kolmafia98.haveEffect)(_this.effect)) / (0, import_kolmafia98.turnsPerCast)(_this.skill)); remainingCasts > 0 && oldRemainingCasts !== remainingCasts; ) {
-          if (_this.options.requireAprilShield && !shieldSlot && ((0, import_kolmafia98.weaponHands)(initialWeapon) > 1 && unequip(initialWeapon), !(0, import_kolmafia98.equip)($item(_templateObject4412 || (_templateObject4412 = _taggedTemplateLiteral91(["April Shower Thoughts shield"]))))))
+        for (var oldRemainingCasts = -1, remainingCasts = Math.ceil((ensureTurns - (0, import_kolmafia99.haveEffect)(_this.effect)) / (0, import_kolmafia99.turnsPerCast)(_this.skill)); remainingCasts > 0 && oldRemainingCasts !== remainingCasts; ) {
+          if (_this.options.requireAprilShield && !shieldSlot && ((0, import_kolmafia99.weaponHands)(initialWeapon) > 1 && unequip(initialWeapon), !(0, import_kolmafia99.equip)($item(_templateObject4412 || (_templateObject4412 = _taggedTemplateLiteral92(["April Shower Thoughts shield"]))))))
             return !1;
           var maxCasts = 0;
-          if ((0, import_kolmafia98.hpCost)(_this.skill) > 0)
-            maxCasts = Math.max(0, Math.floor(((0, import_kolmafia98.myHp)() - 1) / (0, import_kolmafia98.hpCost)(_this.skill)));
+          if ((0, import_kolmafia99.hpCost)(_this.skill) > 0)
+            maxCasts = Math.max(0, Math.floor(((0, import_kolmafia99.myHp)() - 1) / (0, import_kolmafia99.hpCost)(_this.skill)));
           else {
-            var cost = (0, import_kolmafia98.mpCost)(_this.skill);
-            if (maxCasts = Math.floor(Math.min(mood.availableMp(), (0, import_kolmafia98.myMp)()) / cost), maxCasts < remainingCasts) {
-              var bestMp = Math.min(remainingCasts * cost, (0, import_kolmafia98.myMaxmp)());
-              mood.moreMp(bestMp), maxCasts = Math.floor(Math.min(mood.availableMp(), (0, import_kolmafia98.myMp)()) / cost);
+            var cost = (0, import_kolmafia99.mpCost)(_this.skill);
+            if (maxCasts = Math.floor(Math.min(mood.availableMp(), (0, import_kolmafia99.myMp)()) / cost), maxCasts < remainingCasts) {
+              var bestMp = Math.min(remainingCasts * cost, (0, import_kolmafia99.myMaxmp)());
+              mood.moreMp(bestMp), maxCasts = Math.floor(Math.min(mood.availableMp(), (0, import_kolmafia99.myMp)()) / cost);
             }
           }
           var casts = clamp(remainingCasts, 0, Math.min(100, maxCasts));
-          (0, import_kolmafia98.useSkill)(casts, _this.skill), oldRemainingCasts = remainingCasts, remainingCasts = Math.ceil((ensureTurns - (0, import_kolmafia98.haveEffect)(_this.effect)) / (0, import_kolmafia98.turnsPerCast)(_this.skill));
+          (0, import_kolmafia99.useSkill)(casts, _this.skill), oldRemainingCasts = remainingCasts, remainingCasts = Math.ceil((ensureTurns - (0, import_kolmafia99.haveEffect)(_this.effect)) / (0, import_kolmafia99.turnsPerCast)(_this.skill));
         }
-        return (0, import_kolmafia98.haveEffect)(_this.effect) >= ensureTurns;
+        return (0, import_kolmafia99.haveEffect)(_this.effect) >= ensureTurns;
       }) : !1;
     }
   }]);
@@ -19839,21 +20111,21 @@ var MoodElement = /* @__PURE__ */ function() {
   return _inherits5(PotionMoodElement2, _MoodElement2), _createClass19(PotionMoodElement2, [{
     key: "execute",
     value: function(mood, ensureTurns) {
-      var effect2 = (0, import_kolmafia98.effectModifier)(this.potion, "Effect"), effectTurns = (0, import_kolmafia98.haveEffect)(effect2), turnsPerUse = (0, import_kolmafia98.numericModifier)(this.potion, "Effect Duration");
-      if ((0, import_kolmafia98.mallPrice)(this.potion) > this.maxPricePerTurn * turnsPerUse)
+      var effect2 = (0, import_kolmafia99.effectModifier)(this.potion, "Effect"), effectTurns = (0, import_kolmafia99.haveEffect)(effect2), turnsPerUse = (0, import_kolmafia99.numericModifier)(this.potion, "Effect Duration");
+      if ((0, import_kolmafia99.mallPrice)(this.potion) > this.maxPricePerTurn * turnsPerUse)
         return !1;
       if (effectTurns < ensureTurns) {
-        var uses = Math.floor((ensureTurns - effectTurns) / turnsPerUse), quantityToBuy = clamp(uses - (0, import_kolmafia98.availableAmount)(this.potion), 0, 100);
-        (0, import_kolmafia98.buy)(quantityToBuy, this.potion, Math.floor(this.maxPricePerTurn * turnsPerUse));
-        var quantityToUse = clamp(uses, 0, (0, import_kolmafia98.availableAmount)(this.potion));
-        (0, import_kolmafia98.use)(quantityToUse, this.potion);
+        var uses = Math.floor((ensureTurns - effectTurns) / turnsPerUse), quantityToBuy = clamp(uses - (0, import_kolmafia99.availableAmount)(this.potion), 0, 100);
+        (0, import_kolmafia99.buy)(quantityToBuy, this.potion, Math.floor(this.maxPricePerTurn * turnsPerUse));
+        var quantityToUse = clamp(uses, 0, (0, import_kolmafia99.availableAmount)(this.potion));
+        (0, import_kolmafia99.use)(quantityToUse, this.potion);
       }
-      var remainingDifference = ensureTurns - (0, import_kolmafia98.haveEffect)(effect2);
+      var remainingDifference = ensureTurns - (0, import_kolmafia99.haveEffect)(effect2);
       if (remainingDifference > 0) {
         var maxPrice = Math.floor(this.maxPricePerTurn * remainingDifference);
-        (0, import_kolmafia98.mallPrice)(this.potion) <= maxPrice && ((0, import_kolmafia98.availableAmount)(this.potion) || (0, import_kolmafia98.buy)(1, this.potion, maxPrice)) && (0, import_kolmafia98.use)(1, this.potion);
+        (0, import_kolmafia99.mallPrice)(this.potion) <= maxPrice && ((0, import_kolmafia99.availableAmount)(this.potion) || (0, import_kolmafia99.buy)(1, this.potion, maxPrice)) && (0, import_kolmafia99.use)(1, this.potion);
       }
-      return (0, import_kolmafia98.haveEffect)(effect2) >= ensureTurns;
+      return (0, import_kolmafia99.haveEffect)(effect2) >= ensureTurns;
     }
   }]);
 }(MoodElement), GenieMoodElement = /* @__PURE__ */ function(_MoodElement3) {
@@ -19864,27 +20136,27 @@ var MoodElement = /* @__PURE__ */ function() {
   return _inherits5(GenieMoodElement2, _MoodElement3), _createClass19(GenieMoodElement2, [{
     key: "execute",
     value: function(mood, ensureTurns) {
-      if ((0, import_kolmafia98.haveEffect)(this.effect) >= ensureTurns) return !0;
-      var neededWishes = Math.ceil(((0, import_kolmafia98.haveEffect)(this.effect) - ensureTurns) / 20), wishesToBuy = clamp(neededWishes - (0, import_kolmafia98.availableAmount)($item(_templateObject4511 || (_templateObject4511 = _taggedTemplateLiteral91(["pocket wish"])))), 0, 20);
-      (0, import_kolmafia98.buy)(wishesToBuy, $item(_templateObject4611 || (_templateObject4611 = _taggedTemplateLiteral91(["pocket wish"]))), 5e4);
-      for (var wishesToUse = clamp(neededWishes, 0, (0, import_kolmafia98.availableAmount)($item(_templateObject4711 || (_templateObject4711 = _taggedTemplateLiteral91(["pocket wish"]))))); wishesToUse > 0; wishesToUse--)
-        (0, import_kolmafia98.cliExecute)("genie effect ".concat(this.effect.name));
-      return (0, import_kolmafia98.haveEffect)(this.effect) >= ensureTurns;
+      if ((0, import_kolmafia99.haveEffect)(this.effect) >= ensureTurns) return !0;
+      var neededWishes = Math.ceil(((0, import_kolmafia99.haveEffect)(this.effect) - ensureTurns) / 20), wishesToBuy = clamp(neededWishes - (0, import_kolmafia99.availableAmount)($item(_templateObject4511 || (_templateObject4511 = _taggedTemplateLiteral92(["pocket wish"])))), 0, 20);
+      (0, import_kolmafia99.buy)(wishesToBuy, $item(_templateObject4611 || (_templateObject4611 = _taggedTemplateLiteral92(["pocket wish"]))), 5e4);
+      for (var wishesToUse = clamp(neededWishes, 0, (0, import_kolmafia99.availableAmount)($item(_templateObject4711 || (_templateObject4711 = _taggedTemplateLiteral92(["pocket wish"]))))); wishesToUse > 0; wishesToUse--)
+        (0, import_kolmafia99.cliExecute)("genie effect ".concat(this.effect.name));
+      return (0, import_kolmafia99.haveEffect)(this.effect) >= ensureTurns;
     }
   }]);
 }(MoodElement), CustomMoodElement = /* @__PURE__ */ function(_MoodElement4) {
   function CustomMoodElement2(effect2, gainEffect) {
     var _this5;
     return _classCallCheck19(this, CustomMoodElement2), _this5 = _callSuper4(this, CustomMoodElement2), _defineProperty25(_this5, "effect", void 0), _defineProperty25(_this5, "gainEffect", void 0), _this5.effect = effect2, _this5.gainEffect = gainEffect != null ? gainEffect : function() {
-      return (0, import_kolmafia98.cliExecute)(effect2.default);
+      return (0, import_kolmafia99.cliExecute)(effect2.default);
     }, _this5;
   }
   return _inherits5(CustomMoodElement2, _MoodElement4), _createClass19(CustomMoodElement2, [{
     key: "execute",
     value: function(mood, ensureTurns) {
-      for (var currentTurns = (0, import_kolmafia98.haveEffect)(this.effect), lastCurrentTurns = -1; currentTurns < ensureTurns && currentTurns !== lastCurrentTurns; )
-        this.gainEffect(), lastCurrentTurns = currentTurns, currentTurns = (0, import_kolmafia98.haveEffect)(this.effect);
-      return (0, import_kolmafia98.haveEffect)(this.effect) > ensureTurns;
+      for (var currentTurns = (0, import_kolmafia99.haveEffect)(this.effect), lastCurrentTurns = -1; currentTurns < ensureTurns && currentTurns !== lastCurrentTurns; )
+        this.gainEffect(), lastCurrentTurns = currentTurns, currentTurns = (0, import_kolmafia99.haveEffect)(this.effect);
+      return (0, import_kolmafia99.haveEffect)(this.effect) > ensureTurns;
     }
   }]);
 }(MoodElement), AsdonMoodElement = /* @__PURE__ */ function(_MoodElement5) {
@@ -19908,17 +20180,17 @@ var MoodElement = /* @__PURE__ */ function() {
     value: function() {
       return this.options.useNativeRestores ? 1 / 0 : sum(this.options.mpSources, function(mpSource) {
         return mpSource.availableMpMin();
-      }) + Math.max((0, import_kolmafia98.myMp)() - this.options.reserveMp, 0);
+      }) + Math.max((0, import_kolmafia99.myMp)() - this.options.reserveMp, 0);
     }
   }, {
     key: "moreMp",
     value: function(minimumTarget) {
-      if (!((0, import_kolmafia98.myMp)() >= minimumTarget)) {
+      if (!((0, import_kolmafia99.myMp)() >= minimumTarget)) {
         var _iterator2 = _createForOfIteratorHelper17(this.options.mpSources), _step2;
         try {
           for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
             var mpSource = _step2.value;
-            if (mpSource.usesRemaining() > 0 && (mpSource.execute(), (0, import_kolmafia98.myMp)() >= minimumTarget))
+            if (mpSource.usesRemaining() > 0 && (mpSource.execute(), (0, import_kolmafia99.myMp)() >= minimumTarget))
               break;
           }
         } catch (err) {
@@ -19926,7 +20198,7 @@ var MoodElement = /* @__PURE__ */ function() {
         } finally {
           _iterator2.f();
         }
-        this.options.useNativeRestores && (0, import_kolmafia98.restoreMp)(minimumTarget);
+        this.options.useNativeRestores && (0, import_kolmafia99.restoreMp)(minimumTarget);
       }
     }
     /**
@@ -19952,8 +20224,8 @@ var MoodElement = /* @__PURE__ */ function() {
   }, {
     key: "effect",
     value: function(_effect, gainEffect) {
-      var skill = (0, import_kolmafia98.toSkill)(_effect);
-      return _toConsumableArray29(aprilShieldEffects.values()).includes(_effect) ? this.skill(skill, {
+      var skill = (0, import_kolmafia99.toSkill)(_effect);
+      return _toConsumableArray30(aprilShieldEffects.values()).includes(_effect) ? this.skill(skill, {
         requireAprilShield: !0
       }) : !gainEffect && skill !== $skill.none ? this.skill(skill) : (this.elements.push(new CustomMoodElement(_effect, gainEffect)), this);
     }
@@ -20042,7 +20314,7 @@ _defineProperty25(Mood, "defaultOptions", {
 
 // src/since.ts
 init_kolmafia_polyfill();
-var import_kolmafia99 = require("kolmafia");
+var import_kolmafia100 = require("kolmafia");
 function _defineProperties20(e, r) {
   for (var t = 0; t < r.length; t++) {
     var o = r[t];
@@ -20149,19 +20421,19 @@ function getScriptName() {
 function sinceKolmafiaRevision(revision) {
   if (!Number.isInteger(revision))
     throw new TypeError("Invalid revision number ".concat(revision, " (must be an integer)"));
-  var currentRevision = (0, import_kolmafia99.getRevision)();
+  var currentRevision = (0, import_kolmafia100.getRevision)();
   if (currentRevision > 0 && currentRevision < revision)
-    throw new KolmafiaVersionError("".concat(getScriptName(), " requires revision r").concat(revision, " of kolmafia or higher (current: ").concat((0, import_kolmafia99.getRevision)(), "). Up-to-date builds can be found at https://ci.kolmafia.us/."));
+    throw new KolmafiaVersionError("".concat(getScriptName(), " requires revision r").concat(revision, " of kolmafia or higher (current: ").concat((0, import_kolmafia100.getRevision)(), "). Up-to-date builds can be found at https://ci.kolmafia.us/."));
 }
 function sinceKolmafiaVersion(majorVersion, minorVersion) {
-  if (!((0, import_kolmafia99.getRevision)() >= 25720)) {
+  if (!((0, import_kolmafia100.getRevision)() >= 25720)) {
     if (!Number.isInteger(majorVersion))
       throw new TypeError("Invalid major version number ".concat(majorVersion, " (must be an integer)"));
     if (!Number.isInteger(minorVersion))
       throw new TypeError("Invalid minor version number ".concat(minorVersion, " (must be an integer)"));
     if (majorVersion > 21 || majorVersion === 20 && minorVersion > 9)
       throw new Error("There were no versions released after 21.09. This command will always fail");
-    var versionStr = (0, import_kolmafia99.getVersion)(), versionStrMatch = /v(\d+)\.(\d+)/.exec(versionStr);
+    var versionStr = (0, import_kolmafia100.getVersion)(), versionStrMatch = /v(\d+)\.(\d+)/.exec(versionStr);
     if (!versionStrMatch)
       throw new Error('Unexpected KoLmafia version string: "'.concat(versionStr, '". You may need to update the script.'));
     var currentMajorVersion = Number(versionStrMatch[1]), currentMinorVersion = Number(versionStrMatch[2]);
@@ -20173,30 +20445,30 @@ function sinceKolmafiaVersion(majorVersion, minorVersion) {
 // src/Kmail.ts
 init_kolmafia_polyfill();
 var import_atob2 = __toESM(require_atob(), 1);
-var import_kolmafia101 = require("kolmafia");
+var import_kolmafia102 = require("kolmafia");
 
 // src/url.ts
 init_kolmafia_polyfill();
-var import_kolmafia100 = require("kolmafia");
-function _toConsumableArray30(r) {
-  return _arrayWithoutHoles30(r) || _iterableToArray30(r) || _unsupportedIterableToArray46(r) || _nonIterableSpread30();
+var import_kolmafia101 = require("kolmafia");
+function _toConsumableArray31(r) {
+  return _arrayWithoutHoles31(r) || _iterableToArray31(r) || _unsupportedIterableToArray47(r) || _nonIterableSpread31();
 }
-function _nonIterableSpread30() {
+function _nonIterableSpread31() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray30(r) {
+function _iterableToArray31(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles30(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray46(r);
+function _arrayWithoutHoles31(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray47(r);
 }
-function _slicedToArray31(r, e) {
-  return _arrayWithHoles31(r) || _iterableToArrayLimit31(r, e) || _unsupportedIterableToArray46(r, e) || _nonIterableRest31();
+function _slicedToArray32(r, e) {
+  return _arrayWithHoles32(r) || _iterableToArrayLimit32(r, e) || _unsupportedIterableToArray47(r, e) || _nonIterableRest32();
 }
-function _nonIterableRest31() {
+function _nonIterableRest32() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArrayLimit31(r, l) {
+function _iterableToArrayLimit32(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
     var e, n, i, u, a = [], f = !0, o = !1;
@@ -20217,91 +20489,10 @@ function _iterableToArrayLimit31(r, l) {
     return a;
   }
 }
-function _arrayWithHoles31(r) {
+function _arrayWithHoles32(r) {
   if (Array.isArray(r)) return r;
 }
 function _createForOfIteratorHelper18(r, e) {
-  var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray46(r)) || e && r && typeof r.length == "number") {
-      t && (r = t);
-      var _n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = !0, u = !1;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = !0, o = r2;
-  }, f: function() {
-    try {
-      a || t.return == null || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray46(r, a) {
-  if (r) {
-    if (typeof r == "string") return _arrayLikeToArray46(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray46(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray46(r, a) {
-  (a == null || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var EMPTY_VALUE = Symbol("empty");
-function fetchUrl(path3) {
-  var query = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : [], options = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {}, _options$method = options.method, method = _options$method === void 0 ? "POST" : _options$method, url = buildUrl(path3, query);
-  return (0, import_kolmafia100.visitUrl)(url, method === "POST", !0);
-}
-function buildUrl(path3) {
-  var query = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : [], urlParams = Array.isArray(query) ? query : Object.entries(query);
-  if (urlParams.length === 0)
-    return path3;
-  var chunks = [path3], sep = path3.includes("?") ? "&" : "?", _iterator = _createForOfIteratorHelper18(urlParams), _step;
-  try {
-    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-      var param = _step.value;
-      if (param.length !== 2)
-        throw new Error("Query parameter array may only contain pair elements");
-      var _param = _slicedToArray31(param, 2), _key = _param[0], _value = _param[1];
-      chunks.push(sep), sep = "&", chunks.push(encodeURIComponent(_key)), _value !== EMPTY_VALUE && (chunks.push("="), chunks.push(encodeURIComponent(_value)));
-    }
-  } catch (err) {
-    _iterator.e(err);
-  } finally {
-    _iterator.f();
-  }
-  return chunks.join("");
-}
-function combineQuery() {
-  for (var _len = arguments.length, queries = new Array(_len), _key2 = 0; _key2 < _len; _key2++)
-    queries[_key2] = arguments[_key2];
-  if (queries.length === 1)
-    return queries[0];
-  for (var result = [], _i = 0, _queries = queries; _i < _queries.length; _i++) {
-    var query = _queries[_i];
-    Array.isArray(query) ? result.push.apply(result, _toConsumableArray30(query)) : result.push.apply(result, _toConsumableArray30(Object.entries(query)));
-  }
-  return result;
-}
-
-// src/Kmail.ts
-function _createForOfIteratorHelper19(r, e) {
   var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
     if (Array.isArray(r) || (t = _unsupportedIterableToArray47(r)) || e && r && typeof r.length == "number") {
@@ -20332,24 +20523,6 @@ function _createForOfIteratorHelper19(r, e) {
     }
   } };
 }
-function _toConsumableArray31(r) {
-  return _arrayWithoutHoles31(r) || _iterableToArray31(r) || _unsupportedIterableToArray47(r) || _nonIterableSpread31();
-}
-function _nonIterableSpread31() {
-  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-function _iterableToArray31(r) {
-  if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
-}
-function _arrayWithoutHoles31(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray47(r);
-}
-function _slicedToArray32(r, e) {
-  return _arrayWithHoles32(r) || _iterableToArrayLimit32(r, e) || _unsupportedIterableToArray47(r, e) || _nonIterableRest32();
-}
-function _nonIterableRest32() {
-  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
 function _unsupportedIterableToArray47(r, a) {
   if (r) {
     if (typeof r == "string") return _arrayLikeToArray47(r, a);
@@ -20362,7 +20535,106 @@ function _arrayLikeToArray47(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _iterableToArrayLimit32(r, l) {
+var EMPTY_VALUE = Symbol("empty");
+function fetchUrl(path3) {
+  var query = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : [], options = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {}, _options$method = options.method, method = _options$method === void 0 ? "POST" : _options$method, url = buildUrl(path3, query);
+  return (0, import_kolmafia101.visitUrl)(url, method === "POST", !0);
+}
+function buildUrl(path3) {
+  var query = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : [], urlParams = Array.isArray(query) ? query : Object.entries(query);
+  if (urlParams.length === 0)
+    return path3;
+  var chunks = [path3], sep = path3.includes("?") ? "&" : "?", _iterator = _createForOfIteratorHelper18(urlParams), _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
+      var param = _step.value;
+      if (param.length !== 2)
+        throw new Error("Query parameter array may only contain pair elements");
+      var _param = _slicedToArray32(param, 2), _key = _param[0], _value = _param[1];
+      chunks.push(sep), sep = "&", chunks.push(encodeURIComponent(_key)), _value !== EMPTY_VALUE && (chunks.push("="), chunks.push(encodeURIComponent(_value)));
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+  return chunks.join("");
+}
+function combineQuery() {
+  for (var _len = arguments.length, queries = new Array(_len), _key2 = 0; _key2 < _len; _key2++)
+    queries[_key2] = arguments[_key2];
+  if (queries.length === 1)
+    return queries[0];
+  for (var result = [], _i = 0, _queries = queries; _i < _queries.length; _i++) {
+    var query = _queries[_i];
+    Array.isArray(query) ? result.push.apply(result, _toConsumableArray31(query)) : result.push.apply(result, _toConsumableArray31(Object.entries(query)));
+  }
+  return result;
+}
+
+// src/Kmail.ts
+function _createForOfIteratorHelper19(r, e) {
+  var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
+  if (!t) {
+    if (Array.isArray(r) || (t = _unsupportedIterableToArray48(r)) || e && r && typeof r.length == "number") {
+      t && (r = t);
+      var _n = 0, F = function() {
+      };
+      return { s: F, n: function() {
+        return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] };
+      }, e: function(r2) {
+        throw r2;
+      }, f: F };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  var o, a = !0, u = !1;
+  return { s: function() {
+    t = t.call(r);
+  }, n: function() {
+    var r2 = t.next();
+    return a = r2.done, r2;
+  }, e: function(r2) {
+    u = !0, o = r2;
+  }, f: function() {
+    try {
+      a || t.return == null || t.return();
+    } finally {
+      if (u) throw o;
+    }
+  } };
+}
+function _toConsumableArray32(r) {
+  return _arrayWithoutHoles32(r) || _iterableToArray32(r) || _unsupportedIterableToArray48(r) || _nonIterableSpread32();
+}
+function _nonIterableSpread32() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _iterableToArray32(r) {
+  if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
+}
+function _arrayWithoutHoles32(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray48(r);
+}
+function _slicedToArray33(r, e) {
+  return _arrayWithHoles33(r) || _iterableToArrayLimit33(r, e) || _unsupportedIterableToArray48(r, e) || _nonIterableRest33();
+}
+function _nonIterableRest33() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray48(r, a) {
+  if (r) {
+    if (typeof r == "string") return _arrayLikeToArray48(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray48(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray48(r, a) {
+  (a == null || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit33(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
     var e, n, i, u, a = [], f = !0, o = !1;
@@ -20383,7 +20655,7 @@ function _iterableToArrayLimit32(r, l) {
     return a;
   }
 }
-function _arrayWithHoles32(r) {
+function _arrayWithHoles33(r) {
   if (Array.isArray(r)) return r;
 }
 function _classCallCheck21(a, n) {
@@ -20440,13 +20712,13 @@ var Kmail = /* @__PURE__ */ function() {
           text = text.slice(endIdx + 9);
         }
       } else if (this.type === "giftshop") {
-        var _text$split = text.split("<p>Inside Note:<p>"), _text$split2 = _slicedToArray32(_text$split, 2);
+        var _text$split = text.split("<p>Inside Note:<p>"), _text$split2 = _slicedToArray33(_text$split, 2);
         text = _text$split2[0], insideText = _text$split2[1];
       }
       var split = function(s) {
         var idx = s.indexOf("<");
         return idx === -1 ? [s] : [s.slice(0, idx), s.slice(idx)];
-      }, _split = split(text), _split2 = _slicedToArray32(_split, 2), outsideNote = _split2[0], _split2$ = _split2[1], outsideAttachments = _split2$ === void 0 ? null : _split2$, _ref = insideText !== void 0 ? split(insideText) : [], _ref2 = _slicedToArray32(_ref, 2), _ref2$ = _ref2[0], insideNote = _ref2$ === void 0 ? null : _ref2$, _ref2$2 = _ref2[1], insideAttachments = _ref2$2 === void 0 ? null : _ref2$2;
+      }, _split = split(text), _split2 = _slicedToArray33(_split, 2), outsideNote = _split2[0], _split2$ = _split2[1], outsideAttachments = _split2$ === void 0 ? null : _split2$, _ref = insideText !== void 0 ? split(insideText) : [], _ref2 = _slicedToArray33(_ref, 2), _ref2$ = _ref2[0], insideNote = _ref2$ === void 0 ? null : _ref2$, _ref2$2 = _ref2[1], insideAttachments = _ref2$2 === void 0 ? null : _ref2$2;
       return {
         outsideNote: decodeHTML(outsideNote),
         outsideAttachments: outsideAttachments,
@@ -20529,7 +20801,7 @@ var Kmail = /* @__PURE__ */ function() {
     key: "meat",
     value: function() {
       var _this$_messageParts3 = this._messageParts, outsideAttachments = _this$_messageParts3.outsideAttachments, insideAttachments = _this$_messageParts3.insideAttachments;
-      return !outsideAttachments && !insideAttachments ? 0 : (0, import_kolmafia101.extractMeat)("".concat(outsideAttachments).concat(insideAttachments));
+      return !outsideAttachments && !insideAttachments ? 0 : (0, import_kolmafia102.extractMeat)("".concat(outsideAttachments).concat(insideAttachments));
     }
     /**
      * Reply to kmail
@@ -20569,7 +20841,7 @@ var Kmail = /* @__PURE__ */ function() {
     key: "inbox",
     value: function() {
       var count = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : 100;
-      return JSON.parse((0, import_kolmafia101.visitUrl)("api.php?what=kmail&for=libram&count=".concat(count))).map(Kmail2.parse);
+      return JSON.parse((0, import_kolmafia102.visitUrl)("api.php?what=kmail&for=libram&count=".concat(count))).map(Kmail2.parse);
     }
     /**
      * Bulk delete kmails
@@ -20580,7 +20852,7 @@ var Kmail = /* @__PURE__ */ function() {
   }, {
     key: "delete",
     value: function(kmails) {
-      var _results$match$, _results$match, results = fetchUrl("messages.php", [["the_action", "delete"], ["box", "Inbox"], ["pwd", EMPTY_VALUE]].concat(_toConsumableArray31(kmails.map(function(k) {
+      var _results$match$, _results$match, results = fetchUrl("messages.php", [["the_action", "delete"], ["box", "Inbox"], ["pwd", EMPTY_VALUE]].concat(_toConsumableArray32(kmails.map(function(k) {
         return ["sel".concat(k.id), "on"];
       }))));
       return Number((_results$match$ = (_results$match = results.match(/<td>(\d) messages? deleted.<\/td>/)) === null || _results$match === void 0 ? void 0 : _results$match[1]) !== null && _results$match$ !== void 0 ? _results$match$ : 0);
@@ -20588,15 +20860,15 @@ var Kmail = /* @__PURE__ */ function() {
   }, {
     key: "_genericSend",
     value: function(to, message, items, meat, chunkSize, constructUrl, successString) {
-      var m = meat, sendableItems = _toConsumableArray31(arrayToCountedMap(items).entries()).filter(function(_ref3) {
-        var _ref4 = _slicedToArray32(_ref3, 1), item16 = _ref4[0];
-        return (0, import_kolmafia101.isGiftable)(item16);
+      var m = meat, sendableItems = _toConsumableArray32(arrayToCountedMap(items).entries()).filter(function(_ref3) {
+        var _ref4 = _slicedToArray33(_ref3, 1), item16 = _ref4[0];
+        return (0, import_kolmafia102.isGiftable)(item16);
       }), result = !0, chunks = chunk(sendableItems, chunkSize), _iterator = _createForOfIteratorHelper19(chunks.length > 0 ? chunks : [null]), _step;
       try {
         var _loop = function() {
           var _c$length, c = _step.value, itemsQuery = {};
           c !== null && c.forEach(function(_ref5, i) {
-            var _ref6 = _slicedToArray32(_ref5, 2), item16 = _ref6[0], quantity = _ref6[1];
+            var _ref6 = _slicedToArray33(_ref5, 2), item16 = _ref6[0], quantity = _ref6[1];
             itemsQuery["whichitem".concat(i + 1)] = item16.id, itemsQuery["howmany".concat(i + 1)] = quantity;
           });
           var _constructUrl = constructUrl({
@@ -20703,21 +20975,21 @@ __export(console_exports, {
   }
 });
 init_kolmafia_polyfill();
-var import_kolmafia102 = require("kolmafia"), logColor = function(color) {
+var import_kolmafia103 = require("kolmafia"), logColor = function(color) {
   return function() {
     for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++)
       args[_key] = arguments[_key];
     var output = args.map(function(x) {
       return x.toString();
     }).join(" ");
-    color ? (0, import_kolmafia102.print)(output, color) : (0, import_kolmafia102.print)(output);
+    color ? (0, import_kolmafia103.print)(output, color) : (0, import_kolmafia103.print)(output);
   };
 }, log = logColor(), info = logColor("blue"), warn = logColor("red"), error = logColor("red");
 
 // src/session.ts
 init_kolmafia_polyfill();
-var import_kolmafia103 = require("kolmafia");
-var _templateObject598, _templateObject2160, _templateObject3144, _templateObject4124, _templateObject599, _templateObject668, _templateObject764, _templateObject854, _templateObject941, _templateObject1037, _templateObject1133, _templateObject1231, _templateObject1329, _templateObject1428, _templateObject1525, _templateObject1625, _templateObject1724, _templateObject1824, _templateObject1923, _templateObject2022, _templateObject2161, _templateObject2223, _templateObject2322, _templateObject2421, _templateObject2520, _templateObject2619, _templateObject2719, _templateObject2817, _templateObject2917, _templateObject3016, _templateObject3145, _templateObject3217, _templateObject3316;
+var import_kolmafia104 = require("kolmafia");
+var _templateObject599, _templateObject2161, _templateObject3144, _templateObject4124, _templateObject5100, _templateObject668, _templateObject764, _templateObject854, _templateObject941, _templateObject1037, _templateObject1133, _templateObject1231, _templateObject1329, _templateObject1428, _templateObject1525, _templateObject1625, _templateObject1724, _templateObject1824, _templateObject1923, _templateObject2022, _templateObject2162, _templateObject2223, _templateObject2322, _templateObject2421, _templateObject2520, _templateObject2619, _templateObject2719, _templateObject2817, _templateObject2917, _templateObject3016, _templateObject3145, _templateObject3217, _templateObject3316;
 function _classCallCheck22(a, n) {
   if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
 }
@@ -20750,7 +21022,7 @@ function _toPrimitive30(t, r) {
 function _createForOfIteratorHelper20(r, e) {
   var t = typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray48(r)) || e && r && typeof r.length == "number") {
+    if (Array.isArray(r) || (t = _unsupportedIterableToArray49(r)) || e && r && typeof r.length == "number") {
       t && (r = t);
       var _n = 0, F = function() {
       };
@@ -20778,13 +21050,13 @@ function _createForOfIteratorHelper20(r, e) {
     }
   } };
 }
-function _slicedToArray33(r, e) {
-  return _arrayWithHoles33(r) || _iterableToArrayLimit33(r, e) || _unsupportedIterableToArray48(r, e) || _nonIterableRest33();
+function _slicedToArray34(r, e) {
+  return _arrayWithHoles34(r) || _iterableToArrayLimit34(r, e) || _unsupportedIterableToArray49(r, e) || _nonIterableRest34();
 }
-function _nonIterableRest33() {
+function _nonIterableRest34() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArrayLimit33(r, l) {
+function _iterableToArrayLimit34(r, l) {
   var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
   if (t != null) {
     var e, n, i, u, a = [], f = !0, o = !1;
@@ -20805,32 +21077,32 @@ function _iterableToArrayLimit33(r, l) {
     return a;
   }
 }
-function _arrayWithHoles33(r) {
+function _arrayWithHoles34(r) {
   if (Array.isArray(r)) return r;
 }
-function _taggedTemplateLiteral92(e, t) {
+function _taggedTemplateLiteral93(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
 }
-function _toConsumableArray32(r) {
-  return _arrayWithoutHoles32(r) || _iterableToArray32(r) || _unsupportedIterableToArray48(r) || _nonIterableSpread32();
+function _toConsumableArray33(r) {
+  return _arrayWithoutHoles33(r) || _iterableToArray33(r) || _unsupportedIterableToArray49(r) || _nonIterableSpread33();
 }
-function _nonIterableSpread32() {
+function _nonIterableSpread33() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _unsupportedIterableToArray48(r, a) {
+function _unsupportedIterableToArray49(r, a) {
   if (r) {
-    if (typeof r == "string") return _arrayLikeToArray48(r, a);
+    if (typeof r == "string") return _arrayLikeToArray49(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray48(r, a) : void 0;
+    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray49(r, a) : void 0;
   }
 }
-function _iterableToArray32(r) {
+function _iterableToArray33(r) {
   if (typeof Symbol < "u" && r[Symbol.iterator] != null || r["@@iterator"] != null) return Array.from(r);
 }
-function _arrayWithoutHoles32(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray48(r);
+function _arrayWithoutHoles33(r) {
+  if (Array.isArray(r)) return _arrayLikeToArray49(r);
 }
-function _arrayLikeToArray48(r, a) {
+function _arrayLikeToArray49(r, a) {
   (a == null || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -20842,13 +21114,13 @@ function mySessionItemsWrapper() {
     });
   }, foldable = function(item17) {
     return manyToOne(item17, getFoldGroup(item17));
-  }, itemMappings = new Map([].concat(_toConsumableArray32(foldable($item(_templateObject598 || (_templateObject598 = _taggedTemplateLiteral92(["liar's pants"]))))), _toConsumableArray32(foldable($item(_templateObject2160 || (_templateObject2160 = _taggedTemplateLiteral92(["ice pick"]))))), _toConsumableArray32(manyToOne($item(_templateObject3144 || (_templateObject3144 = _taggedTemplateLiteral92(["Spooky Putty sheet"]))), [$item(_templateObject4124 || (_templateObject4124 = _taggedTemplateLiteral92(["Spooky Putty monster"])))].concat(_toConsumableArray32(getFoldGroup($item(_templateObject599 || (_templateObject599 = _taggedTemplateLiteral92(["Spooky Putty sheet"])))))))), _toConsumableArray32(foldable($item(_templateObject668 || (_templateObject668 = _taggedTemplateLiteral92(["stinky cheese sword"]))))), _toConsumableArray32(foldable($item(_templateObject764 || (_templateObject764 = _taggedTemplateLiteral92(["naughty paper shuriken"]))))), _toConsumableArray32(foldable($item(_templateObject854 || (_templateObject854 = _taggedTemplateLiteral92(["Loathing Legion knife"]))))), _toConsumableArray32(foldable($item(_templateObject941 || (_templateObject941 = _taggedTemplateLiteral92(["deceased crimbo tree"]))))), _toConsumableArray32(foldable($item(_templateObject1037 || (_templateObject1037 = _taggedTemplateLiteral92(["makeshift turban"]))))), _toConsumableArray32(foldable($item(_templateObject1133 || (_templateObject1133 = _taggedTemplateLiteral92(["turtle wax shield"]))))), _toConsumableArray32(foldable($item(_templateObject1231 || (_templateObject1231 = _taggedTemplateLiteral92(["metallic foil bow"]))))), _toConsumableArray32(foldable($item(_templateObject1329 || (_templateObject1329 = _taggedTemplateLiteral92(["ironic moustache"]))))), _toConsumableArray32(foldable($item(_templateObject1428 || (_templateObject1428 = _taggedTemplateLiteral92(["bugged balaclava"]))))), _toConsumableArray32(foldable($item(_templateObject1525 || (_templateObject1525 = _taggedTemplateLiteral92(["toggle switch (Bartend)"]))))), _toConsumableArray32(foldable($item(_templateObject1625 || (_templateObject1625 = _taggedTemplateLiteral92(["mushroom cap"]))))), _toConsumableArray32(manyToOne($item(_templateObject1724 || (_templateObject1724 = _taggedTemplateLiteral92(["can of Rain-Doh"]))), $items(_templateObject1824 || (_templateObject1824 = _taggedTemplateLiteral92(["empty Rain-Doh can"]))))), _toConsumableArray32(manyToOne($item(_templateObject1923 || (_templateObject1923 = _taggedTemplateLiteral92(["meteorite fragment"]))), $items(_templateObject2022 || (_templateObject2022 = _taggedTemplateLiteral92(["meteorite earring, meteorite necklace, meteorite ring"]))))), _toConsumableArray32(manyToOne($item(_templateObject2161 || (_templateObject2161 = _taggedTemplateLiteral92(["Sneaky Pete's leather jacket"]))), $items(_templateObject2223 || (_templateObject2223 = _taggedTemplateLiteral92(["Sneaky Pete's leather jacket (collar popped)"]))))), _toConsumableArray32(manyToOne($item(_templateObject2322 || (_templateObject2322 = _taggedTemplateLiteral92(["Boris's Helm"]))), $items(_templateObject2421 || (_templateObject2421 = _taggedTemplateLiteral92(["Boris's Helm (askew)"]))))), _toConsumableArray32(manyToOne($item(_templateObject2520 || (_templateObject2520 = _taggedTemplateLiteral92(["Jarlsberg's pan"]))), $items(_templateObject2619 || (_templateObject2619 = _taggedTemplateLiteral92(["Jarlsberg's pan (Cosmic portal mode)"]))))), _toConsumableArray32(manyToOne($item(_templateObject2719 || (_templateObject2719 = _taggedTemplateLiteral92(["tiny plastic sword"]))), $items(_templateObject2817 || (_templateObject2817 = _taggedTemplateLiteral92(["grogtini, bodyslam, dirty martini, vesper, cherry bomb, sangria del diablo"]))))), _toConsumableArray32(manyToOne($item(_templateObject2917 || (_templateObject2917 = _taggedTemplateLiteral92(["earthenware muffin tin"]))), $items(_templateObject3016 || (_templateObject3016 = _taggedTemplateLiteral92(["blueberry muffin, bran muffin, chocolate chip muffin"]))))), _toConsumableArray32(manyToOne($item(_templateObject3145 || (_templateObject3145 = _taggedTemplateLiteral92(["ChibiBuddy\u2122 (on)"]))), $items(_templateObject3217 || (_templateObject3217 = _taggedTemplateLiteral92(["ChibiBuddy\u2122 (off)"]))))))), inventory = /* @__PURE__ */ new Map(), invLocations = sessionOnly ? [import_kolmafia103.mySessionItems] : [import_kolmafia103.mySessionItems, import_kolmafia103.getCloset, import_kolmafia103.getDisplay, import_kolmafia103.getStorage];
+  }, itemMappings = new Map([].concat(_toConsumableArray33(foldable($item(_templateObject599 || (_templateObject599 = _taggedTemplateLiteral93(["liar's pants"]))))), _toConsumableArray33(foldable($item(_templateObject2161 || (_templateObject2161 = _taggedTemplateLiteral93(["ice pick"]))))), _toConsumableArray33(manyToOne($item(_templateObject3144 || (_templateObject3144 = _taggedTemplateLiteral93(["Spooky Putty sheet"]))), [$item(_templateObject4124 || (_templateObject4124 = _taggedTemplateLiteral93(["Spooky Putty monster"])))].concat(_toConsumableArray33(getFoldGroup($item(_templateObject5100 || (_templateObject5100 = _taggedTemplateLiteral93(["Spooky Putty sheet"])))))))), _toConsumableArray33(foldable($item(_templateObject668 || (_templateObject668 = _taggedTemplateLiteral93(["stinky cheese sword"]))))), _toConsumableArray33(foldable($item(_templateObject764 || (_templateObject764 = _taggedTemplateLiteral93(["naughty paper shuriken"]))))), _toConsumableArray33(foldable($item(_templateObject854 || (_templateObject854 = _taggedTemplateLiteral93(["Loathing Legion knife"]))))), _toConsumableArray33(foldable($item(_templateObject941 || (_templateObject941 = _taggedTemplateLiteral93(["deceased crimbo tree"]))))), _toConsumableArray33(foldable($item(_templateObject1037 || (_templateObject1037 = _taggedTemplateLiteral93(["makeshift turban"]))))), _toConsumableArray33(foldable($item(_templateObject1133 || (_templateObject1133 = _taggedTemplateLiteral93(["turtle wax shield"]))))), _toConsumableArray33(foldable($item(_templateObject1231 || (_templateObject1231 = _taggedTemplateLiteral93(["metallic foil bow"]))))), _toConsumableArray33(foldable($item(_templateObject1329 || (_templateObject1329 = _taggedTemplateLiteral93(["ironic moustache"]))))), _toConsumableArray33(foldable($item(_templateObject1428 || (_templateObject1428 = _taggedTemplateLiteral93(["bugged balaclava"]))))), _toConsumableArray33(foldable($item(_templateObject1525 || (_templateObject1525 = _taggedTemplateLiteral93(["toggle switch (Bartend)"]))))), _toConsumableArray33(foldable($item(_templateObject1625 || (_templateObject1625 = _taggedTemplateLiteral93(["mushroom cap"]))))), _toConsumableArray33(manyToOne($item(_templateObject1724 || (_templateObject1724 = _taggedTemplateLiteral93(["can of Rain-Doh"]))), $items(_templateObject1824 || (_templateObject1824 = _taggedTemplateLiteral93(["empty Rain-Doh can"]))))), _toConsumableArray33(manyToOne($item(_templateObject1923 || (_templateObject1923 = _taggedTemplateLiteral93(["meteorite fragment"]))), $items(_templateObject2022 || (_templateObject2022 = _taggedTemplateLiteral93(["meteorite earring, meteorite necklace, meteorite ring"]))))), _toConsumableArray33(manyToOne($item(_templateObject2162 || (_templateObject2162 = _taggedTemplateLiteral93(["Sneaky Pete's leather jacket"]))), $items(_templateObject2223 || (_templateObject2223 = _taggedTemplateLiteral93(["Sneaky Pete's leather jacket (collar popped)"]))))), _toConsumableArray33(manyToOne($item(_templateObject2322 || (_templateObject2322 = _taggedTemplateLiteral93(["Boris's Helm"]))), $items(_templateObject2421 || (_templateObject2421 = _taggedTemplateLiteral93(["Boris's Helm (askew)"]))))), _toConsumableArray33(manyToOne($item(_templateObject2520 || (_templateObject2520 = _taggedTemplateLiteral93(["Jarlsberg's pan"]))), $items(_templateObject2619 || (_templateObject2619 = _taggedTemplateLiteral93(["Jarlsberg's pan (Cosmic portal mode)"]))))), _toConsumableArray33(manyToOne($item(_templateObject2719 || (_templateObject2719 = _taggedTemplateLiteral93(["tiny plastic sword"]))), $items(_templateObject2817 || (_templateObject2817 = _taggedTemplateLiteral93(["grogtini, bodyslam, dirty martini, vesper, cherry bomb, sangria del diablo"]))))), _toConsumableArray33(manyToOne($item(_templateObject2917 || (_templateObject2917 = _taggedTemplateLiteral93(["earthenware muffin tin"]))), $items(_templateObject3016 || (_templateObject3016 = _taggedTemplateLiteral93(["blueberry muffin, bran muffin, chocolate chip muffin"]))))), _toConsumableArray33(manyToOne($item(_templateObject3145 || (_templateObject3145 = _taggedTemplateLiteral93(["ChibiBuddy\u2122 (on)"]))), $items(_templateObject3217 || (_templateObject3217 = _taggedTemplateLiteral93(["ChibiBuddy\u2122 (off)"]))))))), inventory = /* @__PURE__ */ new Map(), invLocations = sessionOnly ? [import_kolmafia104.mySessionItems] : [import_kolmafia104.mySessionItems, import_kolmafia104.getCloset, import_kolmafia104.getDisplay, import_kolmafia104.getStorage];
   if (!sessionOnly)
-    for (var _i = 0, _Object$entries = Object.entries((0, import_kolmafia103.getCampground)()); _i < _Object$entries.length; _i++) {
-      var _itemMappings$get, _inventory$get, _Object$entries$_i = _slicedToArray33(_Object$entries[_i], 2), itemStr = _Object$entries$_i[0], quantity = _Object$entries$_i[1];
+    for (var _i = 0, _Object$entries = Object.entries((0, import_kolmafia104.getCampground)()); _i < _Object$entries.length; _i++) {
+      var _itemMappings$get, _inventory$get, _Object$entries$_i = _slicedToArray34(_Object$entries[_i], 2), itemStr = _Object$entries$_i[0], quantity = _Object$entries$_i[1];
       if (quantity) {
-        var item16 = (0, import_kolmafia103.toItem)(itemStr);
-        if (item16 !== $item(_templateObject3316 || (_templateObject3316 = _taggedTemplateLiteral92(["big rock"])))) {
+        var item16 = (0, import_kolmafia104.toItem)(itemStr);
+        if (item16 !== $item(_templateObject3316 || (_templateObject3316 = _taggedTemplateLiteral93(["big rock"])))) {
           var mappedItem = (_itemMappings$get = itemMappings.get(item16)) !== null && _itemMappings$get !== void 0 ? _itemMappings$get : item16;
           inventory.set(mappedItem, quantity + ((_inventory$get = inventory.get(mappedItem)) !== null && _inventory$get !== void 0 ? _inventory$get : 0));
         }
@@ -20856,16 +21128,16 @@ function mySessionItemsWrapper() {
     }
   for (var _i2 = 0, _invLocations = invLocations; _i2 < _invLocations.length; _i2++)
     for (var inventoryFunc = _invLocations[_i2], _i3 = 0, _Object$entries2 = Object.entries(inventoryFunc()); _i3 < _Object$entries2.length; _i3++) {
-      var _itemMappings$get2, _inventory$get2, _Object$entries2$_i = _slicedToArray33(_Object$entries2[_i3], 2), _itemStr = _Object$entries2$_i[0], _quantity = _Object$entries2$_i[1];
+      var _itemMappings$get2, _inventory$get2, _Object$entries2$_i = _slicedToArray34(_Object$entries2[_i3], 2), _itemStr = _Object$entries2$_i[0], _quantity = _Object$entries2$_i[1];
       if (_quantity) {
-        var _item = (0, import_kolmafia103.toItem)(_itemStr), _mappedItem = (_itemMappings$get2 = itemMappings.get(_item)) !== null && _itemMappings$get2 !== void 0 ? _itemMappings$get2 : _item;
+        var _item = (0, import_kolmafia104.toItem)(_itemStr), _mappedItem = (_itemMappings$get2 = itemMappings.get(_item)) !== null && _itemMappings$get2 !== void 0 ? _itemMappings$get2 : _item;
         inventory.set(_mappedItem, _quantity + ((_inventory$get2 = inventory.get(_mappedItem)) !== null && _inventory$get2 !== void 0 ? _inventory$get2 : 0)), inventory.get(_mappedItem) === 0 && inventory.delete(_mappedItem);
       }
     }
   return inventory;
 }
 function inventoryOperation(a, b, op) {
-  var difference = /* @__PURE__ */ new Map(), _iterator = _createForOfIteratorHelper20(new Set([].concat(_toConsumableArray32(a.keys()), _toConsumableArray32(b.keys())))), _step;
+  var difference = /* @__PURE__ */ new Map(), _iterator = _createForOfIteratorHelper20(new Set([].concat(_toConsumableArray33(a.keys()), _toConsumableArray33(b.keys())))), _step;
   try {
     for (_iterator.s(); !(_step = _iterator.n()).done; ) {
       var _a$get, _b$get, item16 = _step.value;
@@ -20876,9 +21148,9 @@ function inventoryOperation(a, b, op) {
   } finally {
     _iterator.f();
   }
-  var diffEntries = _toConsumableArray32(difference.entries());
+  var diffEntries = _toConsumableArray33(difference.entries());
   return new Map(diffEntries.filter(function(_ref) {
-    var _ref2 = _slicedToArray33(_ref, 2), value = _ref2[1];
+    var _ref2 = _slicedToArray34(_ref, 2), value = _ref2[1];
     return value !== 0;
   }));
 }
@@ -20905,8 +21177,8 @@ var Session = /* @__PURE__ */ function() {
   }, {
     key: "value",
     value: function(itemValue) {
-      var turns2 = this.totalTurns, meat = Math.floor(this.meat), itemDetails = _toConsumableArray32(this.items.entries()).map(function(_ref3) {
-        var _ref4 = _slicedToArray33(_ref3, 2), item16 = _ref4[0], quantity = _ref4[1];
+      var turns2 = this.totalTurns, meat = Math.floor(this.meat), itemDetails = _toConsumableArray33(this.items.entries()).map(function(_ref3) {
+        var _ref4 = _slicedToArray34(_ref3, 2), item16 = _ref4[0], quantity = _ref4[1];
         return {
           item: item16,
           quantity: quantity,
@@ -20976,13 +21248,13 @@ var Session = /* @__PURE__ */ function() {
       function(filename) {
         var val = {
           meat: this.meat,
-          items: Object.fromEntries(_toConsumableArray32(this.items.entries()).sort(function(_ref5, _ref6) {
-            var _ref7 = _slicedToArray33(_ref5, 1), a = _ref7[0], _ref8 = _slicedToArray33(_ref6, 1), b = _ref8[0];
+          items: Object.fromEntries(_toConsumableArray33(this.items.entries()).sort(function(_ref5, _ref6) {
+            var _ref7 = _slicedToArray34(_ref5, 1), a = _ref7[0], _ref8 = _slicedToArray34(_ref6, 1), b = _ref8[0];
             return a.id - b.id;
           })),
           totalTurns: this.totalTurns
         };
-        (0, import_kolmafia103.bufferToFile)(JSON.stringify(val, null, 2), Session2.getFilepath(filename));
+        (0, import_kolmafia104.bufferToFile)(JSON.stringify(val, null, 2), Session2.getFilepath(filename));
       }
     )
     /**
@@ -21025,16 +21297,16 @@ var Session = /* @__PURE__ */ function() {
   }, {
     key: "getFilepath",
     value: function(filename) {
-      return filename.endsWith(".json") ? filename : "snapshots/".concat((0, import_kolmafia103.myName)(), "/").concat((0, import_kolmafia103.todayToString)(), "_").concat(filename, ".json");
+      return filename.endsWith(".json") ? filename : "snapshots/".concat((0, import_kolmafia104.myName)(), "/").concat((0, import_kolmafia104.todayToString)(), "_").concat(filename, ".json");
     }
   }, {
     key: "fromFile",
     value: function(filename) {
-      var fileValue = (0, import_kolmafia103.fileToBuffer)(Session2.getFilepath(filename));
+      var fileValue = (0, import_kolmafia104.fileToBuffer)(Session2.getFilepath(filename));
       if (fileValue.length > 0) {
         var _val$totalTurns, val = JSON.parse(fileValue), parsedItems = Object.entries(val.items).map(function(_ref9) {
-          var _ref10 = _slicedToArray33(_ref9, 2), itemStr = _ref10[0], quantity = _ref10[1];
-          return [(0, import_kolmafia103.toItem)(itemStr), quantity];
+          var _ref10 = _slicedToArray34(_ref9, 2), itemStr = _ref10[0], quantity = _ref10[1];
+          return [(0, import_kolmafia104.toItem)(itemStr), quantity];
         });
         return new Session2(val.meat, new Map(parsedItems), (_val$totalTurns = val.totalTurns) !== null && _val$totalTurns !== void 0 ? _val$totalTurns : 0);
       } else
@@ -21049,10 +21321,10 @@ var Session = /* @__PURE__ */ function() {
   }, {
     key: "current",
     value: function() {
-      var sessionOnly = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !1, meat = sessionOnly ? [import_kolmafia103.mySessionMeat] : [import_kolmafia103.mySessionMeat, import_kolmafia103.myClosetMeat, import_kolmafia103.myStorageMeat];
+      var sessionOnly = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !1, meat = sessionOnly ? [import_kolmafia104.mySessionMeat] : [import_kolmafia104.mySessionMeat, import_kolmafia104.myClosetMeat, import_kolmafia104.myStorageMeat];
       return new Session2(sum(meat, function(f) {
         return f();
-      }), mySessionItemsWrapper(sessionOnly), (0, import_kolmafia103.totalTurnsPlayed)());
+      }), mySessionItemsWrapper(sessionOnly), (0, import_kolmafia104.totalTurnsPlayed)());
     }
     /**
      * @param baseline the base session to use when computing MPA
@@ -21182,6 +21454,7 @@ var Session = /* @__PURE__ */ function() {
   GreyGoose,
   Guzzlr,
   HeavyRains,
+  HellsBellChoir,
   Hobopolis,
   Horsery,
   InvalidMacroError,

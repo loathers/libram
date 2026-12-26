@@ -78,6 +78,7 @@ import * as CupOfThirteens from "./2026/CupOfThirteens.js";
 import * as LaughingStock from "./2026/LaughingStock.js";
 import * as PulledTaffy from "./2013/PulledTaffy.js";
 import * as BlackRoseGarden from "./2026/BlackRoseGarden.js";
+import * as HellsBellChoir from "./2026/HellsBellChoir.js";
 export {
   AprilingBandHelmet,
   AsdonMartin,
@@ -118,6 +119,7 @@ export {
   GingerBread,
   GreyGoose,
   Guzzlr,
+  HellsBellChoir,
   Horsery,
   JuneCleaver,
   JungMan,

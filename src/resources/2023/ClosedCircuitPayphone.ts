@@ -27,6 +27,8 @@ export function have(): boolean {
  */
 export function rufusTarget(): Monster | Item | string | null {
   const target = get("rufusQuestTarget");
+  // Mafia can leave a quest type with no target, and Item.get("") throws
+  if (target === "") return null;
   switch (get("rufusQuestType")) {
     case "entity":
       return Monster.get(target);

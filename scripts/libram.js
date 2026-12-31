@@ -13479,6 +13479,7 @@ function have52() {
 }
 function rufusTarget() {
   var target = get("rufusQuestTarget");
+  if (target === "") return null;
   switch (get("rufusQuestType")) {
     case "entity":
       return import_kolmafia66.Monster.get(target);
